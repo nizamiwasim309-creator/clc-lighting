@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLC | Cables & Lighting Company — Official Catalog & B2B Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Brand Header (Royal Blue & Golden Yellow Theme from CLC Box) -->
+  <header class="bg-[#0B2B6B] text-white sticky top-0 z-40 shadow-lg border-b-4 border-amber-400">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-white text-[#0B2B6B] font-extrabold text-2xl px-3 py-1 rounded-lg tracking-tighter shadow">
+          CLC
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
+            Cables & Lighting Company
+          </h1>
+          <p class="text-[11px] text-amber-300 font-medium mt-1">
+            Official LED Lighting Catalog & Wholesale Distribution
+          </p>
+        </div>
+      </div>
+
+      <!-- Access Level Badge & Dealer Unlock Button -->
+      <div class="flex items-center gap-2">
+        <span id="roleBadge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white/15 text-amber-300 border border-amber-400/40">
+          Public Retail Mode
+        </span>
+        <button onclick="toggleLoginModal()" id="authBtn"
+          class="bg-amber-400 hover:bg-amber-300 text-[#0B2B6B] font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg shadow transition">
+          Dealer Login
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Category Filter Bar -->
+  <section class="bg-white border-b border-slate-200 py-4 px-4 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row gap-3">
+      <input type="text" id="searchInput" oninput="renderProducts()"
+        placeholder="Search by Watt (e.g. 13W, 40W) or Product Name..."
+        class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0B2B6B]" />
+      
+      <select id="categoryFilter" onchange="renderProducts()"
+        class="border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-50 focus:outline-none focus:border-[#0B2B6B]">
+        <option value="ALL">All Categories (12 Items)</option>
+        <option value="LED Bulb">LED Bulbs (13W - 50W)</option>
+        <option value="SMD Downlight">SMD Downlights (7W)</option>
+        <option value="Ice Panel">Ice Panels (12W - 18W)</option>
+        <option value="Batten Tube">Batten Tube Lights (40W - 60W)</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1 w-full">
+    
+    <!-- Product Grid (Left 2 Columns) -->
+    <div class="lg:col-span-2">
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Products injected automatically by JS -->
+      </div>
+    </div>
+
+    <!-- Auto-Bill & WhatsApp Order Summary (Right Column) -->
+    <aside class="bg-white border-2 border-[#0B2B6B]/15 rounded-2xl p-5 shadow-md h-fit sticky top-24">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h2 class="text-lg font-extrabold text-[#0B2B6B]">Order Estimate Sheet</h2>
+        <button onclick="clearCart()" class="text-xs text-red-600 font-semibold hover:underline">Clear All</button>
+      </div>
+
+      <div id="cartItems" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-sm">
+        <p class="text-slate-400 text-center py-6 text-xs">
+          Select quantity (+) on any product to calculate your bill automatically.
+        </p>
+      </div>
+
+      <div class="border-t border-slate-200 mt-4 pt-4 space-y-2">
+        <div class="flex justify-between text-xs text-slate-500">
+          <span>Active Price Tier:</span>
+          <span id="activeTierText" class="font-bold text-[#0B2B6B]">Retail Price (MRP)</span>
+        </div>
+        <div class="flex justify-between text-sm font-semibold text-slate-700">
+          <span>Total Items (Pieces):</span>
+          <span id="totalPieces">0</span>
+        </div>
+        <div class="flex justify-between text-lg font-extrabold text-[#0B2B6B] pt-1">
+          <span>Net Total:</span>
+          <span>PKR <span id="totalAmount">0</span></span>
+        </div>
+      </div>
+
+      <!-- Customer / Shop Name Optional Input -->
+      <div class="mt-4">
+        <input type="text" id="customerShop" placeholder="Your Name / Shop Name & City (Optional)"
+          class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0B2B6B]" />
+      </div>
+
+      <!-- Direct WhatsApp Dispatch Button -->
+      <button onclick="sendWhatsAppOrder()"
+        class="mt-4 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm transition">
+        <span>Send Order on WhatsApp</span>
+      </button>
+      <p class="text-[11px] text-center text-slate-400 mt-2">
+        Direct Dispatch: +92 333-4655210
+      </p>
+    </aside>
+  </main>
+
+  <!-- Dealer Access Modal -->
+  <div id="loginModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border-t-4 border-[#0B2B6B]">
+      <h3 class="text-lg font-extrabold text-[#0B2B6B]">CLC Trade & Wholesale Access</h3>
+      <p class="text-xs text-slate-500 mt-1">
+        Enter your authorized CLC Dealer PIN to unlock Trade (T-P) or Wholesale (WSP/Dist) rates.
+      </p>
+      <input type="password" id="pinInput" placeholder="Enter Access Code..."
+        class="mt-4 w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:border-[#0B2B6B]" />
+      <p id="pinError" class="text-xs text-red-600 mt-1.5 hidden">Invalid PIN. Contact CLC Office.</p>
+      <div class="mt-5 flex gap-2">
+        <button onclick="verifyPin()" class="flex-1 bg-[#0B2B6B] text-white font-bold py-2.5 rounded-xl text-sm">
+          Unlock Rates
+        </button>
+        <button onclick="toggleLoginModal()" class="px-4 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-xl text-sm">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center mt-10">
+    <p class="font-bold text-white">CLC — Cables & Lighting Company</p>
+    <p class="mt-1">Official Distribution & Wholesale Portal | Lahore & Kasur</p>
+  </footer>
+
+  <!-- CORE DATA & LOGIC (Edit rates easily right here) -->
+  <script>
+    const WHATSAPP_NUMBER = "923334655210"; // Official CLC Number
+
+    // 12 Confirmed Products with Corrected Rate Hierarchy
+    const PRODUCTS = [
+      { id: 1,  name: "13W LED Bulb",         cat: "LED Bulb",      watt: "13W", warranty: "1 Year",  spec: "AC 85-265V | High Lumen", retail: 185,  tp: 145,  wsp: 135,  dist: 125 },
+      { id: 2,  name: "18W LED Bulb",         cat: "LED Bulb",      watt: "18W", warranty: "1 Year",  spec: "AC 85-265V | High Lumen", retail: 350,  tp: 330,  wsp: 315,  dist: 300 },
+      { id: 3,  name: "30W LED Bulb",         cat: "LED Bulb",      watt: "30W", warranty: "1 Year",  spec: "Heavy Duty | High Output", retail: 500,  tp: 480,  wsp: 465,  dist: 450 },
+      { id: 4,  name: "40W LED Bulb",         cat: "LED Bulb",      watt: "40W", warranty: "1 Year",  spec: "Industrial / Hall Light",  retail: 850,  tp: 800,  wsp: 780,  dist: 750 },
+      { id: 5,  name: "50W LED Bulb",         cat: "LED Bulb",      watt: "50W", warranty: "1 Year",  spec: "Ultra Bright | Surge Prot",retail: 1050, tp: 1000, wsp: 980,  dist: 950 },
+      { id: 6,  name: "SMD 7W Downlight",     cat: "SMD Downlight", watt: "7W",  warranty: "1 Year",  spec: "700 lm | AC 65-305V",     retail: 200,  tp: 185,  wsp: 175,  dist: 165 },
+      { id: 7,  name: "SMD 7W Downlight Pro", cat: "SMD Downlight", watt: "7W",  warranty: "2 Years", spec: "700 lm | Long Life IC",    retail: 250,  tp: 215,  wsp: 205,  dist: 195 },
+      { id: 8,  name: "SMD 7W (L-P Series)",  cat: "SMD Downlight", watt: "7W",  warranty: "Economy", spec: "Standard Ceiling Fit",     retail: 180,  tp: 165,  wsp: 155,  dist: 145 },
+      { id: 9,  name: "Ice Panel 12W",        cat: "Ice Panel",     watt: "12W", warranty: "1 Year",  spec: "Slim Edge-Lit Panel",      retail: 350,  tp: 300,  wsp: 285,  dist: 270 },
+      { id: 10, name: "Ice Panel 18W",        cat: "Ice Panel",     watt: "18W", warranty: "1 Year",  spec: "Slim Edge-Lit Panel",      retail: 450,  tp: 400,  wsp: 385,  dist: 370 },
+      { id: 11, name: "Batten Tube 40W",      cat: "Batten Tube",   watt: "40W", warranty: "1 Year",  spec: "4ft Linear LED Fitting",   retail: 950,  tp: 875,  wsp: 865,  dist: 850 },
+      { id: 12, name: "Batten Tube 60W",      cat: "Batten Tube",   watt: "60W", warranty: "1 Year",  spec: "Heavy Commercial Batten",  retail: 1150, tp: 1090, wsp: 1070, dist: 1050 }
+    ];
+
+    // Access Modes: 'RETAIL' | 'TP' | 'WSP' | 'DIST'
+    let currentTier = "RETAIL";
+    let cart = {}; // { productId: quantity }
+
+    function getActivePrice(product) {
+      if (currentTier === "TP") return product.tp;
+      if (currentTier === "WSP") return product.wsp;
+      if (currentTier === "DIST") return product.dist;
+      return product.retail;
+    }
+
+    function renderProducts() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const grid = document.getElementById("productGrid");
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = cat === "ALL" || p.cat === cat;
+        const matchSearch = p.name.toLowerCase().includes(search) || p.watt.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const price = getActivePrice(p);
+        const qty = cart[p.id] || 0;
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:border-[#0B2B6B] transition flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="bg-[#0B2B6B] text-white text-xs font-extrabold px-2.5 py-1 rounded-md">
+                  ${p.watt}
+                </span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+                  ${p.warranty} Warranty
+                </span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900">${p.name}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${p.spec}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 block font-bold">
+                  ${currentTier === "RETAIL" ? "Retail Price" : currentTier + " Rate"}
+                </span>
+                <span class="text-lg font-extrabold text-[#0B2B6B]">PKR ${price}</span>
+              </div>
+
+              <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                <button onclick="updateQty(${p.id}, -1)" class="w-8 h-8 rounded-lg bg-white font-bold text-slate-700 shadow-sm">-</button>
+                <span class="w-7 text-center text-sm font-extrabold">${qty}</span>
+                <button onclick="updateQty(${p.id}, 1)" class="w-8 h-8 rounded-lg bg-[#0B2B6B] text-white font-bold shadow-sm">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderProducts();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = {};
+      renderProducts();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const ids = Object.keys(cart).map(Number);
+      let totalPcs = 0;
+      let totalAmt = 0;
+
+      if (ids.length === 0) {
+        container.innerHTML = `<p class="text-slate-400 text-center py-6 text-xs">Select quantity (+) on any product to calculate your bill automatically.</p>`;
+        document.getElementById("totalPieces").innerText = "0";
+        document.getElementById("totalAmount").innerText = "0";
+        return;
+      }
+
+      container.innerHTML = ids.map(id => {
+        const p = PRODUCTS.find(item => item.id === id);
+        const qty = cart[id];
+        const rate = getActivePrice(p);
+        const sub = qty * rate;
+        totalPcs += qty;
+        totalAmt += sub;
+
+        return `
+          <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 text-xs">
+            <div>
+              <p class="font-bold text-slate-800">${p.name}</p>
+              <p class="text-slate-500">${qty} pcs × Rs.${rate}</p>
+            </div>
+            <span class="font-extrabold text-[#0B2B6B]">Rs.${sub.toLocaleString()}</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("totalPieces").innerText = totalPcs.toLocaleString();
+      document.getElementById("totalAmount").innerText = totalAmt.toLocaleString();
+    }
+
+    function sendWhatsAppOrder() {
+      const ids = Object.keys(cart).map(Number);
+      if (ids.length === 0) {
+        alert("Please select at least 1 product before sending an order.");
+        return;
+      }
+
+      const shop = document.getElementById("customerShop").value.trim();
+      let totalPcs = 0;
+      let totalAmt = 0;
+
+      const lines = ids.map((id, idx) => {
+        const p = PRODUCTS.find(item => item.id === id);
+        const qty = cart[id];
+        const rate = getActivePrice(p);
+        const sub = qty * rate;
+        totalPcs += qty;
+        totalAmt += sub;
+        return `${idx + 1}. *${p.name}* (${p.warranty}) — ${qty} pcs @ Rs.${rate} = *Rs.${sub.toLocaleString()}*`;
+      });
+
+      let msg = `*CLC — OFFICIAL ORDER REQUEST*\n`;
+      msg += `*Rate Category:* ${currentTier}\n`;
+      if (shop) msg += `*Customer/Shop:* ${shop}\n`;
+      msg += `\n${lines.join("\n")}\n\n`;
+      msg += `*Total Pieces:* ${totalPcs}\n`;
+      msg += `*Net Payable:* PKR ${totalAmt.toLocaleString()}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Dealer PIN Modal Controls
+    function toggleLoginModal() {
+      const modal = document.getElementById("loginModal");
+      if (currentTier !== "RETAIL") {
+        // Logout back to public retail mode
+        currentTier = "RETAIL";
+        updateRoleUI();
+        return;
+      }
+      modal.classList.toggle("hidden");
+      modal.classList.toggle("flex");
+      document.getElementById("pinError").classList.add("hidden");
+    }
+
+    function verifyPin() {
+      const pin = document.getElementById("pinInput").value.trim().toUpperCase();
+      if (pin === "CLC-TP") {
+        currentTier = "TP";
+      } else if (pin === "CLC-WSP") {
+        currentTier = "WSP";
+      } else if (pin === "CLC-DIST") {
+        currentTier = "DIST";
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("loginModal").classList.add("hidden");
+      document.getElementById("loginModal").classList.remove("flex");
+      updateRoleUI();
+    }
+
+    function updateRoleUI() {
+      const badge = document.getElementById("roleBadge");
+      const btn = document.getElementById("authBtn");
+      const tierText = document.getElementById("activeTierText");
+
+      if (currentTier === "RETAIL") {
+        badge.innerText = "Public Retail Mode";
+        btn.innerText = "Dealer Login";
+        tierText.innerText = "Retail Price (MRP)";
+      } else {
+        badge.innerText = `${currentTier} Unlocked`;
+        btn.innerText = "Lock / Logout";
+        tierText.innerText = `${currentTier} Trade Tier`;
+      }
+      renderProducts();
+      renderCart();
+    }
+
+    // Initial Render
+    renderProducts();
+  </script>
+</body>
+</html>
