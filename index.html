@@ -1,359 +1,789 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CLC | Cables & Lighting Company — Official Catalog & B2B Portal</title>
+  <title>CLC — Cables & Lighting Company | Official LED Lighting Pakistan</title>
+  <meta name="description" content="CLC (Cables & Lighting Company) — Premium LED Bulbs, SMD Downlights, Ice Panels, and LED Batten Tube Lights in Lahore & Kasur, Pakistan. View specs, installation hole size guide, and order direct." />
+  <meta name="keywords" content="CLC Lighting, Cables and Lighting Company, CLC LED Bulb, SMD Downlight Hole Size, Batten Tube Light Pakistan, Wholesale LED Lahore Kasur" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://clc-lighting-nqvp.vercel.app/" />
+  
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "CLC - Cables & Lighting Company",
+    "url": "https://clc-lighting-nqvp.vercel.app/",
+    "telephone": "+923334655210",
+    "address": { "@type": "PostalAddress", "addressRegion": "Punjab", "addressCountry": "PK" }
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #eef2f9;
+      color: #0f172a;
+    }
+    /* Glassmorphism & Neumorphism Surfaces */
+    .glass-nav {
+      background: rgba(11, 37, 89, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 8px 8px 20px rgba(15, 23, 42, 0.06), -6px -6px 16px rgba(255, 255, 255, 0.9);
+    }
+    .neu-inset {
+      background: #e6ecf5;
+      box-shadow: inset 4px 4px 8px rgba(15, 23, 42, 0.08), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+    }
+    .neu-btn {
+      background: linear-gradient(145deg, #ffffff, #e2e8f2);
+      box-shadow: 5px 5px 12px rgba(15, 23, 42, 0.08), -5px -5px 12px rgba(255, 255, 255, 0.95);
+      transition: all 0.25s ease;
+    }
+    .neu-btn:active {
+      box-shadow: inset 3px 3px 6px rgba(15, 23, 42, 0.12), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+    }
+    /* Bulb Glow & Rotation Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .bulb-lit-glow {
+      filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.9));
+    }
+    .blueprint-grid {
+      background-color: #0a1f44;
+      background-image: linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="antialiased selection:bg-amber-400 selection:text-slate-900">
 
-  <!-- Top Brand Header (Royal Blue & Golden Yellow Theme from CLC Box) -->
-  <header class="bg-[#0B2B6B] text-white sticky top-0 z-40 shadow-lg border-b-4 border-amber-400">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="bg-white text-[#0B2B6B] font-extrabold text-2xl px-3 py-1 rounded-lg tracking-tighter shadow">
+  <!-- Glassmorphic Brand Header (Tap CLC Logo 5 times for Owner/Dealer Mode) -->
+  <header class="glass-nav text-white sticky top-0 z-40 border-b border-white/15 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div onclick="secretLogoTap()" class="flex items-center gap-3 cursor-pointer select-none">
+        <div class="bg-gradient-to-br from-white to-slate-200 text-[#0B2559] font-extrabold text-2xl px-3.5 py-1 rounded-xl tracking-tighter shadow-md">
           CLC
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight leading-none">
             Cables & Lighting Company
-          </h1>
-          <p class="text-[11px] text-amber-300 font-medium mt-1">
-            Official LED Lighting Catalog & Wholesale Distribution
-          </p>
+          </span>
+          <span id="ownerBadge" class="text-[11px] text-amber-300 font-medium tracking-wide">
+            Engineered Brightness • Pakistan
+          </span>
         </div>
       </div>
 
-      <!-- Access Level Badge & Dealer Unlock Button -->
-      <div class="flex items-center gap-2">
-        <span id="roleBadge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white/15 text-amber-300 border border-amber-400/40">
-          Public Retail Mode
-        </span>
-        <button onclick="toggleLoginModal()" id="authBtn"
-          class="bg-amber-400 hover:bg-amber-300 text-[#0B2B6B] font-extrabold text-xs sm:text-sm px-4 py-2 rounded-lg shadow transition">
-          Dealer Login
-        </button>
-      </div>
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-200">
+        <a href="#sec-bulbs" class="hover:text-amber-300 transition">LED Bulbs</a>
+        <a href="#sec-smd" class="hover:text-amber-300 transition">SMD & Ice Panels</a>
+        <a href="#sec-batten" class="hover:text-amber-300 transition">Batten Lights</a>
+        <a href="#sec-guide" class="hover:text-amber-300 transition">Size & Install Guide</a>
+        <a href="#sec-policy" class="hover:text-amber-300 transition">Warranty & Policy</a>
+      </nav>
+
+      <a href="#order-dock" class="bg-amber-400 hover:bg-amber-300 text-[#0B2559] font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-1.5">
+        <span>Estimate Cart</span>
+        <span id="navCartCount" class="bg-[#0B2559] text-white px-2 py-0.5 rounded-full text-[10px]">0</span>
+      </a>
     </div>
   </header>
 
-  <!-- Search & Category Filter Bar -->
-  <section class="bg-white border-b border-slate-200 py-4 px-4 shadow-sm">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row gap-3">
-      <input type="text" id="searchInput" oninput="renderProducts()"
-        placeholder="Search by Watt (e.g. 13W, 40W) or Product Name..."
-        class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#0B2B6B]" />
+  <!-- HERO BANNER: Interactive Multi-Bulb & Light Temperature Showcase -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-[#07193d] via-[#0B2559] to-[#133b8a] text-white py-10 sm:py-14 px-4 border-b-4 border-amber-400">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       
-      <select id="categoryFilter" onchange="renderProducts()"
-        class="border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-50 focus:outline-none focus:border-[#0B2B6B]">
-        <option value="ALL">All Categories (12 Items)</option>
-        <option value="LED Bulb">LED Bulbs (13W - 50W)</option>
-        <option value="SMD Downlight">SMD Downlights (7W)</option>
-        <option value="Ice Panel">Ice Panels (12W - 18W)</option>
-        <option value="Batten Tube">Batten Tube Lights (40W - 60W)</option>
-      </select>
+      <!-- Left Banner Copy & Interactive Specs -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          <span>CLC Official Series • AC 85V–265V Surge Protected</span>
+        </div>
+
+        <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          13W Prime A60 <span class="text-amber-400">LED Bulb</span>
+        </h1>
+        <p id="heroDesc" class="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+          High-lumen SMD technology with instant flicker-free ignition, 25,000-hour lifespan, and 1-year replacement guarantee.
+        </p>
+
+        <!-- Dynamic Banner Specs Pills -->
+        <div id="heroSpecs" class="grid grid-cols-3 gap-3 max-w-lg pt-1">
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3">
+            <span class="text-[10px] text-slate-300 uppercase block">Output</span>
+            <strong class="text-sm sm:text-base text-amber-300">1300 Lumens</strong>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3">
+            <span class="text-[10px] text-slate-300 uppercase block">Spectrum</span>
+            <strong class="text-sm sm:text-base text-white">6500K White</strong>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3">
+            <span class="text-[10px] text-slate-300 uppercase block">Warranty</span>
+            <strong class="text-sm sm:text-base text-emerald-300">1 Year CLC</strong>
+          </div>
+        </div>
+
+        <!-- Clickable Banner Selector Tabs (3 Bulbs / Lights) -->
+        <div class="pt-2">
+          <span class="text-[11px] text-slate-400 uppercase tracking-wider font-bold block mb-2">
+            Tap a Model to Preview Light & Open Details:
+          </span>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="selectHeroSlide(0)" id="slideBtn0" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-400 text-[#0B2559] shadow-lg transition">
+              13W LED Bulb (6500K)
+            </button>
+            <button onclick="selectHeroSlide(1)" id="slideBtn1" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+              7W SMD Downlight (3000K Warm)
+            </button>
+            <button onclick="selectHeroSlide(2)" id="slideBtn2" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+              40W Batten Tube (4000K Natural)
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <button id="heroActionBtn" onclick="openBulbModal(1)" class="bg-white text-[#0B2559] hover:bg-amber-300 font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-xl transition">
+            Inspect 3D Holder Animation & Box →
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Banner Visual Stage (Clickable Bulb / Light Preview) -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div id="heroVisualCard" onclick="openBulbModal(currentHeroProductId)"
+          class="cursor-pointer relative w-full max-w-sm rounded-3xl p-6 bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl flex flex-col items-center text-center group">
+          <div id="heroAmbientGlow" class="absolute inset-0 rounded-3xl bg-sky-400/20 blur-2xl transition-all duration-500"></div>
+          <div id="heroSvgContainer" class="relative z-10 w-48 h-48 flex items-center justify-center animate-float">
+            <!-- Injected Dynamic SVG Light -->
+          </div>
+          <span class="relative z-10 mt-3 text-xs font-bold text-amber-300 bg-black/30 px-3 py-1 rounded-full">
+            Tap Visual to Launch Interactive Animation
+          </span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Main Workspace -->
-  <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1 w-full">
-    
-    <!-- Product Grid (Left 2 Columns) -->
-    <div class="lg:col-span-2">
-      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Products injected automatically by JS -->
+  <!-- Category Quick Jump Bar -->
+  <div class="max-w-7xl mx-auto px-4 mt-8">
+    <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2">
+        <a href="#sec-bulbs" class="neu-btn px-4 py-2 rounded-xl text-xs font-extrabold text-[#0B2559]">LED Bulbs</a>
+        <a href="#sec-smd" class="neu-btn px-4 py-2 rounded-xl text-xs font-extrabold text-[#0B2559]">SMD & Ice Panels</a>
+        <a href="#sec-batten" class="neu-btn px-4 py-2 rounded-xl text-xs font-extrabold text-[#0B2559]">High-Span & Batten</a>
+        <a href="#sec-guide" class="neu-btn px-4 py-2 rounded-xl text-xs font-extrabold text-amber-700">Cut-Out Size Guide</a>
       </div>
+      <input type="text" id="searchBox" oninput="renderAllSections()" placeholder="Quick search watt (e.g. 13W, 7W, 40W)..."
+        class="neu-inset rounded-xl px-4 py-2 text-xs w-full sm:w-64 focus:outline-none" />
     </div>
+  </div>
 
-    <!-- Auto-Bill & WhatsApp Order Summary (Right Column) -->
-    <aside class="bg-white border-2 border-[#0B2B6B]/15 rounded-2xl p-5 shadow-md h-fit sticky top-24">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
-        <h2 class="text-lg font-extrabold text-[#0B2B6B]">Order Estimate Sheet</h2>
-        <button onclick="clearCart()" class="text-xs text-red-600 font-semibold hover:underline">Clear All</button>
+  <!-- MAIN CATALOG SECTIONS -->
+  <main class="max-w-7xl mx-auto px-4 py-8 space-y-12">
+
+    <!-- Section 1: LED Bulbs -->
+    <section id="sec-bulbs" class="scroll-mt-24">
+      <div class="flex items-end justify-between border-b-2 border-[#0B2559]/15 pb-3 mb-5">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">Series 01</span>
+          <h2 class="text-2xl font-extrabold text-[#0B2559]">CLC LED Bulbs (Standard & High-Watt)</h2>
+        </div>
+        <span class="text-xs text-slate-500 hidden sm:inline">Tap any card for Box & Holder Animation</span>
       </div>
+      <div id="grid-bulbs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
 
-      <div id="cartItems" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-sm">
-        <p class="text-slate-400 text-center py-6 text-xs">
-          Select quantity (+) on any product to calculate your bill automatically.
+    <!-- Section 2: SMD Downlights & Ice Panels -->
+    <section id="sec-smd" class="scroll-mt-24">
+      <div class="flex items-end justify-between border-b-2 border-[#0B2559]/15 pb-3 mb-5">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">Series 02</span>
+          <h2 class="text-2xl font-extrabold text-[#0B2559]">SMD Downlights & Slim Ice Panels</h2>
+        </div>
+        <span class="text-xs text-slate-500 hidden sm:inline">Recessed Ceiling Series</span>
+      </div>
+      <div id="grid-smd" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Section 3: High-Span & Batten Tube Lights -->
+    <section id="sec-batten" class="scroll-mt-24">
+      <div class="flex items-end justify-between border-b-2 border-[#0B2559]/15 pb-3 mb-5">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">Series 03</span>
+          <h2 class="text-2xl font-extrabold text-[#0B2559]">High-Span & LED Batten Tube Lights</h2>
+        </div>
+        <span class="text-xs text-slate-500 hidden sm:inline">Linear Surface Fittings</span>
+      </div>
+      <div id="grid-batten" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ENGINEERING SIZE & INSTALLATION BLUEPRINT GUIDE (Like Brand Apparel Size Charts) -->
+    <section id="sec-guide" class="scroll-mt-24 blueprint-grid text-white rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-sky-400/30">
+      <div class="max-w-3xl mb-8">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Technical Blueprint • CLC Engineering</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Ceiling Cut-Out Hole Size & Installation Guide</h2>
+        <p class="text-xs sm:text-sm text-sky-200 mt-2">
+          Exact hole dimensions (in inches) for false ceiling SMD Downlights, Ice Panels, and mounting steps for LED Batten Tube Lights.
         </p>
       </div>
 
-      <div class="border-t border-slate-200 mt-4 pt-4 space-y-2">
-        <div class="flex justify-between text-xs text-slate-500">
-          <span>Active Price Tier:</span>
-          <span id="activeTierText" class="font-bold text-[#0B2B6B]">Retail Price (MRP)</span>
+      <!-- Technical Outline Blueprint Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        
+        <!-- Outline 1: 7W SMD Downlight -->
+        <div class="bg-white/5 border border-sky-400/30 rounded-2xl p-5">
+          <svg viewBox="0 0 220 130" class="w-full h-32 stroke-sky-300 fill-none" stroke-width="1.5">
+            <!-- Outer Rim -->
+            <ellipse cx="110" cy="60" rx="75" ry="28" stroke-dasharray="4 2" />
+            <!-- Cut-out Inner Hole -->
+            <ellipse cx="110" cy="60" rx="52" ry="19" stroke="#fbbf24" stroke-width="2" />
+            <!-- Spring Clips -->
+            <path d="M35 60 L20 35 L32 32" stroke="#38bdf8" />
+            <path d="M185 60 L200 35 L188 32" stroke="#38bdf8" />
+            <!-- Dimension Line -->
+            <line x1="58" y1="102" x2="162" y2="102" stroke="#fbbf24" />
+            <line x1="58" y1="96" x2="58" y2="108" stroke="#fbbf24" />
+            <line x1="162" y1="96" x2="162" y2="108" stroke="#fbbf24" />
+            <text x="110" y="120" fill="#fbbf24" stroke="none" font-size="11" font-family="monospace" text-anchor="middle">HOLE CUT-OUT: 3.5 INCHES</text>
+          </svg>
+          <h3 class="font-bold text-amber-300 text-sm mt-2">7W SMD Downlight (Standard & Pro)</h3>
+          <p class="text-xs text-slate-300 mt-1">Outer Rim: 4.5" | Ceiling Hole: <strong>3.5" (90mm)</strong> | Depth: 1.5"</p>
         </div>
-        <div class="flex justify-between text-sm font-semibold text-slate-700">
-          <span>Total Items (Pieces):</span>
-          <span id="totalPieces">0</span>
+
+        <!-- Outline 2: 12W & 18W Ice Panel -->
+        <div class="bg-white/5 border border-sky-400/30 rounded-2xl p-5">
+          <svg viewBox="0 0 220 130" class="w-full h-32 stroke-sky-300 fill-none" stroke-width="1.5">
+            <rect x="35" y="25" width="150" height="62" rx="8" stroke-dasharray="4 2" />
+            <rect x="52" y="34" width="116" height="44" rx="4" stroke="#fbbf24" stroke-width="2" />
+            <line x1="52" y1="102" x2="168" y2="102" stroke="#fbbf24" />
+            <line x1="52" y1="96" x2="52" y2="108" stroke="#fbbf24" />
+            <line x1="168" y1="96" x2="168" y2="108" stroke="#fbbf24" />
+            <text x="110" y="120" fill="#fbbf24" stroke="none" font-size="10.5" font-family="monospace" text-anchor="middle">12W: 5.5" HOLE | 18W: 7.5" HOLE</text>
+          </svg>
+          <h3 class="font-bold text-amber-300 text-sm mt-2">12W & 18W Slim Ice Panels</h3>
+          <p class="text-xs text-slate-300 mt-1">12W Cut-out: <strong>5.5" (140mm)</strong> | 18W Cut-out: <strong>7.5" (190mm)</strong></p>
         </div>
-        <div class="flex justify-between text-lg font-extrabold text-[#0B2B6B] pt-1">
-          <span>Net Total:</span>
-          <span>PKR <span id="totalAmount">0</span></span>
+
+        <!-- Outline 3: 40W & 60W LED Batten Light -->
+        <div class="bg-white/5 border border-sky-400/30 rounded-2xl p-5">
+          <svg viewBox="0 0 220 130" class="w-full h-32 stroke-sky-300 fill-none" stroke-width="1.5">
+            <rect x="20" y="45" width="180" height="22" rx="4" stroke="#fbbf24" stroke-width="2" />
+            <!-- Mounting Clips -->
+            <rect x="45" y="38" width="10" height="7" stroke="#38bdf8" />
+            <rect x="165" y="38" width="10" height="7" stroke="#38bdf8" />
+            <line x1="20" y1="95" x2="200" y2="95" stroke="#fbbf24" />
+            <text x="110" y="115" fill="#fbbf24" stroke="none" font-size="10.5" font-family="monospace" text-anchor="middle">LENGTH: 48 INCHES (4 FEET)</text>
+          </svg>
+          <h3 class="font-bold text-amber-300 text-sm mt-2">40W & 60W Batten Tube Light</h3>
+          <p class="text-xs text-slate-300 mt-1">Surface Wall/Ceiling Fit — <strong>No Ceiling Hole Needed</strong> (2 Steel Clips Included)</p>
         </div>
       </div>
 
-      <!-- Customer / Shop Name Optional Input -->
-      <div class="mt-4">
-        <input type="text" id="customerShop" placeholder="Your Name / Shop Name & City (Optional)"
-          class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0B2B6B]" />
+      <!-- Step-by-Step Visual Installation Guide -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 border-t border-sky-400/20 pt-6 text-xs">
+        <div class="bg-white/5 p-4 rounded-xl">
+          <span class="text-amber-400 font-mono font-bold block mb-1">STEP 01 • POWER OFF</span>
+          Switch off main breaker before touching ceiling wires or B22/E27 holders.
+        </div>
+        <div class="bg-white/5 p-4 rounded-xl">
+          <span class="text-amber-400 font-mono font-bold block mb-1">STEP 02 • CUT HOLE</span>
+          Cut exact 3.5" (7W), 5.5" (12W), or 7.5" (18W) circle in gypsum/POP ceiling.
+        </div>
+        <div class="bg-white/5 p-4 rounded-xl">
+          <span class="text-amber-400 font-mono font-bold block mb-1">STEP 03 • WIRE DRIVER</span>
+          Connect AC Live/Neutral wires to CLC Driver and fold both spring clips upward.
+        </div>
+        <div class="bg-white/5 p-4 rounded-xl">
+          <span class="text-amber-400 font-mono font-bold block mb-1">STEP 04 • SNAP FIT</span>
+          Push SMD panel into ceiling hole until spring clips lock flush against the board.
+        </div>
       </div>
+    </section>
 
-      <!-- Direct WhatsApp Dispatch Button -->
-      <button onclick="sendWhatsAppOrder()"
-        class="mt-4 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm transition">
-        <span>Send Order on WhatsApp</span>
-      </button>
-      <p class="text-[11px] text-center text-slate-400 mt-2">
-        Direct Dispatch: +92 333-4655210
-      </p>
-    </aside>
+    <!-- ESTIMATE CART & DIRECT WHATSAPP DISPATCH -->
+    <section id="order-dock" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div class="lg:col-span-2">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+            <h2 class="text-xl font-extrabold text-[#0B2559]">Your Selection & Estimate Sheet</h2>
+            <button onclick="clearCart()" class="text-xs font-bold text-red-600 hover:underline">Reset List</button>
+          </div>
+          <div id="cartList" class="space-y-2.5 text-sm">
+            <p class="text-slate-400 text-xs py-4">Add quantities (+) on any product above to generate an instant estimate.</p>
+          </div>
+        </div>
+
+        <div class="neu-inset rounded-2xl p-5 space-y-3">
+          <div class="flex justify-between text-xs text-slate-600">
+            <span>Pricing Mode:</span>
+            <strong id="tierLabel" class="text-[#0B2559]">Official Retail (MRP)</strong>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-slate-700">
+            <span>Total Units:</span>
+            <span id="sumPieces">0 pcs</span>
+          </div>
+          <div class="flex justify-between text-xl font-extrabold text-[#0B2559] border-t border-slate-300 pt-2">
+            <span>Net Estimate:</span>
+            <span>PKR <span id="sumAmount">0</span></span>
+          </div>
+
+          <input type="text" id="buyerInfo" placeholder="Your Name / Shop Name & City"
+            class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none" />
+
+          <button onclick="dispatchWhatsApp()"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 rounded-xl shadow-lg text-sm transition">
+            Send Order on WhatsApp →
+          </button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Dealer Access Modal -->
-  <div id="loginModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border-t-4 border-[#0B2B6B]">
-      <h3 class="text-lg font-extrabold text-[#0B2B6B]">CLC Trade & Wholesale Access</h3>
-      <p class="text-xs text-slate-500 mt-1">
-        Enter your authorized CLC Dealer PIN to unlock Trade (T-P) or Wholesale (WSP/Dist) rates.
-      </p>
-      <input type="password" id="pinInput" placeholder="Enter Access Code..."
-        class="mt-4 w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:border-[#0B2B6B]" />
-      <p id="pinError" class="text-xs text-red-600 mt-1.5 hidden">Invalid PIN. Contact CLC Office.</p>
-      <div class="mt-5 flex gap-2">
-        <button onclick="verifyPin()" class="flex-1 bg-[#0B2B6B] text-white font-bold py-2.5 rounded-xl text-sm">
-          Unlock Rates
-        </button>
-        <button onclick="toggleLoginModal()" class="px-4 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-xl text-sm">
-          Cancel
-        </button>
+  <!-- FOOTER: Official QR Code, Policies & Company Details -->
+  <footer id="sec-policy" class="bg-[#07193d] text-slate-300 border-t-4 border-amber-400 mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs leading-relaxed">
+      
+      <!-- Brand & Details -->
+      <div class="space-y-3">
+        <div class="inline-block bg-white text-[#0B2559] font-extrabold text-xl px-3 py-1 rounded-lg">CLC</div>
+        <h3 class="text-base font-bold text-white">Cables & Lighting Company</h3>
+        <p>
+          Manufacturers & Wholesale Distributors of High-Efficiency LED Bulbs, SMD Downlights, Slim Ice Panels, and Linear Batten Fittings across Punjab, Pakistan.
+        </p>
+        <p class="text-amber-300 font-semibold">Official Helpline / WhatsApp: +92 333-4655210</p>
+      </div>
+
+      <!-- Warranty & Privacy Policy -->
+      <div class="space-y-2">
+        <h4 class="text-sm font-extrabold text-white uppercase tracking-wider">Warranty & Privacy Policy</h4>
+        <ul class="space-y-1.5 text-slate-400">
+          <li>• <strong>Replacement Warranty:</strong> 1-Year / 2-Year replacement covers internal LED driver or chip failure under normal AC 85V–265V usage.</li>
+          <li>• <strong>Exclusions:</strong> Physical breakage, water submersion, or burnt circuits caused by 440V phase-to-phase faults are excluded.</li>
+          <li>• <strong>Privacy Policy:</strong> Customer names and order details submitted via WhatsApp are used strictly for invoice dispatch and Bilty tracking.</li>
+        </ul>
+      </div>
+
+      <!-- Scannable Official QR Code Box -->
+      <div class="flex flex-col items-center md:items-end justify-center">
+        <div class="bg-white p-3 rounded-2xl shadow-xl text-center">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=https://clc-lighting-nqvp.vercel.app/&color=0B2559"
+            alt="CLC Official Website QR Code" class="w-28 h-28 mx-auto" />
+          <span class="block text-[10px] font-extrabold text-[#0B2559] mt-1.5 uppercase">Scan Official CLC Portal</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="bg-[#040f26] text-center py-4 text-[11px] text-slate-500">
+      © 2026 CLC — Cables & Lighting Company. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE 3D SCROLL-TO-HOLDER ANIMATION MODAL -->
+  <div id="bulbModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden z-50 overflow-y-auto">
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-amber-400">
+        
+        <!-- Modal Header -->
+        <div class="bg-[#0B2559] text-white px-6 py-4 flex items-center justify-between">
+          <div>
+            <span id="modalCat" class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">CLC Product Showcase</span>
+            <h3 id="modalTitle" class="text-xl font-extrabold">13W LED Bulb</h3>
+          </div>
+          <button onclick="closeBulbModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 font-bold text-lg">✕</button>
+        </div>
+
+        <!-- Scrollable Interactive Stage inside Modal -->
+        <div id="modalScrollArea" onscroll="handleModalScroll()" class="max-h-[75vh] overflow-y-auto p-6 space-y-8">
+          
+          <!-- Stage 1: Packaging Box View -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
+            <!-- Packaging Box Render -->
+            <div class="mx-auto w-44 rounded-xl overflow-hidden shadow-xl border-2 border-[#0B2559] bg-white text-center">
+              <div class="bg-white py-2 px-3 border-b border-slate-200">
+                <span class="font-extrabold text-2xl text-[#0B2559] tracking-tighter block leading-none">CLC</span>
+                <span class="text-[8px] text-slate-500 uppercase">Cables & Lighting Company</span>
+              </div>
+              <div class="bg-[#0B2559] text-white p-3 space-y-2">
+                <span id="boxWattBadge" class="inline-block bg-red-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded">13 WATT</span>
+                <div id="boxMiniSvg" class="h-20 flex items-center justify-center"></div>
+                <span id="boxModelTag" class="block bg-amber-400 text-[#0B2559] text-[10px] font-extrabold py-0.5 rounded">LED BULB</span>
+              </div>
+            </div>
+
+            <!-- Multi-Angle Specs -->
+            <div class="space-y-2.5 text-xs">
+              <span class="inline-block bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded-full">Packaging & Technical Specs</span>
+              <h4 id="modalSub" class="text-base font-extrabold text-slate-900">AC 85–265V | High Lumen</h4>
+              <p id="modalHoleSpec" class="text-slate-600">Standard B22 Pin / E27 Screw Base. Instant start without flicker.</p>
+              <div class="pt-2 flex items-center justify-between border-t border-slate-200">
+                <span class="text-slate-500 font-semibold">Unit Rate:</span>
+                <span id="modalPrice" class="text-xl font-extrabold text-[#0B2559]">PKR 185</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 2: Scroll-Driven Spinning Bulb Into Holder & Ignition -->
+          <div class="relative rounded-3xl bg-gradient-to-b from-slate-900 via-[#081736] to-slate-950 text-white p-6 text-center overflow-hidden border border-slate-700">
+            <p class="text-[11px] font-mono uppercase tracking-widest text-amber-400 mb-2">
+              ↓ Scroll Down Inside Box to Rotate Bulb Into Holder ↓
+            </p>
+
+            <!-- Fixed Ceiling Holder at Bottom -->
+            <div class="relative h-64 flex flex-col items-center justify-end">
+              
+              <!-- Moving & Spinning Bulb -->
+              <div id="animatedBulb" style="transform: translateY(-95px) rotate(0deg);" class="transition-transform duration-150 ease-out z-10">
+                <!-- Bulb SVG injected here -->
+              </div>
+
+              <!-- B22 / Ceiling Holder Socket -->
+              <div class="w-20 h-10 bg-gradient-to-b from-slate-600 to-slate-800 rounded-t-xl border-t-2 border-amber-400 flex items-center justify-center shadow-lg z-20">
+                <span class="text-[9px] font-mono text-slate-300">CLC HOLDER</span>
+              </div>
+            </div>
+
+            <!-- Ignition Tagline (Appears when Bulb locks into Holder) -->
+            <div id="ignitionBanner" class="opacity-0 transform translate-y-3 transition-all duration-500 mt-4 bg-amber-400/15 border border-amber-400/50 rounded-2xl p-4">
+              <span class="text-amber-300 font-extrabold text-sm sm:text-base block">
+                ⚡ INSTANT FULL-BRIGHTNESS IGNITION!
+              </span>
+              <span class="text-xs text-slate-200">
+                CLC Pure-Lumen Chip — Zero Flicker, Eye-Safe Daylight & Surge Protection.
+              </span>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   </div>
 
-  <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center mt-10">
-    <p class="font-bold text-white">CLC — Cables & Lighting Company</p>
-    <p class="mt-1">Official Distribution & Wholesale Portal | Lahore & Kasur</p>
-  </footer>
-
-  <!-- CORE DATA & LOGIC (Edit rates easily right here) -->
+  <!-- CORE DATA & INTERACTION ENGINE -->
   <script>
-    const WHATSAPP_NUMBER = "923334655210"; // Official CLC Number
+    const WHATSAPP_NO = "923334655210";
 
-    // 12 Confirmed Products with Corrected Rate Hierarchy
-    const PRODUCTS = [
-      { id: 1,  name: "13W LED Bulb",         cat: "LED Bulb",      watt: "13W", warranty: "1 Year",  spec: "AC 85-265V | High Lumen", retail: 185,  tp: 145,  wsp: 135,  dist: 125 },
-      { id: 2,  name: "18W LED Bulb",         cat: "LED Bulb",      watt: "18W", warranty: "1 Year",  spec: "AC 85-265V | High Lumen", retail: 350,  tp: 330,  wsp: 315,  dist: 300 },
-      { id: 3,  name: "30W LED Bulb",         cat: "LED Bulb",      watt: "30W", warranty: "1 Year",  spec: "Heavy Duty | High Output", retail: 500,  tp: 480,  wsp: 465,  dist: 450 },
-      { id: 4,  name: "40W LED Bulb",         cat: "LED Bulb",      watt: "40W", warranty: "1 Year",  spec: "Industrial / Hall Light",  retail: 850,  tp: 800,  wsp: 780,  dist: 750 },
-      { id: 5,  name: "50W LED Bulb",         cat: "LED Bulb",      watt: "50W", warranty: "1 Year",  spec: "Ultra Bright | Surge Prot",retail: 1050, tp: 1000, wsp: 980,  dist: 950 },
-      { id: 6,  name: "SMD 7W Downlight",     cat: "SMD Downlight", watt: "7W",  warranty: "1 Year",  spec: "700 lm | AC 65-305V",     retail: 200,  tp: 185,  wsp: 175,  dist: 165 },
-      { id: 7,  name: "SMD 7W Downlight Pro", cat: "SMD Downlight", watt: "7W",  warranty: "2 Years", spec: "700 lm | Long Life IC",    retail: 250,  tp: 215,  wsp: 205,  dist: 195 },
-      { id: 8,  name: "SMD 7W (L-P Series)",  cat: "SMD Downlight", watt: "7W",  warranty: "Economy", spec: "Standard Ceiling Fit",     retail: 180,  tp: 165,  wsp: 155,  dist: 145 },
-      { id: 9,  name: "Ice Panel 12W",        cat: "Ice Panel",     watt: "12W", warranty: "1 Year",  spec: "Slim Edge-Lit Panel",      retail: 350,  tp: 300,  wsp: 285,  dist: 270 },
-      { id: 10, name: "Ice Panel 18W",        cat: "Ice Panel",     watt: "18W", warranty: "1 Year",  spec: "Slim Edge-Lit Panel",      retail: 450,  tp: 400,  wsp: 385,  dist: 370 },
-      { id: 11, name: "Batten Tube 40W",      cat: "Batten Tube",   watt: "40W", warranty: "1 Year",  spec: "4ft Linear LED Fitting",   retail: 950,  tp: 875,  wsp: 865,  dist: 850 },
-      { id: 12, name: "Batten Tube 60W",      cat: "Batten Tube",   watt: "60W", warranty: "1 Year",  spec: "Heavy Commercial Batten",  retail: 1150, tp: 1090, wsp: 1070, dist: 1050 }
+    // 12 Confirmed Products with Installation Cut-Out Specs
+    const CATALOG = [
+      { id: 1,  sec: "bulbs",  name: "13W LED Bulb",         watt: "13W", warranty: "1 Year",  lumens: "1300 lm", hole: "Standard B22 / E27 Holder", spec: "AC 85-265V | High Lumen", retail: 185,  tp: 145,  wsp: 135,  dist: 125 },
+      { id: 2,  sec: "bulbs",  name: "18W LED Bulb",         watt: "18W", warranty: "1 Year",  lumens: "1800 lm", hole: "Standard B22 / E27 Holder", spec: "AC 85-265V | High Lumen", retail: 350,  tp: 330,  wsp: 315,  dist: 300 },
+      { id: 3,  sec: "bulbs",  name: "30W LED Bulb",         watt: "30W", warranty: "1 Year",  lumens: "3000 lm", hole: "Heavy B22 / E27 Holder",    spec: "Heavy Duty | High Output", retail: 500,  tp: 480,  wsp: 465,  dist: 450 },
+      { id: 4,  sec: "bulbs",  name: "40W LED Bulb",         watt: "40W", warranty: "1 Year",  lumens: "4000 lm", hole: "E27 / B22 Industrial Base", spec: "Industrial / Hall Light",  retail: 850,  tp: 800,  wsp: 780,  dist: 750 },
+      { id: 5,  sec: "bulbs",  name: "50W LED Bulb",         watt: "50W", warranty: "1 Year",  lumens: "5000 lm", hole: "E27 / B22 Industrial Base", spec: "Ultra Bright | Surge Prot",retail: 1050, tp: 1000, wsp: 980,  dist: 950 },
+      { id: 6,  sec: "smd",    name: "SMD 7W Downlight",     watt: "7W",  warranty: "1 Year",  lumens: "700 lm",  hole: "Ceiling Cut-Out: 3.5 Inch", spec: "700 lm | AC 65-305V",     retail: 200,  tp: 185,  wsp: 175,  dist: 165 },
+      { id: 7,  sec: "smd",    name: "SMD 7W Downlight Pro", watt: "7W",  warranty: "2 Years", lumens: "750 lm",  hole: "Ceiling Cut-Out: 3.5 Inch", spec: "Long Life IC Driver",      retail: 250,  tp: 215,  wsp: 205,  dist: 195 },
+      { id: 8,  sec: "smd",    name: "SMD 7W (L-P Series)",  watt: "7W",  warranty: "Economy", lumens: "650 lm",  hole: "Ceiling Cut-Out: 3.5 Inch", spec: "Standard Ceiling Fit",     retail: 180,  tp: 165,  wsp: 155,  dist: 145 },
+      { id: 9,  sec: "smd",    name: "Ice Panel 12W",        watt: "12W", warranty: "1 Year",  lumens: "1200 lm", hole: "Ceiling Cut-Out: 5.5 Inch", spec: "Slim Edge-Lit Panel",      retail: 350,  tp: 300,  wsp: 285,  dist: 270 },
+      { id: 10, sec: "smd",    name: "Ice Panel 18W",        watt: "18W", warranty: "1 Year",  lumens: "1800 lm", hole: "Ceiling Cut-Out: 7.5 Inch", spec: "Slim Edge-Lit Panel",      retail: 450,  tp: 400,  wsp: 385,  dist: 370 },
+      { id: 11, sec: "batten", name: "Batten Tube 40W",      watt: "40W", warranty: "1 Year",  lumens: "4000 lm", hole: "4ft Surface Wall Clips",    spec: "4ft Linear LED Fitting",   retail: 950,  tp: 875,  wsp: 865,  dist: 850 },
+      { id: 12, sec: "batten", name: "Batten Tube 60W",      watt: "60W", warranty: "1 Year",  lumens: "6000 lm", hole: "4ft Heavy Surface Clips",   spec: "Heavy Commercial Batten",  retail: 1150, tp: 1090, wsp: 1070, dist: 1050 }
     ];
 
-    // Access Modes: 'RETAIL' | 'TP' | 'WSP' | 'DIST'
-    let currentTier = "RETAIL";
-    let cart = {}; // { productId: quantity }
+    // Persistent Owner/Dealer Tier stored privately on your device only
+    let activeTier = localStorage.getItem("clc_private_tier") || "RETAIL";
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    let cart = {};
+    let currentHeroProductId = 1;
 
-    function getActivePrice(product) {
-      if (currentTier === "TP") return product.tp;
-      if (currentTier === "WSP") return product.wsp;
-      if (currentTier === "DIST") return product.dist;
-      return product.retail;
+    // Clean Vector SVG Generator for Bulbs, SMDs, and Battens
+    function getProductSvg(sec, lit = false) {
+      const glowClass = lit ? "bulb-lit-glow" : "";
+      const bulbFill = lit ? "#fef08a" : "#ffffff";
+      if (sec === "smd") {
+        return `<svg viewBox="0 0 120 120" class="w-24 h-24 ${glowClass}">
+          <circle cx="60" cy="60" r="50" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+          <circle cx="60" cy="60" r="38" fill="${bulbFill}" />
+          <text x="60" y="64" font-size="11" font-weight="800" fill="#0B2559" text-anchor="middle">CLC SMD</text>
+        </svg>`;
+      }
+      if (sec === "batten") {
+        return `<svg viewBox="0 0 180 70" class="w-36 h-16 ${glowClass}">
+          <rect x="10" y="22" width="160" height="22" rx="6" fill="${bulbFill}" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="10" y="22" width="18" height="22" rx="3" fill="#0B2559"/>
+          <rect x="152" y="22" width="18" height="22" rx="3" fill="#0B2559"/>
+          <text x="90" y="37" font-size="10" font-weight="800" fill="#0B2559" text-anchor="middle">CLC BATTEN</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 120 150" class="w-24 h-28 ${glowClass}">
+        <path d="M35 55 C35 25, 85 25, 85 55 C85 75, 74 85, 74 102 L46 102 C46 85, 35 75, 35 55 Z" fill="${bulbFill}" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="47" y="102" width="26" height="22" rx="4" fill="#94a3b8"/>
+        <line x1="47" y1="109" x2="73" y2="109" stroke="#475569" stroke-width="2"/>
+        <line x1="47" y1="116" x2="73" y2="116" stroke="#475569" stroke-width="2"/>
+        <text x="60" y="62" font-size="12" font-weight="900" fill="#0B2559" text-anchor="middle">CLC</text>
+      </svg>`;
     }
 
-    function renderProducts() {
-      const search = document.getElementById("searchInput").value.toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
-      const grid = document.getElementById("productGrid");
+    // Hero Banner Slides
+    const HERO_SLIDES = [
+      {
+        prodId: 1, sec: "bulbs",
+        title: `13W Prime A60 <span class="text-amber-400">LED Bulb</span>`,
+        desc: "High-lumen 6500K crisp daylight bulb with instant flicker-free ignition, 25,000-hour lifespan, and 1-year CLC guarantee.",
+        specs: [["Output", "1300 Lumens"], ["Spectrum", "6500K White"], ["Warranty", "1 Year CLC"]],
+        glow: "bg-sky-400/25"
+      },
+      {
+        prodId: 6, sec: "smd",
+        title: `7W Ultra-Slim <span class="text-amber-300">SMD Downlight</span>`,
+        desc: "Precision 3.5-inch false ceiling cut-out panel engineered for wide AC 65V–305V voltage stability.",
+        specs: [["Cut-Out Hole", "3.5 Inches"], ["Voltage", "65V–305V"], ["Warranty", "1 & 2 Years"]],
+        glow: "bg-amber-400/30"
+      },
+      {
+        prodId: 11, sec: "batten",
+        title: `40W & 60W <span class="text-emerald-300">Batten Tube Light</span>`,
+        desc: "4-foot linear surface-mount LED batten fitting—zero choke required, snap-fit steel clips included.",
+        specs: [["Length", "4 Feet (48\")"], ["Output", "4000–6000 lm"], ["Mount", "Surface Clips"]],
+        glow: "bg-emerald-400/25"
+      }
+    ];
 
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = cat === "ALL" || p.cat === cat;
-        const matchSearch = p.name.toLowerCase().includes(search) || p.watt.toLowerCase().includes(search);
-        return matchCat && matchSearch;
+    function selectHeroSlide(idx) {
+      const s = HERO_SLIDES[idx];
+      currentHeroProductId = s.prodId;
+      document.getElementById("heroTitle").innerHTML = s.title;
+      document.getElementById("heroDesc").innerText = s.desc;
+      document.getElementById("heroAmbientGlow").className = `absolute inset-0 rounded-3xl ${s.glow} blur-2xl transition-all duration-500`;
+      document.getElementById("heroSvgContainer").innerHTML = getProductSvg(s.sec, true);
+      document.getElementById("heroSpecs").innerHTML = s.specs.map(sp => `
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3">
+          <span class="text-[10px] text-slate-300 uppercase block">${sp[0]}</span>
+          <strong class="text-xs sm:text-sm text-white">${sp[1]}</strong>
+        </div>
+      `).join("");
+
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById(`slideBtn${i}`);
+        btn.className = i === idx
+          ? "px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-400 text-[#0B2559] shadow-lg transition"
+          : "px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition";
       });
-
-      grid.innerHTML = filtered.map(p => {
-        const price = getActivePrice(p);
-        const qty = cart[p.id] || 0;
-        return `
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:border-[#0B2B6B] transition flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-center mb-2">
-                <span class="bg-[#0B2B6B] text-white text-xs font-extrabold px-2.5 py-1 rounded-md">
-                  ${p.watt}
-                </span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">
-                  ${p.warranty} Warranty
-                </span>
-              </div>
-              <h3 class="text-base font-extrabold text-slate-900">${p.name}</h3>
-              <p class="text-xs text-slate-500 mt-0.5">${p.spec}</p>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <div>
-                <span class="text-[10px] uppercase tracking-wider text-slate-400 block font-bold">
-                  ${currentTier === "RETAIL" ? "Retail Price" : currentTier + " Rate"}
-                </span>
-                <span class="text-lg font-extrabold text-[#0B2B6B]">PKR ${price}</span>
-              </div>
-
-              <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
-                <button onclick="updateQty(${p.id}, -1)" class="w-8 h-8 rounded-lg bg-white font-bold text-slate-700 shadow-sm">-</button>
-                <span class="w-7 text-center text-sm font-extrabold">${qty}</span>
-                <button onclick="updateQty(${p.id}, 1)" class="w-8 h-8 rounded-lg bg-[#0B2B6B] text-white font-bold shadow-sm">+</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
     }
 
-    function updateQty(id, delta) {
+    function getPrice(p) {
+      if (activeTier === "TP") return p.tp;
+      if (activeTier === "WSP") return p.wsp;
+      if (activeTier === "DIST") return p.dist;
+      return p.retail;
+    }
+
+    function renderAllSections() {
+      const q = document.getElementById("searchBox").value.toLowerCase();
+      ["bulbs", "smd", "batten"].forEach(secKey => {
+        const container = document.getElementById(`grid-${secKey}`);
+        const items = CATALOG.filter(p => p.sec === secKey && (p.name.toLowerCase().includes(q) || p.watt.toLowerCase().includes(q)));
+        container.innerHTML = items.map(p => {
+          const price = getPrice(p);
+          const qty = cart[p.id] || 0;
+          return `
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-1">
+              <div onclick="openBulbModal(${p.id})" class="cursor-pointer">
+                <div class="flex justify-between items-start">
+                  <span class="bg-[#0B2559] text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">${p.watt}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${p.warranty} Warranty</span>
+                </div>
+                <div class="my-4 flex justify-center py-2 bg-white/60 rounded-xl border border-white">
+                  ${getProductSvg(p.sec, false)}
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900">${p.name}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">${p.spec}</p>
+                <span class="inline-block mt-2 text-[11px] font-semibold text-sky-800 bg-sky-100/80 px-2.5 py-0.5 rounded">
+                  ${p.hole}
+                </span>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">
+                    ${activeTier === "RETAIL" ? "Retail Price" : activeTier + " Rate"}
+                  </span>
+                  <span class="text-lg font-extrabold text-[#0B2559]">PKR ${price}</span>
+                </div>
+                <div class="flex items-center gap-2 neu-inset p-1 rounded-xl">
+                  <button onclick="changeQty(${p.id}, -1)" class="w-8 h-8 rounded-lg bg-white font-bold text-slate-700 shadow-sm">-</button>
+                  <span class="w-6 text-center text-xs font-extrabold">${qty}</span>
+                  <button onclick="changeQty(${p.id}, 1)" class="w-8 h-8 rounded-lg bg-[#0B2559] text-white font-bold shadow-sm">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    // Secret 5-Tap Logo Unlock (Only for your phone)
+    function secretLogoTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2000);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        const code = prompt("CLC Owner / Trade Key (Enter CLC-TP, CLC-WSP, CLC-DIST, or RESET):");
+        if (!code) return;
+        const clean = code.trim().toUpperCase();
+        if (clean === "RESET") {
+          localStorage.removeItem("clc_private_tier");
+          activeTier = "RETAIL";
+        } else if (["CLC-TP", "CLC-WSP", "CLC-DIST"].includes(clean)) {
+          activeTier = clean.replace("CLC-", "");
+          localStorage.setItem("clc_private_tier", activeTier);
+        }
+        updateTierDisplay();
+        renderAllSections();
+        renderCart();
+      }
+    }
+
+    function updateTierDisplay() {
+      const badge = document.getElementById("ownerBadge");
+      const label = document.getElementById("tierLabel");
+      if (activeTier === "RETAIL") {
+        badge.innerText = "Engineered Brightness • Pakistan";
+        label.innerText = "Official Retail (MRP)";
+      } else {
+        badge.innerText = `★ Private Device Mode: ${activeTier}`;
+        label.innerText = `Private ${activeTier} Rate`;
+      }
+    }
+
+    function changeQty(id, delta) {
       const next = (cart[id] || 0) + delta;
       if (next <= 0) delete cart[id];
       else cart[id] = next;
-      renderProducts();
+      renderAllSections();
       renderCart();
     }
 
     function clearCart() {
       cart = {};
-      renderProducts();
+      renderAllSections();
       renderCart();
     }
 
     function renderCart() {
-      const container = document.getElementById("cartItems");
+      const list = document.getElementById("cartList");
       const ids = Object.keys(cart).map(Number);
-      let totalPcs = 0;
-      let totalAmt = 0;
+      let pcs = 0, amt = 0;
+      document.getElementById("navCartCount").innerText = ids.reduce((a, b) => a + cart[b], 0);
 
       if (ids.length === 0) {
-        container.innerHTML = `<p class="text-slate-400 text-center py-6 text-xs">Select quantity (+) on any product to calculate your bill automatically.</p>`;
-        document.getElementById("totalPieces").innerText = "0";
-        document.getElementById("totalAmount").innerText = "0";
+        list.innerHTML = `<p class="text-slate-400 text-xs py-4">Add quantities (+) on any product above to generate an instant estimate.</p>`;
+        document.getElementById("sumPieces").innerText = "0 pcs";
+        document.getElementById("sumAmount").innerText = "0";
         return;
       }
 
-      container.innerHTML = ids.map(id => {
-        const p = PRODUCTS.find(item => item.id === id);
-        const qty = cart[id];
-        const rate = getActivePrice(p);
-        const sub = qty * rate;
-        totalPcs += qty;
-        totalAmt += sub;
-
+      list.innerHTML = ids.map(id => {
+        const p = CATALOG.find(x => x.id === id);
+        const q = cart[id];
+        const r = getPrice(p);
+        const sub = q * r;
+        pcs += q;
+        amt += sub;
         return `
-          <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 text-xs">
+          <div class="flex justify-between items-center bg-white/80 p-3 rounded-xl border border-slate-200 text-xs">
             <div>
-              <p class="font-bold text-slate-800">${p.name}</p>
-              <p class="text-slate-500">${qty} pcs × Rs.${rate}</p>
+              <strong class="text-slate-900">${p.name}</strong>
+              <span class="block text-slate-500">${q} pcs × Rs.${r}</span>
             </div>
-            <span class="font-extrabold text-[#0B2B6B]">Rs.${sub.toLocaleString()}</span>
+            <strong class="text-[#0B2559]">Rs.${sub.toLocaleString()}</strong>
           </div>
         `;
       }).join("");
 
-      document.getElementById("totalPieces").innerText = totalPcs.toLocaleString();
-      document.getElementById("totalAmount").innerText = totalAmt.toLocaleString();
+      document.getElementById("sumPieces").innerText = `${pcs} pcs`;
+      document.getElementById("sumAmount").innerText = amt.toLocaleString();
     }
 
-    function sendWhatsAppOrder() {
+    function dispatchWhatsApp() {
       const ids = Object.keys(cart).map(Number);
-      if (ids.length === 0) {
-        alert("Please select at least 1 product before sending an order.");
-        return;
-      }
-
-      const shop = document.getElementById("customerShop").value.trim();
-      let totalPcs = 0;
-      let totalAmt = 0;
-
-      const lines = ids.map((id, idx) => {
-        const p = PRODUCTS.find(item => item.id === id);
-        const qty = cart[id];
-        const rate = getActivePrice(p);
-        const sub = qty * rate;
-        totalPcs += qty;
-        totalAmt += sub;
-        return `${idx + 1}. *${p.name}* (${p.warranty}) — ${qty} pcs @ Rs.${rate} = *Rs.${sub.toLocaleString()}*`;
+      if (ids.length === 0) { alert("Please select at least 1 product first."); return; }
+      const buyer = document.getElementById("buyerInfo").value.trim();
+      let pcs = 0, amt = 0;
+      const rows = ids.map((id, i) => {
+        const p = CATALOG.find(x => x.id === id);
+        const q = cart[id];
+        const r = getPrice(p);
+        const sub = q * r;
+        pcs += q; amt += sub;
+        return `${i + 1}. *${p.name}* (${p.warranty}) — ${q} pcs @ Rs.${r} = *Rs.${sub.toLocaleString()}*`;
       });
-
-      let msg = `*CLC — OFFICIAL ORDER REQUEST*\n`;
-      msg += `*Rate Category:* ${currentTier}\n`;
-      if (shop) msg += `*Customer/Shop:* ${shop}\n`;
-      msg += `\n${lines.join("\n")}\n\n`;
-      msg += `*Total Pieces:* ${totalPcs}\n`;
-      msg += `*Net Payable:* PKR ${totalAmt.toLocaleString()}`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      let text = `*CLC — CABLES & LIGHTING COMPANY*\n*Rate Mode:* ${activeTier}\n`;
+      if (buyer) text += `*Customer/Shop:* ${buyer}\n`;
+      text += `\n${rows.join("\n")}\n\n*Total Quantity:* ${pcs} pcs\n*Net Estimate:* PKR ${amt.toLocaleString()}`;
+      window.open(`https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     }
 
-    // Dealer PIN Modal Controls
-    function toggleLoginModal() {
-      const modal = document.getElementById("loginModal");
-      if (currentTier !== "RETAIL") {
-        // Logout back to public retail mode
-        currentTier = "RETAIL";
-        updateRoleUI();
-        return;
-      }
-      modal.classList.toggle("hidden");
-      modal.classList.toggle("flex");
-      document.getElementById("pinError").classList.add("hidden");
+    // 3D Bulb-to-Holder Scroll Animation Modal
+    let currentModalSec = "bulbs";
+    function openBulbModal(id) {
+      const p = CATALOG.find(x => x.id === id) || CATALOG[0];
+      currentModalSec = p.sec;
+      document.getElementById("modalCat").innerText = `CLC ${p.sec.toUpperCase()} SERIES`;
+      document.getElementById("modalTitle").innerText = p.name;
+      document.getElementById("boxWattBadge").innerText = p.watt;
+      document.getElementById("boxModelTag").innerText = p.name.toUpperCase();
+      document.getElementById("boxMiniSvg").innerHTML = getProductSvg(p.sec, false);
+      document.getElementById("modalSub").innerText = `${p.lumens} | ${p.spec}`;
+      document.getElementById("modalHoleSpec").innerText = `${p.hole} — ${p.warranty} Official Replacement Warranty.`;
+      document.getElementById("modalPrice").innerText = `PKR ${getPrice(p)}`;
+
+      // Reset Animation State
+      const scrollBox = document.getElementById("modalScrollArea");
+      scrollBox.scrollTop = 0;
+      const bulbEl = document.getElementById("animatedBulb");
+      bulbEl.innerHTML = getProductSvg(p.sec, false);
+      bulbEl.style.transform = "translateY(-95px) rotate(0deg)";
+      document.getElementById("ignitionBanner").classList.add("opacity-0", "translate-y-3");
+
+      document.getElementById("bulbModal").classList.remove("hidden");
     }
 
-    function verifyPin() {
-      const pin = document.getElementById("pinInput").value.trim().toUpperCase();
-      if (pin === "CLC-TP") {
-        currentTier = "TP";
-      } else if (pin === "CLC-WSP") {
-        currentTier = "WSP";
-      } else if (pin === "CLC-DIST") {
-        currentTier = "DIST";
+    function handleModalScroll() {
+      const el = document.getElementById("modalScrollArea");
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      const progress = maxScroll > 0 ? Math.min(1, el.scrollTop / (maxScroll * 0.75)) : 1;
+
+      const bulbEl = document.getElementById("animatedBulb");
+      const translateY = -95 + (progress * 95); // Moves down into holder
+      const rotateDeg = progress * 720;        // Spins 2 full turns as it screws in
+      bulbEl.style.transform = `translateY(${translateY}px) rotate(${rotateDeg}deg)`;
+
+      const banner = document.getElementById("ignitionBanner");
+      if (progress >= 0.85) {
+        bulbEl.innerHTML = getProductSvg(currentModalSec, true);
+        banner.classList.remove("opacity-0", "translate-y-3");
       } else {
-        document.getElementById("pinError").classList.remove("hidden");
-        return;
+        bulbEl.innerHTML = getProductSvg(currentModalSec, false);
+        banner.classList.add("opacity-0", "translate-y-3");
       }
-      document.getElementById("pinInput").value = "";
-      document.getElementById("loginModal").classList.add("hidden");
-      document.getElementById("loginModal").classList.remove("flex");
-      updateRoleUI();
     }
 
-    function updateRoleUI() {
-      const badge = document.getElementById("roleBadge");
-      const btn = document.getElementById("authBtn");
-      const tierText = document.getElementById("activeTierText");
-
-      if (currentTier === "RETAIL") {
-        badge.innerText = "Public Retail Mode";
-        btn.innerText = "Dealer Login";
-        tierText.innerText = "Retail Price (MRP)";
-      } else {
-        badge.innerText = `${currentTier} Unlocked`;
-        btn.innerText = "Lock / Logout";
-        tierText.innerText = `${currentTier} Trade Tier`;
-      }
-      renderProducts();
-      renderCart();
+    function closeBulbModal() {
+      document.getElementById("bulbModal").classList.add("hidden");
     }
 
-    // Initial Render
-    renderProducts();
+    // Boot Application
+    selectHeroSlide(0);
+    updateTierDisplay();
+    renderAllSections();
+    renderCart();
   </script>
 </body>
 </html>
