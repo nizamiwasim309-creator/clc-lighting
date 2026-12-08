@@ -3,63 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CLC — Cables & Lighting Company | Official LED Store Pakistan</title>
-  <meta name="description" content="CLC (Cables & Lighting Company) — Buy LED Bulbs, SMD Downlights, Slim Ice Panels & LED Batten Lights in Pakistan. View 3D lighting showcase, ceiling hole size guide & order online." />
-  <meta name="keywords" content="CLC Lighting, Cables and Lighting Company, LED Bulb Pakistan, SMD Downlight Hole Size, Batten Tube Light Lahore Kasur" />
-  <meta name="robots" content="index, follow" />
+  <title>CLC — Cables & Lighting Company | Official 3D LED Store Pakistan</title>
+  <meta name="description" content="CLC (Cables & Lighting Company) — Interactive 3D LED Bulbs, Frameless Ice Panels & 4ft Batten Tube Lights in Pakistan." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Real 3D WebGL Engine (Three.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.4s ease; }
 
     /* Dynamic Role Themes */
-    body.theme-RETAIL { --brand-primary: #0B2559; --brand-accent: #2563EB; --brand-bg: #F1F5F9; --card-bg: rgba(255,255,255,0.88); }
-    body.theme-TP     { --brand-primary: #064E3B; --brand-accent: #10B981; --brand-bg: #ECFDF5; --card-bg: rgba(255,255,255,0.92); }
-    body.theme-WSP    { --brand-primary: #3B0764; --brand-accent: #9333EA; --brand-bg: #FAF5FF; --card-bg: rgba(255,255,255,0.92); }
-    body.theme-DIST   { --brand-primary: #111827; --brand-accent: #0284C7; --brand-bg: #E2E8F0; --card-bg: rgba(255,255,255,0.95); }
+    body.theme-RETAIL { --brand-primary: #0B2559; --brand-accent: #2563EB; --brand-bg: #F1F5F9; --card-bg: rgba(255,255,255,0.9); }
+    body.theme-TP     { --brand-primary: #064E3B; --brand-accent: #10B981; --brand-bg: #ECFDF5; --card-bg: rgba(255,255,255,0.94); }
+    body.theme-WSP    { --brand-primary: #3B0764; --brand-accent: #9333EA; --brand-bg: #FAF5FF; --card-bg: rgba(255,255,255,0.94); }
+    body.theme-DIST   { --brand-primary: #111827; --brand-accent: #0284C7; --brand-bg: #E2E8F0; --card-bg: rgba(255,255,255,0.96); }
 
     body { background-color: var(--brand-bg); }
     .brand-header { background: var(--brand-primary); }
     .brand-btn { background: var(--brand-primary); color: #fff; }
     .brand-btn:hover { opacity: 0.92; }
 
-    /* Glassmorphism & Neumorphism */
     .glass-panel {
       background: var(--card-bg);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.07);
+      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.08);
+    }
+    .glass-dark-modal {
+      background: rgba(11, 20, 38, 0.88);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .neu-slot {
       background: #E2E8F0;
       box-shadow: inset 3px 3px 7px rgba(15, 23, 42, 0.08), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
     }
-
-    /* 3D Commercial Studio Spin Animation (Philips/Nike Ad Style) */
-    @keyframes studioSpin3D {
-      0%   { transform: perspective(900px) rotateY(-22deg) translateY(0px); }
-      50%  { transform: perspective(900px) rotateY(22deg) translateY(-10px); }
-      100% { transform: perspective(900px) rotateY(-22deg) translateY(0px); }
-    }
-    .commercial-3d-spin {
-      animation: studioSpin3D 5s ease-in-out infinite;
-      transform-style: preserve-3d;
-    }
-    .studio-glow-cool { filter: drop-shadow(0 0 32px rgba(56, 189, 248, 0.85)); }
-    .studio-glow-warm { filter: drop-shadow(0 0 32px rgba(250, 204, 21, 0.9)); }
-    .studio-glow-nat  { filter: drop-shadow(0 0 32px rgba(255, 255, 255, 0.95)); }
-
     .blueprint-bg {
       background-color: #091B3E;
       background-image: linear-gradient(rgba(56,189,248,0.12) 1px, transparent 1px),
                         linear-gradient(90deg, rgba(56,189,248,0.12) 1px, transparent 1px);
       background-size: 22px 22px;
     }
+    #threeCanvasContainer canvas {
+      touch-action: none;
+      cursor: grab;
+      border-radius: 1.5rem;
+    }
+    #threeCanvasContainer canvas:active { cursor: grabbing; }
   </style>
 </head>
 <body class="theme-RETAIL text-slate-900 antialiased">
 
-  <!-- TOP NAVIGATION BAR (Tap CLC Logo 5 Times for Private Control Vault) -->
+  <!-- TOP NAVIGATION (Tap CLC 5 Times for Private Vault) -->
   <header class="brand-header text-white sticky top-0 z-40 shadow-lg border-b border-white/15">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between">
       <div onclick="handleLogoTap()" class="flex items-center gap-3 cursor-pointer select-none">
@@ -71,16 +66,16 @@
             Cables & Lighting Company
           </span>
           <span id="modeSubtitle" class="text-[11px] text-sky-300 font-medium">
-            Official Store & Architectural Lighting
+            Official 3D Interactive Lighting Store
           </span>
         </div>
       </div>
 
       <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-200">
         <a href="#sec-bulbs" class="hover:text-white">LED Bulbs</a>
-        <a href="#sec-smd" class="hover:text-white">SMD & Ice Panels</a>
-        <a href="#sec-batten" class="hover:text-white">Batten Lights</a>
-        <a href="#sec-guide" class="hover:text-white">Size & Install Guide</a>
+        <a href="#sec-smd" class="hover:text-white">Frameless Ice Panels</a>
+        <a href="#sec-batten" class="hover:text-white">4ft Batten Lights</a>
+        <a href="#sec-guide" class="hover:text-white">Hole Size Chart</a>
         <a href="#sec-checkout" class="hover:text-white">Checkout</a>
       </nav>
 
@@ -91,227 +86,138 @@
     </div>
   </header>
 
-  <!-- DARAZ / PHILIPS STYLE COMMERCIAL HERO POSTER & 3D STUDIO STAGE -->
-  <section class="relative overflow-hidden bg-gradient-to-r from-slate-950 via-[#0B2559] to-slate-900 text-white">
-    <!-- Architectural Interior Ambient Overlay -->
-    <div class="max-w-7xl mx-auto px-4 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      
-      <!-- Left: Commercial Poster Banner & Interactive Light Switcher -->
-      <div class="lg:col-span-7 space-y-5 z-10">
+  <!-- HERO BANNER (Tap Any Product to Launch 3D Unboxing Studio) -->
+  <section class="bg-gradient-to-r from-slate-950 via-[#0B2559] to-slate-900 text-white py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="space-y-4 max-w-2xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-300 text-xs font-bold">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>CLC Commercial & Home Lighting Series • Pakistan</span>
+          <span>Tap Any Product Card Below to Open 3D Box & Live Light Test</span>
         </div>
-
-        <h1 id="posterHeading" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          Illuminate Every Room with <span class="text-sky-400">Pure CLC Brilliance</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Rotate, Unbox & Test <span class="text-sky-400">CLC Lights in 3D</span>
         </h1>
-        <p id="posterSub" class="text-sm text-slate-300 max-w-xl leading-relaxed">
-          Engineered for Pakistani voltage fluctuations (AC 85V–265V). Zero flicker, high lumen output, and official replacement warranty.
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Inspect our official CLC retail packaging in 360°, flip the box to unbox the fixture, toss the box into the bin, twist into the socket, and test 6500K / 4000K / 3000K brightness live.
         </p>
-
-        <!-- Daraz-Style Clickable Product Banner Cards (Select Any to Preview & Open) -->
-        <div class="grid grid-cols-3 gap-3 pt-2 max-w-xl">
-          <button onclick="switchBannerShowcase(0)" id="banCard0" class="text-left p-3 rounded-2xl bg-white/15 border-2 border-sky-400 transition">
-            <span class="text-[10px] font-bold text-sky-300 block">LED BULBS</span>
-            <strong class="text-xs sm:text-sm block mt-0.5">13W – 50W</strong>
-            <span class="text-[10px] text-slate-300">6500K Daylight</span>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button onclick="open3DStudio(1)" class="bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition">
+            Launch 3D Bulb Studio (13W)
           </button>
-          <button onclick="switchBannerShowcase(1)" id="banCard1" class="text-left p-3 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/10 transition">
-            <span class="text-[10px] font-bold text-amber-300 block">SMD PANELS</span>
-            <strong class="text-xs sm:text-sm block mt-0.5">7W – 18W</strong>
-            <span class="text-[10px] text-slate-300">Ceiling Cut-Out</span>
+          <button onclick="open3DStudio(11)" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl border border-white/20 transition">
+            Test 4ft Batten Box in 3D
           </button>
-          <button onclick="switchBannerShowcase(2)" id="banCard2" class="text-left p-3 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/10 transition">
-            <span class="text-[10px] font-bold text-emerald-300 block">BATTEN TUBES</span>
-            <strong class="text-xs sm:text-sm block mt-0.5">40W – 60W</strong>
-            <span class="text-[10px] text-slate-300">4ft Linear Fit</span>
-          </button>
-        </div>
-
-        <div class="pt-2 flex flex-wrap gap-3">
-          <a id="posterJumpBtn" href="#sec-bulbs" class="bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition">
-            Explore Selected Category ↓
-          </a>
-          <a href="#sec-guide" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl border border-white/20 transition">
-            Ceiling Hole Size Guide
-          </a>
         </div>
       </div>
 
-      <!-- Right: Clean 3D Rotating Bulb Studio (Ad-Clean: No Expiry Text, Only CLC Logo & Glow) -->
-      <div class="lg:col-span-5 flex flex-col items-center">
-        <div class="relative w-full max-w-sm rounded-3xl bg-gradient-to-b from-white/10 to-white/5 border border-white/15 p-6 text-center shadow-2xl">
-          <div class="flex justify-between items-center text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-3">
-            <span>3D Studio View</span>
-            <span id="studioSpecTag" class="bg-sky-500/20 text-sky-300 px-2.5 py-0.5 rounded-full">13W • 1300 LM</span>
-          </div>
-
-          <!-- 3D Rotating Clean Bulb Graphic -->
-          <div id="studio3DStage" class="h-52 flex items-center justify-center commercial-3d-spin studio-glow-cool">
-            <!-- Dynamic SVG injected here -->
-          </div>
-
-          <!-- Interactive Light Spectrum Switcher (Cool / Natural / Warm) -->
-          <div class="mt-4 pt-3 border-t border-white/10">
-            <span class="text-[10px] text-slate-400 block mb-2">Test Light Color Temperature:</span>
-            <div class="flex justify-center gap-2">
-              <button onclick="setStudioGlow('cool')" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-sky-500/30 border border-sky-400 text-white">6500K White</button>
-              <button onclick="setStudioGlow('nat')" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-white/15 border border-white/30 text-white">4000K Natural</button>
-              <button onclick="setStudioGlow('warm')" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-500/30 border border-amber-400 text-amber-200">3000K Warm</button>
-            </div>
-          </div>
-        </div>
+      <!-- Quick Category Shortcuts -->
+      <div class="grid grid-cols-3 gap-3 w-full lg:w-auto">
+        <a href="#sec-bulbs" class="bg-white/10 hover:bg-white/15 border border-white/15 p-4 rounded-2xl text-center transition">
+          <span class="text-sky-300 font-extrabold text-xs block">LED BULBS</span>
+          <strong class="text-base block mt-1">13W–50W</strong>
+          <span class="text-[10px] text-slate-300">3D Box View</span>
+        </a>
+        <a href="#sec-smd" class="bg-white/10 hover:bg-white/15 border border-white/15 p-4 rounded-2xl text-center transition">
+          <span class="text-amber-300 font-extrabold text-xs block">ICE PANELS</span>
+          <strong class="text-base block mt-1">7W–18W</strong>
+          <span class="text-[10px] text-slate-300">Frameless</span>
+        </a>
+        <a href="#sec-batten" class="bg-white/10 hover:bg-white/15 border border-white/15 p-4 rounded-2xl text-center transition">
+          <span class="text-emerald-300 font-extrabold text-xs block">BATTEN 4FT</span>
+          <strong class="text-base block mt-1">40W–60W</strong>
+          <span class="text-[10px] text-slate-300">Long Box</span>
+        </a>
       </div>
-
     </div>
   </section>
 
-  <!-- SEARCH & FILTER BAR -->
+  <!-- SEARCH BAR -->
   <div class="max-w-7xl mx-auto px-4 mt-8">
     <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex flex-wrap gap-2 w-full sm:w-auto">
         <a href="#sec-bulbs" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white">LED Bulbs</a>
-        <a href="#sec-smd" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">SMD & Ice Panels</a>
-        <a href="#sec-batten" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">High-Span & Batten</a>
+        <a href="#sec-smd" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800">SMD & Frameless Ice Panels</a>
+        <a href="#sec-batten" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800">4ft Batten Tube Lights</a>
       </div>
-      <input type="text" id="catalogSearch" oninput="renderCatalog()" placeholder="Search by Watt (e.g. 13W, 7W, 40W)..."
+      <input type="text" id="catalogSearch" oninput="renderCatalog()" placeholder="Search Watt (13W, 7W, 12W, 40W, 60W)..."
         class="neu-slot rounded-xl px-4 py-2.5 text-xs w-full sm:w-72 focus:outline-none" />
     </div>
   </div>
 
-  <!-- PRODUCT SECTIONS -->
+  <!-- PRODUCT CATALOG -->
   <main class="max-w-7xl mx-auto px-4 py-8 space-y-12">
 
-    <!-- 1. LED BULBS -->
     <section id="sec-bulbs" class="scroll-mt-24">
       <div class="border-b-2 border-slate-200 pb-2.5 mb-5 flex justify-between items-end">
         <div>
           <span class="text-[11px] font-extrabold text-blue-600 uppercase">Category 01</span>
           <h2 class="text-2xl font-extrabold text-slate-900">CLC LED Bulbs (13W to 50W)</h2>
         </div>
-        <span class="text-xs text-slate-500">B22 Pin / E27 Screw Base</span>
+        <span class="text-xs text-slate-500">Tap Box to Open 3D Unboxing</span>
       </div>
       <div id="list-bulbs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- 2. SMD DOWNLIGHTS & ICE PANELS -->
     <section id="sec-smd" class="scroll-mt-24">
       <div class="border-b-2 border-slate-200 pb-2.5 mb-5 flex justify-between items-end">
         <div>
           <span class="text-[11px] font-extrabold text-blue-600 uppercase">Category 02</span>
-          <h2 class="text-2xl font-extrabold text-slate-900">SMD Downlights & Slim Ice Panels</h2>
+          <h2 class="text-2xl font-extrabold text-slate-900">SMD Downlights & Frameless Ice Panels</h2>
         </div>
-        <span class="text-xs text-slate-500">Recessed False Ceiling Lights</span>
+        <span class="text-xs text-slate-500">Bezel-Less Edge-to-Edge Glow</span>
       </div>
       <div id="list-smd" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- 3. HIGH-SPAN & BATTEN TUBE LIGHTS -->
     <section id="sec-batten" class="scroll-mt-24">
       <div class="border-b-2 border-slate-200 pb-2.5 mb-5 flex justify-between items-end">
         <div>
           <span class="text-[11px] font-extrabold text-blue-600 uppercase">Category 03</span>
-          <h2 class="text-2xl font-extrabold text-slate-900">High-Span & LED Batten Tube Lights</h2>
+          <h2 class="text-2xl font-extrabold text-slate-900">4-Foot LED Batten Tube Lights (40W & 60W)</h2>
         </div>
-        <span class="text-xs text-slate-500">4ft Linear Surface Fittings</span>
+        <span class="text-xs text-slate-500">Long Linear Box & Surface Clips</span>
       </div>
       <div id="list-batten" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- BRAND SIZE CHART & TECHNICAL INSTALLATION GUIDE (Blueprint Outlines) -->
+    <!-- BRAND SIZE CHART & TECHNICAL INSTALLATION GUIDE -->
     <section id="sec-guide" class="scroll-mt-24 blueprint-bg text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-sky-400/30">
-      <div class="max-w-2xl mb-8">
+      <div class="max-w-2xl mb-6">
         <span class="text-xs font-mono text-sky-400 uppercase tracking-widest">CLC Architectural Size Chart</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Ceiling Hole Cut-Out & Installation Guide</h2>
-        <p class="text-xs sm:text-sm text-slate-300 mt-2">
-          Check exact ceiling cut-out hole dimensions (in inches) before cutting POP/Gypsum boards, plus step-by-step wiring & clip mounting.
-        </p>
       </div>
 
-      <!-- Technical Outline Blueprints -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <!-- 7W SMD Outline -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-white/5 border border-sky-400/25 rounded-2xl p-5">
-          <svg viewBox="0 0 220 130" class="w-full h-32 stroke-sky-300 fill-none" stroke-width="1.5">
-            <ellipse cx="110" cy="58" rx="76" ry="28" stroke-dasharray="4 2" />
-            <ellipse cx="110" cy="58" rx="52" ry="19" stroke="#38bdf8" stroke-width="2.2" />
-            <path d="M34 58 L20 34 L32 31" stroke="#93c5fd" />
-            <path d="M186 58 L200 34 L188 31" stroke="#93c5fd" />
-            <line x1="58" y1="100" x2="162" y2="100" stroke="#38bdf8" />
-            <text x="110" y="118" fill="#7dd3fc" stroke="none" font-size="11" font-family="monospace" text-anchor="middle">HOLE CUT-OUT: 3.5 INCHES</text>
-          </svg>
-          <h3 class="font-bold text-white text-sm mt-2">7W SMD Downlight (All Models)</h3>
-          <p class="text-xs text-slate-300 mt-1">Outer Rim: 4.5" | Ceiling Hole: <strong>3.5" (90mm)</strong></p>
+          <h3 class="font-bold text-sky-300 text-sm">7W SMD Downlight (All Series)</h3>
+          <p class="text-xs text-slate-300 mt-1">Outer Rim: 4.5" | Ceiling Cut-Out Hole: <strong>3.5 Inches (90mm)</strong></p>
         </div>
-
-        <!-- 12W & 18W Ice Panel Outline -->
         <div class="bg-white/5 border border-sky-400/25 rounded-2xl p-5">
-          <svg viewBox="0 0 220 130" class="w-full h-32 stroke-sky-300 fill-none" stroke-width="1.5">
-            <rect x="35" y="25" width="150" height="60" rx="8" stroke-dasharray="4 2" />
-            <rect x="52" y="34" width="116" height="42" rx="4" stroke="#38bdf8" stroke-width="2.2" />
-            <line x1="52" y1="100" x2="168" y2="100" stroke="#38bdf8" />
-            <text x="110" y="118" fill="#7dd3fc" stroke="none" font-size="10.5" font-family="monospace" text-anchor="middle">12W: 5.5" HOLE | 18W: 7.5" HOLE</text>
-          </svg>
-          <h3 class="font-bold text-white text-sm mt-2">12W & 18W Slim Ice Panels</h3>
-          <p class="text-xs text-slate-300 mt-1">12W Hole: <strong>5.5" (140mm)</strong> | 18W Hole: <strong>7.5" (190mm)</strong></p>
+          <h3 class="font-bold text-sky-300 text-sm">12W & 18W Frameless Ice Panels</h3>
+          <p class="text-xs text-slate-300 mt-1">12W Hole: <strong>5.5" (140mm)</strong> | 18W Hole: <strong>7.5" (190mm)</strong> — Zero Bezel</p>
         </div>
-
-        <!-- 40W & 60W Batten Light Outline -->
         <div class="bg-white/5 border border-sky-400/25 rounded-2xl p-5">
-          <svg viewBox="0 0 220 130" class="w-full h-32 stroke-sky-300 fill-none" stroke-width="1.5">
-            <rect x="20" y="45" width="180" height="22" rx="4" stroke="#38bdf8" stroke-width="2.2" />
-            <rect x="46" y="38" width="10" height="7" stroke="#93c5fd" />
-            <rect x="164" y="38" width="10" height="7" stroke="#93c5fd" />
-            <line x1="20" y1="95" x2="200" y2="95" stroke="#38bdf8" />
-            <text x="110" y="115" fill="#7dd3fc" stroke="none" font-size="10.5" font-family="monospace" text-anchor="middle">48 INCHES (4 FEET) SURFACE FIT</text>
-          </svg>
-          <h3 class="font-bold text-white text-sm mt-2">40W & 60W LED Batten Tube Light</h3>
-          <p class="text-xs text-slate-300 mt-1">Direct Wall/Ceiling Mount — <strong>No Hole Cut-Out Required</strong></p>
-        </div>
-      </div>
-
-      <!-- Step-by-Step Installation Flow -->
-      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 border-t border-sky-400/20 pt-6 text-xs">
-        <div class="bg-white/5 p-4 rounded-xl">
-          <span class="text-sky-400 font-mono font-bold block mb-1">01. CUT EXACT HOLE</span>
-          Mark 3.5" (7W), 5.5" (12W), or 7.5" (18W) circle on ceiling board and cut cleanly.
-        </div>
-        <div class="bg-white/5 p-4 rounded-xl">
-          <span class="text-sky-400 font-mono font-bold block mb-1">02. CONNECT AC WIRES</span>
-          Turn off breaker. Join 220V Live & Neutral wires to the CLC Driver input and insulate.
-        </div>
-        <div class="bg-white/5 p-4 rounded-xl">
-          <span class="text-sky-400 font-mono font-bold block mb-1">03. FOLD SPRING CLIPS</span>
-          Pull both orange/steel spring clips vertically upward and insert driver into ceiling cavity.
-        </div>
-        <div class="bg-white/5 p-4 rounded-xl">
-          <span class="text-sky-400 font-mono font-bold block mb-1">04. LOCK & POWER ON</span>
-          Push light frame flush against ceiling until springs snap down securely. Switch on power.
+          <h3 class="font-bold text-sky-300 text-sm">40W & 60W 4ft Batten Tube Light</h3>
+          <p class="text-xs text-slate-300 mt-1">48-Inch Surface Wall/Ceiling Mount — <strong>No Hole Cut-Out Needed</strong></p>
         </div>
       </div>
     </section>
 
-    <!-- FULL CUSTOMER CHECKOUT & ADDRESS FORM (Solves Missing Address Issue!) -->
+    <!-- COMPLETE CHECKOUT & HOUSE ADDRESS FORM -->
     <section id="sec-checkout" class="scroll-mt-24 glass-panel rounded-3xl p-6 sm:p-8 border-2 border-slate-200">
       <div class="mb-6">
         <span class="text-xs font-extrabold uppercase text-blue-600">Direct Order & Delivery</span>
         <h2 class="text-2xl font-extrabold text-slate-900">Complete Order & Delivery Address Form</h2>
-        <p class="text-xs text-slate-500 mt-1">
-          Fill in your complete house/shop delivery details below. Your itemized invoice & address will be formatted automatically and dispatched to CLC Official WhatsApp.
-        </p>
+        <p class="text-xs text-slate-500 mt-1">Fill in your complete house/shop delivery details. Your formatted bill & address go directly to CLC Official Dispatch.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Left: Cart Items Summary -->
         <div class="lg:col-span-5 space-y-4">
           <div class="flex justify-between items-center border-b border-slate-200 pb-2">
             <h3 class="font-extrabold text-sm text-slate-800">Selected Items</h3>
             <button onclick="clearCart()" class="text-xs text-red-600 font-bold hover:underline">Clear Bag</button>
           </div>
-          <div id="checkoutCartList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-xs">
-            <p class="text-slate-400 py-6 text-center">Your bag is empty. Tap (+) on any product above to add items.</p>
-          </div>
+          <div id="checkoutCartList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-xs"></div>
           <div class="neu-slot rounded-2xl p-4 space-y-1.5 text-xs">
             <div class="flex justify-between text-slate-600">
               <span>Active Price Tier:</span>
@@ -328,18 +234,17 @@
           </div>
         </div>
 
-        <!-- Right: Full Delivery Address Form (Daraz Style) -->
         <form onsubmit="submitFullOrder(event)" class="lg:col-span-7 space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Full Name / Shop Name *</label>
-              <input type="text" id="custName" required placeholder="e.g. Ali Electric Store / Muhammad Usman"
-                class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-blue-600" />
+              <input type="text" id="custName" required placeholder="e.g. Ali Electric Store"
+                class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp Number *</label>
               <input type="tel" id="custPhone" required placeholder="e.g. 0300-1234567"
-                class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-blue-600" />
+                class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs" />
             </div>
           </div>
 
@@ -347,11 +252,11 @@
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">City / Town *</label>
               <input type="text" id="custCity" required placeholder="e.g. Lahore, Kasur, Khudian Khas"
-                class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-blue-600" />
+                class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Payment & Delivery Method *</label>
-              <select id="custPayment" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:border-blue-600">
+              <select id="custPayment" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
                 <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
                 <option value="Bank Transfer / Raast">Bank Transfer / Raast</option>
                 <option value="Transport Bilty (Wholesale)">Transport Bilty (Wholesale Cargo)</option>
@@ -362,15 +267,14 @@
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Complete House / Shop Street Address & Landmark *</label>
             <textarea id="custAddress" rows="2" required placeholder="House #, Street #, Mohalla / Market Name, Near Famous Landmark..."
-              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-blue-600"></textarea>
+              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs"></textarea>
           </div>
 
           <button type="submit"
-            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-4 rounded-xl shadow-lg text-sm transition flex items-center justify-center gap-2">
-            <span>Confirm Order & Send Complete Address to CLC</span>
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-4 rounded-xl shadow-lg text-sm transition">
+            Confirm Order & Send Complete Address to CLC
           </button>
 
-          <!-- Instant Order Confirmation Receipt Box -->
           <div id="orderReceiptBox" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-4 text-xs text-emerald-900">
             <strong class="block text-sm text-emerald-800">✓ Order Receipt Generated!</strong>
             <span id="receiptSummary" class="block mt-1"></span>
@@ -381,106 +285,168 @@
 
   </main>
 
-  <!-- FOOTER: Policy, QR Code & Official Info -->
-  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-12">
-    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs leading-relaxed">
-      <div class="space-y-2.5">
-        <div class="inline-block bg-white text-slate-950 font-extrabold text-xl px-3 py-1 rounded-lg">CLC</div>
-        <h3 class="text-base font-bold text-white">Cables & Lighting Company</h3>
-        <p class="text-slate-400">
-          Trusted LED Lighting Manufacturer & Wholesale Distributor in Punjab, Pakistan. High-efficiency LED Bulbs, SMD Downlights, Ice Panels & Batten Lights.
-        </p>
-        <p class="text-sky-400 font-bold">Official Dispatch Helpline: +92 333-4655210</p>
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-12 py-10 px-4 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <div>
+        <span class="bg-white text-slate-950 font-extrabold text-lg px-3 py-0.5 rounded">CLC</span>
+        <p class="mt-2 text-slate-400">Cables & Lighting Company • 1-Year / 2-Year Replacement Warranty • Helpline: +92 333-4655210</p>
       </div>
-
-      <div class="space-y-2">
-        <h4 class="text-sm font-extrabold text-white uppercase">Warranty & Privacy Policy</h4>
-        <ul class="space-y-1.5 text-slate-400">
-          <li>• <strong>Warranty Policy:</strong> 1-Year / 2-Year replacement warranty covers internal driver and LED chip defects under standard AC 85V–265V operation.</li>
-          <li>• <strong>Privacy Policy:</strong> Customer name, phone number, and house address are used strictly for order delivery and Bilty dispatch.</li>
-        </ul>
-      </div>
-
-      <div class="flex flex-col items-center md:items-end justify-center">
-        <div class="bg-white p-3 rounded-2xl text-center shadow-lg">
-          <img id="footerQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=https://clc-lighting-nqvp.vercel.app/&color=0B2559"
-            alt="CLC Official QR" class="w-28 h-28 mx-auto" />
-          <span class="block text-[10px] font-extrabold text-slate-900 mt-1.5">SCAN OFFICIAL CLC STORE</span>
-        </div>
+      <div class="bg-white p-2.5 rounded-xl text-center">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https://clc-lighting.vercel.app/&color=0B2559" alt="QR" class="w-24 h-24" />
+        <span class="block text-[9px] font-extrabold text-slate-900 mt-1">OFFICIAL STORE QR</span>
       </div>
     </div>
   </footer>
 
-  <!-- SECRET MASTER VAULT MODAL (Opens on 5 Taps on CLC Logo) -->
+  <!-- ===================================================================== -->
+  <!-- REAL 3D INTERACTIVE UNBOXING & SOCKET INSTALLATION STUDIO MODAL       -->
+  <!-- ===================================================================== -->
+  <div id="studio3DModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-xl hidden z-50 overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto glass-dark-modal rounded-3xl p-4 sm:p-6 text-white shadow-2xl my-2">
+      
+      <!-- Top Bar (Instant Background Return on Close — No Reverse Animation) -->
+      <div class="flex justify-between items-center border-b border-white/15 pb-3 mb-4">
+        <div>
+          <span class="text-[10px] font-mono uppercase text-sky-400 tracking-widest">CLC Real-Time 3D WebGL Studio</span>
+          <h3 id="studioTitle" class="text-lg sm:text-2xl font-extrabold">13W LED Bulb — 360° Box & Live Test</h3>
+        </div>
+        <button onclick="close3DStudio()" class="bg-white/15 hover:bg-red-500/80 text-white font-bold px-4 py-2 rounded-xl text-xs transition">
+          ✕ Back to Store
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        
+        <!-- Left: Interactive 3D Canvas (Drag to Rotate 360°, Flip Upside Down, Slide into Socket) -->
+        <div class="lg:col-span-7 relative">
+          <div id="threeCanvasContainer" class="w-full h-[340px] sm:h-[420px] bg-gradient-to-b from-slate-900 to-slate-950 rounded-3xl border border-white/15 overflow-hidden relative">
+            <!-- Step Instruction Pill Overlay -->
+            <div id="gestureGuidePill" class="absolute top-3 left-3 right-3 flex justify-between items-center pointer-events-none z-10">
+              <span id="stepPromptText" class="bg-blue-600/90 text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow">
+                ↻ Drag Box to Rotate 360° • Or Flip Upside Down to Unbox
+              </span>
+              <span id="dustbinIndicator" class="hidden bg-rose-600/90 text-white text-[11px] font-bold px-3 py-1.5 rounded-full">
+                🗑️ Box Tossed in Bin!
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Guided Interactive Controls & Specs -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-xs space-y-1">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Specifications:</span>
+              <strong id="studioSpecs" class="text-sky-300">1300 Lumens • AC 85V–265V</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Fitment / Cut-Out:</span>
+              <strong id="studioHole" class="text-white">Standard B22 / E27</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Active Price:</span>
+              <strong id="studioPrice" class="text-emerald-400 text-sm">PKR 185</strong>
+            </div>
+          </div>
+
+          <!-- Step 1 & 2: Flip Box & Unbox Product -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2.5">
+            <span class="text-[11px] font-extrabold uppercase text-sky-400 block">Step 1: Flip Box & Unbox Fixture</span>
+            <p class="text-[11px] text-slate-300">Drag the 3D box upside down with your finger, or tap below to flip the box, drop the light out, and toss the empty box into the bin:</p>
+            <button id="btnUnbox" onclick="triggerUnboxSequence()"
+              class="w-full bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-3 rounded-xl text-xs shadow transition">
+              ↻ Flip Box Upside Down & Unbox Light
+            </button>
+          </div>
+
+          <!-- Step 3: Slide Right into Holder & Twist On -->
+          <div id="socketControlBox" class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2.5 opacity-50 pointer-events-none transition">
+            <span class="text-[11px] font-extrabold uppercase text-amber-300 block">Step 2: Slide Right into Holder & Power On</span>
+            <label class="text-[11px] text-slate-300 block">Slide Right to Lock Fixture into Holder →</label>
+            <input type="range" id="slideMountSlider" min="0" max="100" value="0" oninput="handleMountSlide(this.value)"
+              class="w-full accent-emerald-400 cursor-pointer" />
+          </div>
+
+          <!-- Step 4: Live Warm / Cool Light Control Panel -->
+          <div id="lightControlPanel" class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2.5 opacity-50 pointer-events-none transition">
+            <span class="text-[11px] font-extrabold uppercase text-emerald-400 block">Step 3: Live Light Color Control Panel</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="set3DLightColor('cool')" class="py-2 rounded-xl bg-sky-500/30 border border-sky-400 text-[11px] font-bold">
+                6500K Cool
+              </button>
+              <button onclick="set3DLightColor('nat')" class="py-2 rounded-xl bg-white/15 border border-white/30 text-[11px] font-bold">
+                4000K Natural
+              </button>
+              <button onclick="set3DLightColor('warm')" class="py-2 rounded-xl bg-amber-500/30 border border-amber-400 text-amber-200 text-[11px] font-bold">
+                3000K Warm
+              </button>
+            </div>
+          </div>
+
+          <button id="studioAddCartBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 rounded-xl text-xs shadow-lg">
+            + Add This Item to Order Bag
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECRET MASTER VAULT MODAL (5 Taps on CLC Logo) -->
   <div id="secretVaultModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md hidden z-50 overflow-y-auto p-4">
     <div class="max-w-xl mx-auto bg-white rounded-3xl p-6 shadow-2xl border-2 border-slate-900 my-8 space-y-5">
       <div class="flex justify-between items-center border-b border-slate-200 pb-3">
         <div>
           <span class="text-[10px] font-mono uppercase text-blue-600 font-bold">Private Owner Console</span>
-          <h3 class="text-lg font-extrabold text-slate-900">CLC Secret Access Codes & Tools</h3>
+          <h3 class="text-lg font-extrabold text-slate-900">CLC Secret Access Codes & HD Tools</h3>
         </div>
         <button onclick="closeSecretVault()" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
       </div>
 
-      <!-- Visible Secret Code Reference & 1-Tap Switchers -->
-      <div class="space-y-2 text-xs">
-        <p class="text-slate-600 font-semibold">Tap any code below or type it to switch page interface & theme:</p>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="applySecretCode('RETAIL')" class="p-3 rounded-xl border border-slate-300 text-left hover:bg-slate-50">
-            <strong class="block text-slate-900 font-mono">RETAIL</strong>
-            <span class="text-[11px] text-slate-500">Customer View (Blue/White)</span>
-          </button>
-          <button onclick="applySecretCode('CLC-TP')" class="p-3 rounded-xl border border-emerald-400 bg-emerald-50 text-left">
-            <strong class="block text-emerald-900 font-mono">CLC-TP</strong>
-            <span class="text-[11px] text-emerald-700">Trade Price Theme (Green)</span>
-          </button>
-          <button onclick="applySecretCode('CLC-WSP')" class="p-3 rounded-xl border border-purple-400 bg-purple-50 text-left">
-            <strong class="block text-purple-900 font-mono">CLC-WSP</strong>
-            <span class="text-[11px] text-purple-700">Wholesale Theme (Purple)</span>
-          </button>
-          <button onclick="applySecretCode('CLC-DIST')" class="p-3 rounded-xl border border-slate-700 bg-slate-900 text-white text-left">
-            <strong class="block font-mono">CLC-DIST</strong>
-            <span class="text-[11px] text-slate-300">Distributor Theme (Dark)</span>
-          </button>
-        </div>
-
-        <div class="flex gap-2 pt-2">
-          <input type="text" id="vaultCodeInput" placeholder="Enter Code (e.g. IMAGEC, CLC-TP, CLC-WSP)..."
-            class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-mono uppercase" />
-          <button onclick="applySecretCode(document.getElementById('vaultCodeInput').value)"
-            class="bg-slate-900 text-white font-bold px-4 py-2 rounded-xl text-xs">
-            Activate
-          </button>
-        </div>
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <button onclick="applySecretCode('RETAIL')" class="p-3 rounded-xl border border-slate-300 text-left">
+          <strong class="block font-mono">RETAIL</strong>
+          <span class="text-[11px] text-slate-500">Customer View (Blue/White)</span>
+        </button>
+        <button onclick="applySecretCode('CLC-TP')" class="p-3 rounded-xl border border-emerald-400 bg-emerald-50 text-left">
+          <strong class="block text-emerald-900 font-mono">CLC-TP</strong>
+          <span class="text-[11px] text-emerald-700">Trade Price Theme (Green)</span>
+        </button>
+        <button onclick="applySecretCode('CLC-WSP')" class="p-3 rounded-xl border border-purple-400 bg-purple-50 text-left">
+          <strong class="block text-purple-900 font-mono">CLC-WSP</strong>
+          <span class="text-[11px] text-purple-700">Wholesale Theme (Purple)</span>
+        </button>
+        <button onclick="applySecretCode('CLC-DIST')" class="p-3 rounded-xl border border-slate-700 bg-slate-900 text-white text-left">
+          <strong class="block font-mono">CLC-DIST</strong>
+          <span class="text-[11px] text-slate-300">Distributor Theme (Dark)</span>
+        </button>
       </div>
 
-      <!-- BUILT-IN AUTO IMAGE COMPRESSOR (< 150 KB) — Unlocked via IMAGEC -->
-      <div id="imageCompressorBox" class="border-t border-slate-200 pt-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-blue-700 font-mono">TOOL: IMAGEC (Auto Compressor &lt; 150 KB)</span>
-          <span class="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-bold">WebP / JPEG</span>
-        </div>
-        <p class="text-[11px] text-slate-500">
-          Select any heavy camera photo (3MB–5MB). It will automatically compress below 150 KB for fast GitHub upload.
-        </p>
+      <div class="flex gap-2">
+        <input type="text" id="vaultCodeInput" placeholder="Enter Code (IMAGEC, CLC-TP, CLC-WSP)..."
+          class="flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-mono uppercase" />
+        <button onclick="applySecretCode(document.getElementById('vaultCodeInput').value)"
+          class="bg-slate-900 text-white font-bold px-4 py-2 rounded-xl text-xs">Activate</button>
+      </div>
+
+      <!-- HD Auto Image Compressor (Sharp Quality Locked at 85%) -->
+      <div id="imageCompressorBox" class="border-t border-slate-200 pt-4 space-y-2.5">
+        <span class="text-xs font-extrabold text-blue-700 font-mono block">TOOL: IMAGEC (HD Image Optimizer — Zero Blur)</span>
         <input type="file" accept="image/*" onchange="compressProductImage(event)"
           class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white" />
         <div id="compressResult" class="hidden bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-2">
           <p id="compressStats" class="font-bold text-emerald-700"></p>
-          <a id="downloadCompressedBtn" download="clc-product.webp"
-            class="inline-block bg-emerald-600 text-white font-bold px-4 py-2 rounded-lg text-xs">
-            Download Compressed Image (&lt;150KB)
-          </a>
+          <a id="downloadCompressedBtn" download="clc-product-hd.webp"
+            class="inline-block bg-emerald-600 text-white font-bold px-4 py-2 rounded-lg text-xs">Download HD Image</a>
         </div>
       </div>
-
     </div>
   </div>
 
   <script>
     const OFFICIAL_WHATSAPP = "923334655210";
 
-    // Default Confirmed Products (Editable live when unlocked in TP/WSP/DIST mode)
     const DEFAULT_PRODUCTS = [
       { id: 1,  sec: "bulbs",  name: "13W LED Bulb",         watt: "13W", warranty: "1 Year",  lumens: "1300 lm", hole: "Standard B22 / E27 Base", retail: 185,  tp: 145,  wsp: 135,  dist: 125 },
       { id: 2,  sec: "bulbs",  name: "18W LED Bulb",         watt: "18W", warranty: "1 Year",  lumens: "1800 lm", hole: "Standard B22 / E27 Base", retail: 350,  tp: 330,  wsp: 315,  dist: 300 },
@@ -490,84 +456,134 @@
       { id: 6,  sec: "smd",    name: "SMD 7W Downlight",     watt: "7W",  warranty: "1 Year",  lumens: "700 lm",  hole: "Cut-Out Hole: 3.5 Inch",  retail: 200,  tp: 185,  wsp: 175,  dist: 165 },
       { id: 7,  sec: "smd",    name: "SMD 7W Downlight Pro", watt: "7W",  warranty: "2 Years", lumens: "750 lm",  hole: "Cut-Out Hole: 3.5 Inch",  retail: 250,  tp: 215,  wsp: 205,  dist: 195 },
       { id: 8,  sec: "smd",    name: "SMD 7W (L-P Series)",  watt: "7W",  warranty: "Economy", lumens: "650 lm",  hole: "Cut-Out Hole: 3.5 Inch",  retail: 180,  tp: 165,  wsp: 155,  dist: 145 },
-      { id: 9,  sec: "smd",    name: "Ice Panel 12W",        watt: "12W", warranty: "1 Year",  lumens: "1200 lm", hole: "Cut-Out Hole: 5.5 Inch",  retail: 350,  tp: 300,  wsp: 285,  dist: 270 },
-      { id: 10, sec: "smd",    name: "Ice Panel 18W",        watt: "18W", warranty: "1 Year",  lumens: "1800 lm", hole: "Cut-Out Hole: 7.5 Inch",  retail: 450,  tp: 400,  wsp: 385,  dist: 370 },
-      { id: 11, sec: "batten", name: "Batten Tube 40W",      watt: "40W", warranty: "1 Year",  lumens: "4000 lm", hole: "4ft Surface Wall Clips",  retail: 950,  tp: 875,  wsp: 865,  dist: 850 },
-      { id: 12, sec: "batten", name: "Batten Tube 60W",      watt: "60W", warranty: "1 Year",  lumens: "6000 lm", hole: "4ft Heavy Surface Clips", retail: 1150, tp: 1090, wsp: 1070, dist: 1050 }
+      { id: 9,  sec: "smd",    name: "Frameless Ice Panel 12W", watt: "12W", warranty: "1 Year", lumens: "1200 lm", hole: "Bezel-Less • 5.5\" Hole", retail: 350, tp: 300, wsp: 285, dist: 270 },
+      { id: 10, sec: "smd",    name: "Frameless Ice Panel 18W", watt: "18W", warranty: "1 Year", lumens: "1800 lm", hole: "Bezel-Less • 7.5\" Hole", retail: 450, tp: 400, wsp: 385, dist: 370 },
+      { id: 11, sec: "batten", name: "4ft Batten Tube 40W",  watt: "40W", warranty: "1 Year",  lumens: "4000 lm", hole: "4ft Surface Wall Clips",  retail: 950,  tp: 875,  wsp: 865,  dist: 850 },
+      { id: 12, sec: "batten", name: "4ft Batten Tube 60W",  watt: "60W", warranty: "1 Year",  lumens: "6000 lm", hole: "4ft Heavy Surface Clips", retail: 1150, tp: 1090, wsp: 1070, dist: 1050 }
     ];
 
     let products = JSON.parse(localStorage.getItem("clc_custom_products")) || DEFAULT_PRODUCTS;
     let currentRole = localStorage.getItem("clc_active_role") || "RETAIL";
     let cart = {};
-    let tapCount = 0;
-    let tapTimer = null;
+    let tapCount = 0, tapTimer = null;
 
-    // Clean Ad-Grade SVG Renders (No Expiry Date clutter—only CLC Branding & Watt)
-    function renderCleanBulbSvg(sec, wattText = "13W") {
-      if (sec === "smd") {
-        return `<svg viewBox="0 0 140 140" class="w-28 h-28">
-          <defs>
-            <radialGradient id="smdGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="85%" stop-color="#e0f2fe"/>
-              <stop offset="100%" stop-color="#bae6fd"/>
-            </radialGradient>
-          </defs>
-          <circle cx="70" cy="70" r="58" fill="#cbd5e1" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="70" cy="70" r="46" fill="url(#smdGlow)"/>
-          <text x="70" y="67" font-size="13" font-weight="900" fill="#0B2559" text-anchor="middle">CLC</text>
-          <text x="70" y="81" font-size="9" font-weight="700" fill="#0284C7" text-anchor="middle">${wattText} SMD</text>
-        </svg>`;
+    // Generate High-Res CLC Packaging Box Texture Dynamically for Real 3D Mesh
+    function createCLCBoxTexture(product) {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 680;
+      const ctx = c.getContext("2d");
+
+      // Top White Brand Header
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, 512, 230);
+
+      // Green & Blue Accent Line
+      ctx.fillStyle = "#16A34A";
+      ctx.fillRect(0, 212, 512, 6);
+      ctx.fillStyle = "#0B2559";
+      ctx.fillRect(0, 218, 512, 12);
+
+      // CLC Brand Logo
+      ctx.font = "900 105px Arial";
+      ctx.fillStyle = "#1E3A8A";
+      ctx.fillText("C", 115, 145);
+      ctx.fillStyle = "#16A34A";
+      ctx.fillText("L", 195, 145);
+      ctx.fillStyle = "#1E3A8A";
+      ctx.fillText("C", 262, 145);
+
+      ctx.font = "700 22px Arial";
+      ctx.fillStyle = "#1E293B";
+      ctx.textAlign = "center";
+      ctx.fillText("Cables & Lighting Company", 256, 188);
+
+      // Royal Blue Gradient Body
+      const grad = ctx.createLinearGradient(0, 230, 0, 680);
+      grad.addColorStop(0, "#0284C7");
+      grad.addColorStop(1, "#1E3A8A");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 230, 512, 450);
+
+      // Red Watt Pill
+      ctx.fillStyle = "#DC2626";
+      ctx.beginPath();
+      ctx.roundRect(28, 265, 145, 52, 12);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 28px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(product.watt, 100, 300);
+
+      // Product Illustration on Box Front
+      ctx.fillStyle = "#FFFFFF";
+      ctx.shadowColor = "rgba(255,255,255,0.6)";
+      ctx.shadowBlur = 22;
+      if (product.sec === "smd") {
+        // Frameless Ice Panel (No Outer Bezel!)
+        ctx.beginPath();
+        ctx.arc(270, 445, 105, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (product.sec === "batten") {
+        // Long 4ft Tube Graphic
+        ctx.beginPath();
+        ctx.roundRect(235, 265, 48, 330, 12);
+        ctx.fill();
+      } else {
+        // LED Bulb Graphic
+        ctx.beginPath();
+        ctx.arc(270, 405, 85, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(232, 465, 76, 55);
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#94A3B8";
+        ctx.fillRect(238, 520, 64, 38);
       }
-      if (sec === "batten") {
-        return `<svg viewBox="0 0 200 75" class="w-40 h-16">
-          <rect x="8" y="24" width="184" height="24" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-          <rect x="8" y="24" width="22" height="24" rx="4" fill="#0B2559"/>
-          <rect x="170" y="24" width="22" height="24" rx="4" fill="#0B2559"/>
-          <text x="100" y="40" font-size="11" font-weight="900" fill="#0B2559" text-anchor="middle">CLC ${wattText} LINEAR</text>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 130 165" class="w-28 h-32">
-        <defs>
-          <radialGradient id="bulbBody" cx="45%" cy="35%" r="60%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="80%" stop-color="#f1f5f9"/>
-            <stop offset="100%" stop-color="#cbd5e1"/>
-          </radialGradient>
-        </defs>
-        <path d="M36 60 C36 24, 94 24, 94 60 C94 82, 81 94, 81 114 L49 114 C49 94, 36 82, 36 60 Z" fill="url(#bulbBody)" stroke="#cbd5e1" stroke-width="2"/>
-        <rect x="50" y="114" width="30" height="24" rx="4" fill="#94a3b8"/>
-        <line x1="50" y1="121" x2="80" y2="121" stroke="#475569" stroke-width="2"/>
-        <line x1="50" y1="129" x2="80" y2="129" stroke="#475569" stroke-width="2"/>
-        <text x="65" y="64" font-size="14" font-weight="900" fill="#0B2559" text-anchor="middle">CLC</text>
-        <text x="65" y="78" font-size="9" font-weight="800" fill="#2563EB" text-anchor="middle">${wattText}</text>
-      </svg>`;
+      ctx.shadowBlur = 0;
+
+      // Warranty Circle Badge
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(425, 535, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#DC2626";
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.fillStyle = "#DC2626";
+      ctx.font = "900 32px Arial";
+      ctx.fillText(product.warranty.includes("2") ? "2" : "1", 425, 545);
+
+      // Bottom Yellow Category Ribbon
+      ctx.fillStyle = "#FACC15";
+      ctx.fillRect(140, 610, 372, 44);
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "900 22px Arial";
+      ctx.fillText(product.name.toUpperCase(), 326, 640);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
     }
 
-    // Banner Interactive Switcher
-    const BANNER_DATA = [
-      { sec: "bulbs",  watt: "13W", tag: "13W • 1300 LM", jump: "#sec-bulbs",  head: `Illuminate Every Room with <span class="text-sky-400">Pure CLC Brilliance</span>` },
-      { sec: "smd",    watt: "7W",  tag: "7W • 3.5\" HOLE", jump: "#sec-smd",    head: `Ultra-Slim Recessed <span class="text-amber-300">SMD & Ice Panels</span>` },
-      { sec: "batten", watt: "40W", tag: "40W • 4FT TUBE", jump: "#sec-batten", head: `High-Output Linear <span class="text-emerald-300">LED Batten Fittings</span>` }
-    ];
-
-    function switchBannerShowcase(i) {
-      const b = BANNER_DATA[i];
-      document.getElementById("posterHeading").innerHTML = b.head;
-      document.getElementById("studioSpecTag").innerText = b.tag;
-      document.getElementById("posterJumpBtn").href = b.jump;
-      document.getElementById("studio3DStage").innerHTML = renderCleanBulbSvg(b.sec, b.watt);
-      [0, 1, 2].forEach(idx => {
-        document.getElementById(`banCard${idx}`).className = idx === i
-          ? "text-left p-3 rounded-2xl bg-white/15 border-2 border-sky-400 transition"
-          : "text-left p-3 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/10 transition";
-      });
-    }
-
-    function setStudioGlow(type) {
-      const stage = document.getElementById("studio3DStage");
-      stage.classList.remove("studio-glow-cool", "studio-glow-warm", "studio-glow-nat");
-      stage.classList.add(`studio-glow-${type}`);
+    // Mini 3D Box Preview Card Icon
+    function renderMiniBoxCard(p) {
+      const isBatten = p.sec === "batten";
+      return `
+        <div onclick="open3DStudio(${p.id})" class="cursor-pointer group my-3 py-4 bg-gradient-to-b from-slate-100 to-slate-200 rounded-2xl flex flex-col items-center justify-center relative overflow-hidden border border-slate-200 hover:border-blue-500 transition">
+          <div class="${isBatten ? 'w-14 h-36' : 'w-24 h-28'} bg-white rounded-lg shadow-xl border border-slate-300 flex flex-col overflow-hidden transform group-hover:scale-105 group-hover:-rotate-2 transition duration-300">
+            <div class="bg-white py-1 text-center border-b-2 border-blue-900">
+              <span class="font-black text-xs text-blue-900 tracking-tighter">C<span class="text-green-600">L</span>C</span>
+            </div>
+            <div class="flex-1 bg-gradient-to-b from-sky-500 to-blue-900 p-1.5 flex flex-col justify-between items-center text-white">
+              <span class="bg-red-600 text-[8px] font-black px-1.5 py-0.5 rounded self-start">${p.watt}</span>
+              <div class="${p.sec === 'smd' ? 'w-10 h-10 rounded-full' : isBatten ? 'w-2.5 h-16 rounded-full' : 'w-9 h-11 rounded-full'} bg-white shadow-md"></div>
+              <span class="bg-yellow-400 text-slate-950 text-[7px] font-black px-1 w-full text-center truncate">${p.watt} CLC</span>
+            </div>
+          </div>
+          <span class="mt-2.5 text-[10px] font-extrabold text-blue-700 bg-blue-100/90 px-2.5 py-0.5 rounded-full">
+            ↻ Tap to Open 3D Box & Unbox
+          </span>
+        </div>
+      `;
     }
 
     function getUnitRate(p) {
@@ -594,10 +610,8 @@
                   <span class="brand-btn text-xs font-extrabold px-2.5 py-1 rounded-lg">${p.watt}</span>
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800">${p.warranty} Warranty</span>
                 </div>
-                <div class="my-4 py-3 bg-slate-100/80 rounded-2xl flex justify-center">
-                  ${renderCleanBulbSvg(p.sec, p.watt)}
-                </div>
-                <h3 class="text-base font-extrabold text-slate-900">${p.name}</h3>
+                ${renderMiniBoxCard(p)}
+                <h3 onclick="open3DStudio(${p.id})" class="text-base font-extrabold text-slate-900 cursor-pointer hover:text-blue-600">${p.name}</h3>
                 <p class="text-xs text-slate-500 mt-0.5">${p.lumens} • AC 85V–265V</p>
                 <span class="inline-block mt-2 text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded">
                   ${p.hole}
@@ -631,11 +645,7 @@
     function editRateLive(id, newVal) {
       const val = Number(newVal);
       if (val <= 0) return;
-      products = products.map(p => {
-        if (p.id !== id) return p;
-        const field = currentRole.toLowerCase();
-        return { ...p, [field]: val };
-      });
+      products = products.map(p => p.id === id ? { ...p, [currentRole.toLowerCase()]: val } : p);
       localStorage.setItem("clc_custom_products", JSON.stringify(products));
       renderCheckout();
     }
@@ -688,14 +698,10 @@
       document.getElementById("checkoutTotalAmt").innerText = amt.toLocaleString();
     }
 
-    // Complete Order Form Submission (Captures Full House Address & Sends Formatted Invoice)
     function submitFullOrder(e) {
       e.preventDefault();
       const ids = Object.keys(cart).map(Number);
-      if (ids.length === 0) {
-        alert("Please select at least 1 lighting item before placing an order.");
-        return;
-      }
+      if (ids.length === 0) { alert("Please select at least 1 product first."); return; }
 
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
@@ -714,27 +720,248 @@
         return `${idx + 1}. ${p.name} (${p.warranty}) — ${q} pcs × Rs.${r} = Rs.${sub.toLocaleString()}`;
       });
 
-      const receiptText = `Order #${orderNo} | ${name} (${city}) | Total: PKR ${amt.toLocaleString()}`;
-      document.getElementById("receiptSummary").innerText = receiptText;
+      document.getElementById("receiptSummary").innerText = `Order #${orderNo} | ${name} (${city}) | Total: PKR ${amt.toLocaleString()}`;
       document.getElementById("orderReceiptBox").classList.remove("hidden");
 
       const waMessage =
-        `*NEW CLC WEBSITE ORDER (${orderNo})*\n` +
-        `*Price Tier:* ${currentRole}\n\n` +
-        `*CUSTOMER & DELIVERY DETAILS:*\n` +
-        `• Name/Shop: ${name}\n` +
-        `• Phone: ${phone}\n` +
-        `• City: ${city}\n` +
-        `• Full Address: ${address}\n` +
-        `• Payment Mode: ${payment}\n\n` +
-        `*ORDERED ITEMS:*\n${lines.join("\n")}\n\n` +
-        `*Total Pieces:* ${pcs} pcs\n` +
-        `*Net Payable:* PKR ${amt.toLocaleString()}`;
+        `*NEW CLC WEBSITE ORDER (${orderNo})*\n*Tier:* ${currentRole}\n\n` +
+        `*DELIVERY DETAILS:*\n• Name: ${name}\n• Phone: ${phone}\n• City: ${city}\n• Address: ${address}\n• Payment: ${payment}\n\n` +
+        `*ITEMS:*\n${lines.join("\n")}\n\n*Total Pieces:* ${pcs} pcs\n*Net Payable:* PKR ${amt.toLocaleString()}`;
 
       window.open(`https://wa.me/${OFFICIAL_WHATSAPP}?text=${encodeURIComponent(waMessage)}`, "_blank", "noopener,noreferrer");
     }
 
-    // 5-Tap Secret Vault Logic
+    // =========================================================================
+    // THREE.JS REAL 3D ENGINE (360° Box, Flip Unbox, Dustbin Toss, Socket Twist)
+    // =========================================================================
+    let scene, camera, renderer, boxMesh, fixtureGroup, holderGroup, dustbinGroup, bulbGlowLight, fixtureMat;
+    let isUnboxed = false, isBoxTossed = false, isLightOn = false, animFrameId = null;
+    let isDragging = false, prevX = 0, prevY = 0;
+
+    function open3DStudio(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+
+      isUnboxed = false; isBoxTossed = false; isLightOn = false;
+      document.getElementById("studioTitle").innerText = `${p.name} — 360° 3D Box & Live Test`;
+      document.getElementById("studioSpecs").innerText = `${p.lumens} • AC 85V–265V`;
+      document.getElementById("studioHole").innerText = p.hole;
+      document.getElementById("studioPrice").innerText = `PKR ${getUnitRate(p)}`;
+      document.getElementById("stepPromptText").innerText = "↻ Drag Box to Rotate 360° • Or Flip Upside Down to Unbox";
+      document.getElementById("dustbinIndicator").classList.add("hidden");
+      document.getElementById("slideMountSlider").value = 0;
+      document.getElementById("socketControlBox").classList.add("opacity-50", "pointer-events-none");
+      document.getElementById("lightControlPanel").classList.add("opacity-50", "pointer-events-none");
+      document.getElementById("studioAddCartBtn").onclick = () => { updateQty(p.id, 1); close3DStudio(); };
+
+      document.getElementById("studio3DModal").classList.remove("hidden");
+      initThreeScene(p);
+    }
+
+    function close3DStudio() {
+      // Instant background close — no reverse packaging animation
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      document.getElementById("studio3DModal").classList.add("hidden");
+    }
+
+    function initThreeScene(product) {
+      const container = document.getElementById("threeCanvasContainer");
+      const oldCanvas = container.querySelector("canvas");
+      if (oldCanvas) oldCanvas.remove();
+
+      const w = container.clientWidth || 400;
+      const h = container.clientHeight || 380;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+      camera.position.set(0, 0.3, 6.2);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Studio Lighting
+      const amb = new THREE.AmbientLight(0xffffff, 0.85);
+      scene.add(amb);
+      const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+      dir.position.set(4, 6, 5);
+      scene.add(dir);
+
+      bulbGlowLight = new THREE.PointLight(0x38bdf8, 0, 12);
+      bulbGlowLight.position.set(0.8, 0.2, 1.5);
+      scene.add(bulbGlowLight);
+
+      // 1. REAL 3D CLC PACKAGING BOX
+      const boxTex = createCLCBoxTexture(product);
+      const boxMaterials = [
+        new THREE.MeshStandardMaterial({ map: boxTex }), // right
+        new THREE.MeshStandardMaterial({ map: boxTex }), // left
+        new THREE.MeshStandardMaterial({ color: 0x0B2559 }), // top flap
+        new THREE.MeshStandardMaterial({ color: 0x0B2559 }), // bottom flap
+        new THREE.MeshStandardMaterial({ map: boxTex }), // front
+        new THREE.MeshStandardMaterial({ map: boxTex })  // back
+      ];
+
+      let boxGeo;
+      if (product.sec === "batten") {
+        // Extra Long 4ft Batten Box!
+        boxGeo = new THREE.BoxGeometry(0.65, 3.6, 0.55);
+      } else if (product.sec === "smd") {
+        // Slim Square Box for Frameless Ice Panel
+        boxGeo = new THREE.BoxGeometry(2.1, 2.1, 0.65);
+      } else {
+        // Standard Vertical Bulb Box
+        boxGeo = new THREE.BoxGeometry(1.6, 2.3, 1.6);
+      }
+      boxMesh = new THREE.Mesh(boxGeo, boxMaterials);
+      boxMesh.rotation.y = 0.45;
+      scene.add(boxMesh);
+
+      // 2. 3D PRODUCT FIXTURE (Inside Box Initially, Drops Out on Unbox)
+      fixtureGroup = new THREE.Group();
+      fixtureMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.25,
+        emissive: 0x000000,
+        emissiveIntensity: 0
+      });
+
+      if (product.sec === "smd") {
+        // Frameless Bezel-Less Ice Panel (Pure Edge-to-Edge Disc)
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.14, 48), fixtureMat);
+        disc.rotation.x = Math.PI / 2;
+        fixtureGroup.add(disc);
+      } else if (product.sec === "batten") {
+        // 4ft Long Sleek Batten Tube
+        const tube = new THREE.Mesh(new THREE.BoxGeometry(0.32, 3.2, 0.25), fixtureMat);
+        fixtureGroup.add(tube);
+      } else {
+        // 3D LED Bulb + Metal Screw Cap
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.68, 32, 32), fixtureMat);
+        dome.position.y = -0.25;
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.36, 0.55, 32), fixtureMat);
+        neck.position.y = 0.25;
+        const cap = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.32, 0.38, 24),
+          new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.2 })
+        );
+        cap.position.y = 0.68;
+        fixtureGroup.add(dome, neck, cap);
+      }
+      fixtureGroup.visible = false;
+      scene.add(fixtureGroup);
+
+      // 3. 3D HOLDER / SOCKET ON RIGHT SIDE
+      holderGroup = new THREE.Group();
+      const socketBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.52, 0.6, 32),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 })
+      );
+      holderGroup.add(socketBody);
+      holderGroup.position.set(1.4, 1.15, 0);
+      holderGroup.visible = false;
+      scene.add(holderGroup);
+
+      // 4. 3D DUSTBIN ON LEFT SIDE (For Tossing Empty Box)
+      dustbinGroup = new THREE.Group();
+      const binMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.42, 1.0, 24, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0x475569, side: THREE.DoubleSide })
+      );
+      dustbinGroup.add(binMesh);
+      dustbinGroup.position.set(-1.7, -1.3, 0);
+      dustbinGroup.visible = false;
+      scene.add(dustbinGroup);
+
+      // Touch / Mouse 360° Rotation Controls
+      const dom = renderer.domElement;
+      const onDown = (x, y) => { isDragging = true; prevX = x; prevY = y; };
+      const onMove = (x, y) => {
+        if (!isDragging) return;
+        const dx = x - prevX;
+        const dy = y - prevY;
+        prevX = x; prevY = y;
+        if (!isUnboxed) {
+          boxMesh.rotation.y += dx * 0.012;
+          boxMesh.rotation.x += dy * 0.012;
+          // Detect if user flipped box upside down!
+          if (Math.abs(boxMesh.rotation.x) > 2.1) {
+            triggerUnboxSequence();
+          }
+        } else {
+          fixtureGroup.rotation.y += dx * 0.015;
+        }
+      };
+      const onUp = () => { isDragging = false; };
+
+      dom.addEventListener("mousedown", e => onDown(e.clientX, e.clientY));
+      window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onUp);
+
+      dom.addEventListener("touchstart", e => onDown(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      dom.addEventListener("touchmove", e => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      dom.addEventListener("touchend", onUp);
+
+      function animate() {
+        animFrameId = requestAnimationFrame(animate);
+        if (!isDragging && !isUnboxed) {
+          boxMesh.rotation.y += 0.008; // Gentle showcase rotation
+        }
+        if (isUnboxed && !isBoxTossed) {
+          // Flip box upside down, drop fixture out, toss empty box into dustbin!
+          boxMesh.rotation.x += (Math.PI - boxMesh.rotation.x) * 0.1;
+          boxMesh.position.x += (-1.7 - boxMesh.position.x) * 0.08;
+          boxMesh.position.y += (-1.2 - boxMesh.position.y) * 0.08;
+          boxMesh.scale.multiplyScalar(0.95);
+          if (boxMesh.scale.x < 0.25) {
+            boxMesh.visible = false;
+            isBoxTossed = true;
+            document.getElementById("dustbinIndicator").classList.remove("hidden");
+          }
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function triggerUnboxSequence() {
+      if (isUnboxed) return;
+      isUnboxed = true;
+      fixtureGroup.visible = true;
+      fixtureGroup.position.set(-0.3, -0.2, 0.3);
+      holderGroup.visible = true;
+      dustbinGroup.visible = true;
+
+      document.getElementById("stepPromptText").innerText = "→ Now Slide Right to Lock Fixture into Holder!";
+      document.getElementById("socketControlBox").classList.remove("opacity-50", "pointer-events-none");
+    }
+
+    function handleMountSlide(val) {
+      const progress = Number(val) / 100;
+      // Slide right toward holder & twist into place
+      fixtureGroup.position.x = -0.3 + progress * 1.7;
+      fixtureGroup.position.y = -0.2 + progress * 0.45;
+      fixtureGroup.rotation.y = progress * Math.PI * 2;
+
+      if (progress >= 0.95 && !isLightOn) {
+        isLightOn = true;
+        set3DLightColor("cool");
+        document.getElementById("stepPromptText").innerText = "💡 Locked & Powered On! Switch Warm / Cool Below";
+        document.getElementById("lightControlPanel").classList.remove("opacity-50", "pointer-events-none");
+      }
+    }
+
+    function set3DLightColor(mode) {
+      const colors = { cool: 0x7dd3fc, nat: 0xffffff, warm: 0xfbbf24 };
+      const c = colors[mode] || 0xffffff;
+      fixtureMat.emissive.setHex(c);
+      fixtureMat.emissiveIntensity = 1.4;
+      bulbGlowLight.color.setHex(c);
+      bulbGlowLight.intensity = 3.5;
+    }
+
+    // 5-Tap Secret Vault & HD Compressor
     function handleLogoTap() {
       tapCount++;
       clearTimeout(tapTimer);
@@ -744,46 +971,26 @@
         document.getElementById("secretVaultModal").classList.remove("hidden");
       }
     }
+    function closeSecretVault() { document.getElementById("secretVaultModal").classList.add("hidden"); }
 
-    function closeSecretVault() {
-      document.getElementById("secretVaultModal").classList.add("hidden");
-    }
+    function applySecretCode(raw) {
+      const code = (raw || "").trim().toUpperCase();
+      if (code === "IMAGEC") { document.getElementById("imageCompressorBox").scrollIntoView({ behavior: "smooth" }); return; }
+      if (code === "RETAIL") currentRole = "RETAIL";
+      else if (["CLC-TP", "CLC-WSP", "CLC-DIST"].includes(code)) currentRole = code.replace("CLC-", "");
+      else { alert("Valid Codes: RETAIL, CLC-TP, CLC-WSP, CLC-DIST, IMAGEC"); return; }
 
-    function applySecretCode(rawCode) {
-      const code = (rawCode || "").trim().toUpperCase();
-      if (code === "IMAGEC") {
-        document.getElementById("imageCompressorBox").scrollIntoView({ behavior: "smooth" });
-        return;
-      }
-      if (code === "RETAIL" || code === "RESET") {
-        currentRole = "RETAIL";
-      } else if (["CLC-TP", "CLC-WSP", "CLC-DIST"].includes(code)) {
-        currentRole = code.replace("CLC-", "");
-      } else {
-        alert("Valid Codes: RETAIL, CLC-TP, CLC-WSP, CLC-DIST, IMAGEC");
-        return;
-      }
       localStorage.setItem("clc_active_role", currentRole);
-      applyRoleTheme();
+      document.body.className = `theme-${currentRole} text-slate-900 antialiased`;
+      document.getElementById("modeSubtitle").innerText = currentRole === "RETAIL"
+        ? "Official 3D Interactive Lighting Store"
+        : `★ Active Private Mode: ${currentRole} (Tap Price to Edit)`;
+      document.getElementById("checkoutTierLabel").innerText = currentRole === "RETAIL" ? "RETAIL (MRP)" : `${currentRole} PRIVATE RATE`;
       renderCatalog();
       renderCheckout();
       closeSecretVault();
     }
 
-    function applyRoleTheme() {
-      document.body.className = `theme-${currentRole} text-slate-900 antialiased`;
-      const sub = document.getElementById("modeSubtitle");
-      const chkLabel = document.getElementById("checkoutTierLabel");
-      if (currentRole === "RETAIL") {
-        sub.innerText = "Official Store & Architectural Lighting";
-        chkLabel.innerText = "RETAIL (MRP)";
-      } else {
-        sub.innerText = `★ Active Private Mode: ${currentRole} (Tap Price to Edit)`;
-        chkLabel.innerText = `${currentRole} PRIVATE RATE`;
-      }
-    }
-
-    // Built-in Client-Side Image Compressor (< 150 KB)
     function compressProductImage(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -792,7 +999,7 @@
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement("canvas");
-          const maxDim = 800;
+          const maxDim = 1200;
           let w = img.width, h = img.height;
           if (w > maxDim || h > maxDim) {
             if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
@@ -800,19 +1007,14 @@
           }
           canvas.width = w; canvas.height = h;
           const ctx = canvas.getContext("2d");
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
           ctx.drawImage(img, 0, 0, w, h);
 
-          // Iteratively compress below 150 KB
-          let quality = 0.78;
-          let dataUrl = canvas.toDataURL("image/webp", quality);
-          while (dataUrl.length * 0.75 > 145 * 1024 && quality > 0.25) {
-            quality -= 0.1;
-            dataUrl = canvas.toDataURL("image/webp", quality);
-          }
+          const dataUrl = canvas.toDataURL("image/webp", 0.85);
           const finalKB = Math.round((dataUrl.length * 0.75) / 1024);
-          document.getElementById("compressStats").innerText = `✓ Compressed from ${Math.round(file.size/1024)} KB → ${finalKB} KB (Under 150 KB!)`;
-          const dlBtn = document.getElementById("downloadCompressedBtn");
-          dlBtn.href = dataUrl;
+          document.getElementById("compressStats").innerText = `✓ HD Optimized: ${Math.round(file.size/1024)} KB → ${finalKB} KB`;
+          document.getElementById("downloadCompressedBtn").href = dataUrl;
           document.getElementById("compressResult").classList.remove("hidden");
         };
         img.src = e.target.result;
@@ -820,9 +1022,8 @@
       reader.readAsDataURL(file);
     }
 
-    // Initialize
-    switchBannerShowcase(0);
-    applyRoleTheme();
+    // Boot
+    document.body.className = `theme-${currentRole} text-slate-900 antialiased`;
     renderCatalog();
     renderCheckout();
   </script>
