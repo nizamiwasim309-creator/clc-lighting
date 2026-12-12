@@ -9,7 +9,7 @@
 
   <!-- SEO META TAGS -->
   <title>CLC — Cables & Lighting Company | Wholesale LED Bulbs, Ice Panels & Batten Lights Pakistan</title>
-  <meta name="description" content="Official catalog of CLC (Cables & Lighting Company) Pakistan. Wholesale & retail 13W-50W LED Bulbs, 7W SMD Downlights, 12W & 18W Frameless Ice Panels, and 40W-60W 4ft Batten Tube Lights." />
+  <meta name="description" content="Official catalog of CLC (Cables & Lighting Company) Pakistan. Wholesale & retail 13W-50W LED Bulbs (B22/E27), 7W SMD Downlights, 12W & 18W Frameless Ice Panels, and 40W-60W 4ft Batten Tube Lights." />
   <meta name="keywords" content="CLC LED Bulb, Cables and Lighting Company, Wholesale LED Lights Pakistan, Lahore Kasur Khudian Khas LED, Frameless Ice Panel 12W 18W, 4ft LED Batten Light" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://clc-lighting-nqvp.vercel.app/" />
@@ -60,7 +60,7 @@
       box-shadow: 0 18px 35px -10px rgba(11, 37, 89, 0.16);
     }
 
-    /* Clean 3D Standing Box Stage (Extracts ONLY the Front Blue/White Box Face cleanly) */
+    /* 3D Standing Box Stage - Calibrated Specifically to Your 11 Die-Line Screenshots */
     .stage-3d {
       perspective: 900px;
       height: 225px;
@@ -76,7 +76,7 @@
       position: relative;
       transform-style: preserve-3d;
       transform: rotateY(-14deg) rotateX(4deg);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 14px 18px 24px -8px rgba(15, 23, 42, 0.28);
       border-radius: 4px;
       background: #ffffff;
@@ -85,9 +85,9 @@
       transform: rotateY(0deg) rotateX(0deg) scale(1.05);
     }
 
-    /* Standard Box Front Face Crop (Bulbs, SMD, Ice Panels) */
+    /* Exact Front Face Crop for Bulbs, SMD & Ice Panels */
     .crop-box-standard {
-      width: 112px;
+      width: 114px;
       height: 162px;
       overflow: hidden;
       position: relative;
@@ -96,24 +96,23 @@
     .crop-box-standard img {
       position: absolute;
       max-width: none;
-      width: 390%;
-      left: -18%;
-      top: -115%;
+      width: 410%;
+      left: -25%;
+      top: -195%;
     }
-    /* 3D Right Side Spine */
     .crop-box-standard::after {
       content: "";
       position: absolute;
       top: 0; right: 0;
-      width: 10px; height: 100%;
-      background: linear-gradient(to bottom, #e2e8f0 34%, #0B2559 34%);
+      width: 9px; height: 100%;
+      background: linear-gradient(to bottom, #e2e8f0 32%, #0B2559 32%);
       opacity: 0.85;
     }
 
-    /* Tall 4ft Batten Tube Box Crop */
+    /* Exact Front Face Crop for 4ft Batten Tube Boxes */
     .crop-box-batten {
-      width: 58px;
-      height: 185px;
+      width: 56px;
+      height: 186px;
       overflow: hidden;
       position: relative;
       border: 1px solid #CBD5E1;
@@ -121,14 +120,36 @@
     .crop-box-batten img {
       position: absolute;
       max-width: none;
-      width: 520%;
-      left: -135%;
-      top: -32%;
+      width: 530%;
+      left: -178%;
+      top: -42%;
     }
 
-    .glow-cool { filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.85)); }
-    .glow-warm { filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.9)); }
-    .glow-nat  { filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.95)); }
+    /* Clean Modal Full Die-Line View (Hides top/bottom black phone bars cleanly) */
+    .modal-sheet-frame {
+      width: 100%;
+      height: 290px;
+      background: #ffffff;
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .modal-sheet-frame img {
+      max-height: 270px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      clip-path: inset(14% 0% 14% 0%);
+      transform: scale(1.32);
+      transition: filter 0.3s ease;
+    }
+
+    .glow-cool { filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.85)); }
+    .glow-warm { filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.9)); }
+    .glow-nat  { filter: drop-shadow(0 0 18px rgba(148, 163, 184, 0.95)); }
   </style>
 </head>
 <body class="theme-RETAIL text-slate-900 antialiased pb-20">
@@ -176,7 +197,7 @@
           High-Lumen LED Lighting Built for <span class="text-sky-400">Pakistani Homes & Shops</span>
         </h1>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Tap any 3D product box to inspect full printing details, ceiling hole cut-outs, and test Warm/Cool light glow—or add retail and carton quantities directly to your WhatsApp order.
+          Tap any 3D product box to inspect full packaging details, ceiling hole cut-outs, and test Warm/Cool light glow—or choose B22/E27 holder bases and order directly on WhatsApp.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="#sec-bulbs" class="bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition">
@@ -227,7 +248,7 @@
           <span class="text-[11px] font-extrabold text-blue-600 uppercase">Category 01</span>
           <h2 class="text-2xl font-extrabold text-slate-900">CLC LED Bulbs (13W to 50W)</h2>
         </div>
-        <span class="text-xs font-semibold text-slate-600">B22 Pin & E27 Screw Base</span>
+        <span class="text-xs font-semibold text-slate-600">Select B22 Pin or E27 Screw Base</span>
       </div>
       <div id="list-bulbs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
@@ -400,7 +421,7 @@
     </a>
   </div>
 
-  <!-- PRODUCT DETAIL MODAL -->
+  <!-- PRODUCT DETAIL MODAL (With Android Back Button Support & Clean Sheet Crop) -->
   <div id="detailModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl hidden z-50 overflow-y-auto p-4">
     <div class="max-w-4xl mx-auto bg-slate-900 border border-white/15 rounded-3xl p-5 sm:p-7 text-white shadow-2xl my-4">
       <div class="flex justify-between items-center border-b border-white/15 pb-3 mb-5">
@@ -414,8 +435,8 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        <div class="md:col-span-7 bg-white rounded-2xl p-3 flex items-center justify-center overflow-hidden h-80">
-          <img id="modalPhoto" src="" alt="CLC Packaging" class="w-full h-[145%] object-contain object-center transition duration-300 glow-cool" />
+        <div class="md:col-span-7 modal-sheet-frame">
+          <img id="modalPhoto" src="" alt="CLC Packaging" class="glow-cool" />
         </div>
 
         <div class="md:col-span-5 space-y-4 text-xs">
@@ -492,11 +513,11 @@
     const OFFICIAL_WHATSAPP = "923334655210";
 
     const DEFAULT_PRODUCTS = [
-      { id: 1,  sec: "bulbs",  img: "CLC13WATT.jpg",           name: "13W LED Bulb",            watt: "13W", warranty: "1 Year",  lumens: "1300 lm", hole: "Standard B22 / E27 Base", carton: "100 Pcs / Carton", retail: 185,  tp: 145,  wsp: 135,  dist: 125 },
-      { id: 2,  sec: "bulbs",  img: "CLC18WATT.jpg",           name: "18W LED Bulb",            watt: "18W", warranty: "1 Year",  lumens: "1800 lm", hole: "Standard B22 / E27 Base", carton: "100 Pcs / Carton", retail: 350,  tp: 330,  wsp: 315,  dist: 300 },
-      { id: 3,  sec: "bulbs",  img: "CLC30WATT.jpg",           name: "30W LED Bulb",            watt: "30W", warranty: "1 Year",  lumens: "3000 lm", hole: "Heavy E27 / B22 Base",    carton: "50 Pcs / Carton",  retail: 500,  tp: 480,  wsp: 465,  dist: 450 },
-      { id: 4,  sec: "bulbs",  img: "CLC40WATT.jpg",           name: "40W LED Bulb",            watt: "40W", warranty: "1 Year",  lumens: "4000 lm", hole: "Industrial E27 / B22",    carton: "40 Pcs / Carton",  retail: 850,  tp: 800,  wsp: 780,  dist: 750 },
-      { id: 5,  sec: "bulbs",  img: "CLC50WATT.jpg",           name: "50W LED Bulb",            watt: "50W", warranty: "1 Year",  lumens: "5000 lm", hole: "Industrial E27 / B22",    carton: "30 Pcs / Carton",  retail: 1050, tp: 1000, wsp: 980,  dist: 950 },
+      { id: 1,  sec: "bulbs",  img: "CLC13WATT.jpg",           name: "13W LED Bulb",            watt: "13W", warranty: "1 Year",  lumens: "1300 lm", hole: "Standard B22 / E27 Base", carton: "100 Pcs / Carton", retail: 185,  tp: 145,  wsp: 135,  dist: 125, defaultBase: "B22 Pin" },
+      { id: 2,  sec: "bulbs",  img: "CLC18WATT.jpg",           name: "18W LED Bulb",            watt: "18W", warranty: "1 Year",  lumens: "1800 lm", hole: "Standard B22 / E27 Base", carton: "100 Pcs / Carton", retail: 350,  tp: 330,  wsp: 315,  dist: 300, defaultBase: "B22 Pin" },
+      { id: 3,  sec: "bulbs",  img: "CLC30WATT.jpg",           name: "30W LED Bulb",            watt: "30W", warranty: "1 Year",  lumens: "3000 lm", hole: "Heavy E27 / B22 Base",    carton: "50 Pcs / Carton",  retail: 500,  tp: 480,  wsp: 465,  dist: 450, defaultBase: "E27 Screw" },
+      { id: 4,  sec: "bulbs",  img: "CLC40WATT.jpg",           name: "40W LED Bulb",            watt: "40W", warranty: "1 Year",  lumens: "4000 lm", hole: "Industrial E27 / B22",    carton: "40 Pcs / Carton",  retail: 850,  tp: 800,  wsp: 780,  dist: 750, defaultBase: "E27 Screw" },
+      { id: 5,  sec: "bulbs",  img: "CLC50WATT.jpg",           name: "50W LED Bulb",            watt: "50W", warranty: "1 Year",  lumens: "5000 lm", hole: "Industrial E27 / B22",    carton: "30 Pcs / Carton",  retail: 1050, tp: 1000, wsp: 980,  dist: 950, defaultBase: "E27 Screw" },
       { id: 6,  sec: "smd",    img: "CLCSMDPRO7WATT.jpg",      name: "SMD 7W Downlight Pro",    watt: "7W",  warranty: "2 Years", lumens: "750 lm",  hole: "Cut-Out: 3.5\" (Rim 4.5\")", carton: "100 Pcs / Carton", retail: 250,  tp: 215,  wsp: 205,  dist: 195 },
       { id: 7,  sec: "smd",    img: "CLCSMD7WATT.jpg",         name: "SMD 7W Downlight (L-P)",  watt: "7W",  warranty: "1 Year",  lumens: "650 lm",  hole: "Cut-Out: 3.5\" (Rim 4.5\")", carton: "100 Pcs / Carton", retail: 180,  tp: 165,  wsp: 155,  dist: 145 },
       { id: 8,  sec: "smd",    img: "CLCICEPANEL12WATT.jpg",   name: "Frameless Ice Panel 12W", watt: "12W", warranty: "1 Year",  lumens: "1200 lm", hole: "Bezel-Less • 5.5\" Hole",   carton: "50 Pcs / Carton",  retail: 350,  tp: 300,  wsp: 285,  dist: 270 },
@@ -505,18 +526,30 @@
       { id: 11, sec: "batten", img: "CLCBATTENLIGHT60WATT.jpg",name: "4ft Batten Tube 60W",     watt: "60W", warranty: "1 Year",  lumens: "6000 lm", hole: "48\" Length • Heavy Clips", carton: "25 Pcs / Carton",  retail: 1150, tp: 1090, wsp: 1070, dist: 1050 }
     ];
 
-    let products = JSON.parse(localStorage.getItem("clc_products_v3")) || DEFAULT_PRODUCTS;
+    // Preserves previous saved rates from clc_v4_products
+    let products = JSON.parse(localStorage.getItem("clc_v4_products")) || DEFAULT_PRODUCTS;
     let currentRole = localStorage.getItem("clc_active_role") || "RETAIL";
     let cart = JSON.parse(localStorage.getItem("clc_saved_cart")) || {};
+    let selectedBases = JSON.parse(localStorage.getItem("clc_selected_bases")) || {};
     let tapCount = 0, tapTimer = null;
 
-    function saveCart() { localStorage.setItem("clc_saved_cart", JSON.stringify(cart)); }
+    function saveCart() {
+      localStorage.setItem("clc_saved_cart", JSON.stringify(cart));
+      localStorage.setItem("clc_selected_bases", JSON.stringify(selectedBases));
+    }
 
     function getUnitRate(p) {
       if (currentRole === "TP") return p.tp;
       if (currentRole === "WSP") return p.wsp;
       if (currentRole === "DIST") return p.dist;
       return p.retail;
+    }
+
+    function setHolderBase(id, baseVal) {
+      selectedBases[id] = baseVal;
+      saveCart();
+      renderCatalog();
+      renderCheckout();
     }
 
     function renderCatalog() {
@@ -530,6 +563,24 @@
           const rate = getUnitRate(p);
           const qty = cart[p.id] || 0;
           const cropClass = p.sec === "batten" ? "crop-box-batten" : "crop-box-standard";
+          const activeBase = selectedBases[p.id] || p.defaultBase || "B22 Pin";
+
+          const baseSelectorHtml = p.sec === "bulbs" ? `
+            <div class="mt-2.5 flex items-center gap-1.5">
+              <button type="button" onclick="setHolderBase(${p.id}, 'B22 Pin')"
+                class="flex-1 py-1 rounded-lg text-[11px] font-bold border transition ${activeBase === 'B22 Pin' ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-100 text-slate-700 border-slate-200'}">
+                B22 Pin
+              </button>
+              <button type="button" onclick="setHolderBase(${p.id}, 'E27 Screw')"
+                class="flex-1 py-1 rounded-lg text-[11px] font-bold border transition ${activeBase === 'E27 Screw' ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-100 text-slate-700 border-slate-200'}">
+                E27 Screw
+              </button>
+            </div>
+          ` : `
+            <span class="inline-block mt-2 text-[11px] font-bold text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded">
+              ${p.hole}
+            </span>
+          `;
 
           return `
             <div class="product-card rounded-2xl p-5 flex flex-col justify-between">
@@ -539,7 +590,6 @@
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${p.warranty} Warranty</span>
                 </div>
 
-                <!-- Clean 3D Standing Box (No Raw Die-Line Sheet Clutter) -->
                 <div onclick="openDetailModal(${p.id})" class="stage-3d cursor-pointer border border-slate-200">
                   <div class="box-3d-unit ${cropClass}">
                     <img src="${p.img}" alt="${p.name}"
@@ -552,9 +602,7 @@
 
                 <h3 onclick="openDetailModal(${p.id})" class="text-base font-extrabold text-slate-900 mt-3.5 cursor-pointer hover:text-blue-600">${p.name}</h3>
                 <p class="text-xs text-slate-500 mt-0.5">${p.lumens} • ${p.carton}</p>
-                <span class="inline-block mt-2 text-[11px] font-bold text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded">
-                  ${p.hole}
-                </span>
+                ${baseSelectorHtml}
               </div>
 
               <div class="mt-4 pt-3 border-t border-slate-200 space-y-2.5">
@@ -592,6 +640,7 @@
       });
     }
 
+    // Modal + Android Hardware Back Button Support
     function openDetailModal(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
@@ -599,15 +648,29 @@
       document.getElementById("modalPhoto").src = p.img;
       document.getElementById("modalLumens").innerText = p.lumens;
       document.getElementById("modalWarranty").innerText = p.warranty;
-      document.getElementById("modalHole").innerText = p.hole;
+      document.getElementById("modalHole").innerText = p.sec === "bulbs" ? (selectedBases[p.id] || p.defaultBase) : p.hole;
       document.getElementById("modalCarton").innerText = p.carton;
       document.getElementById("modalPrice").innerText = `PKR ${getUnitRate(p)}`;
       document.getElementById("modalAddBtn").onclick = () => { updateQty(p.id, 1); closeDetailModal(); };
       document.getElementById("modalAddTenBtn").onclick = () => { updateQty(p.id, 10); closeDetailModal(); };
       document.getElementById("detailModal").classList.remove("hidden");
+      history.pushState({ clcModalOpen: true }, "");
     }
 
-    function closeDetailModal() { document.getElementById("detailModal").classList.add("hidden"); }
+    function closeDetailModal(fromPopState = false) {
+      const modal = document.getElementById("detailModal");
+      if (!modal.classList.contains("hidden")) {
+        modal.classList.add("hidden");
+        if (!fromPopState && history.state && history.state.clcModalOpen) {
+          history.back();
+        }
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      closeDetailModal(true);
+      closeSecretVault();
+    });
 
     function setModalGlow(mode) {
       const img = document.getElementById("modalPhoto");
@@ -619,7 +682,7 @@
       const val = Number(newVal);
       if (val <= 0) return;
       products = products.map(p => p.id === id ? { ...p, [currentRole.toLowerCase()]: val } : p);
-      localStorage.setItem("clc_products_v3", JSON.stringify(products));
+      localStorage.setItem("clc_v4_products", JSON.stringify(products));
       renderCheckout();
     }
 
@@ -627,6 +690,13 @@
       const next = (cart[id] || 0) + delta;
       if (next <= 0) delete cart[id];
       else cart[id] = next;
+      saveCart();
+      renderCatalog();
+      renderCheckout();
+    }
+
+    function removeItemFromCart(id) {
+      delete cart[id];
       saveCart();
       renderCatalog();
       renderCheckout();
@@ -662,14 +732,18 @@
         const q = cart[id];
         const r = getUnitRate(p);
         const sub = q * r;
+        const baseTag = p.sec === "bulbs" ? ` • ${selectedBases[p.id] || p.defaultBase}` : "";
         pcs += q; amt += sub;
         return `
           <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200">
             <div>
-              <strong class="text-slate-900">${p.name}</strong>
+              <strong class="text-slate-900">${p.name}${baseTag}</strong>
               <span class="block text-slate-500">${q} pcs × Rs.${r}</span>
             </div>
-            <strong class="text-slate-900">Rs.${sub.toLocaleString()}</strong>
+            <div class="flex items-center gap-3">
+              <strong class="text-slate-900">Rs.${sub.toLocaleString()}</strong>
+              <button type="button" onclick="removeItemFromCart(${id})" class="text-red-500 hover:text-red-700 font-extrabold px-1.5" title="Remove Item">✕</button>
+            </div>
           </div>
         `;
       }).join("");
@@ -693,8 +767,9 @@
         const q = cart[id];
         const r = getUnitRate(p);
         const sub = q * r;
+        const baseInfo = p.sec === "bulbs" ? ` [${selectedBases[p.id] || p.defaultBase}]` : "";
         pcs += q; amt += sub;
-        return `${idx + 1}. ${p.name} (${p.warranty}) — ${q} pcs × Rs.${r} = Rs.${sub.toLocaleString()}`;
+        return `${idx + 1}. ${p.name}${baseInfo} (${p.warranty}) — ${q} pcs × Rs.${r} = Rs.${sub.toLocaleString()}`;
       });
 
       const text =
