@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl" data-theme="light">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="google-site-verification" content="07QVGD_KkEe0Gsh6fvFQ_xzM7CPFSPkdhCAnaePFYWw" />
-  <meta name="theme-color" content="#0a2463" />
-  <title>CLC — Cables &amp; Lighting Company | Wholesale &amp; Retail LED Lighting</title>
-  <meta name="description" content="Official storefront of CLC — Cables &amp; Lighting Company, Khudian Khas, Kasur, Punjab, Pakistan." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Paste your Google Search Console verification code inside content="" -->
+  <meta name="google-site-verification" content="" />
+  <title>CLC - Cables &amp; Lighting Company | Wholesale &amp; Retail LED Lighting</title>
+  <meta name="description" content="Official store of CLC - Cables &amp; Lighting Company in Khudian Khas, Kasur. Wholesale and retail LED bulbs (B22/E27), AC/DC emergency lights, T-bulbs, floodlights, and cables." />
 
   <!-- Schema.org Markup -->
   <script type="application/ld+json">
@@ -14,7 +14,7 @@
     "@context": "https://schema.org",
     "@type": "Store",
     "name": "CLC - Cables & Lighting Company",
-    "description": "Wholesale and retail LED lighting",
+    "description": "Wholesale and retail LED lighting, cables, and electrical accessories.",
     "telephone": "+923334655210",
     "address": {
       "@type": "PostalAddress",
@@ -28,34 +28,25 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --navy: #0a2463;
-      --navy-dark: #071946;
+      --navy-dark: #061946;
       --teal: #0d9488;
-      --brand-grad: linear-gradient(135deg, #0a2463 0%, #0d9488 100%);
-      --bg: #f4f6f9;
+      --teal-dark: #0f766e;
+      --amber: #f59e0b;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-soft: #f1f5f9;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --bulb-glow: rgba(224, 242, 254, 0.96);
-      --bulb-glow-mid: rgba(56, 189, 248, 0.45);
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(6, 25, 70, 0.08);
     }
 
-    html[data-theme="dark"] {
-      --bg: #070d19;
-      --surface: #0f172a;
-      --surface-soft: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.2);
-    }
-
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -63,1196 +54,2073 @@
 
     html {
       scroll-behavior: smooth;
-      overflow-x: hidden;
     }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 76px;
     }
 
-    html[lang="ur"] body {
-      font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
-      line-height: 1.9;
+    html[dir="rtl"] body {
+      font-family: 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.95;
     }
 
-    html[lang="zh"] body {
-      font-family: 'Noto Sans SC', 'Inter', sans-serif;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    button, input {
-      font-family: inherit;
-      font-size: inherit;
+    button,
+    input,
+    select {
+      font: inherit;
     }
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding-inline: clamp(14px, 3vw, 24px);
+      padding: 0 20px;
     }
 
-    /* TOP BAR */
-    .topbar {
-      background: var(--navy-dark);
-      color: #e2e8f0;
-      font-size: 0.78rem;
-      padding: 6px 12px;
-      text-align: center;
-    }
-
-    .topbar strong {
-      color: #5eead4;
-    }
-
-    /* NAVBAR */
-    .navbar {
+    /* Header */
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      z-index: 40;
+      background: rgba(6, 25, 70, 0.96);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .nav-inner {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      min-height: 62px;
-      padding-block: 6px;
+      gap: 14px;
+      min-height: 68px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      cursor: pointer;
-      user-select: none;
+      font-weight: 800;
+      letter-spacing: 0.2px;
     }
 
     .brand-mark {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: var(--brand-grad);
-      color: #fff;
-      font-weight: 900;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--teal), #2dd4bf);
       display: grid;
       place-items: center;
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-family: 'Inter', sans-serif;
-      font-weight: 900;
-      font-size: 1.25rem;
-      line-height: 1.05;
-      color: var(--navy);
-    }
-
-    html[data-theme="dark"] .brand-title {
-      color: #38bdf8;
-    }
-
-    .brand-sub {
-      font-size: 0.68rem;
-      color: var(--muted);
+    .brand-text small {
       display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.78;
+      line-height: 1.2;
     }
 
-    .nav-actions {
+    .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .desktop-nav a {
+      opacity: 0.86;
+      transition: opacity 0.2s;
+    }
+
+    .desktop-nav a:hover {
+      opacity: 1;
+      color: #5eead4;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .icon-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
+      gap: 6px;
+      transition: background 0.2s;
     }
 
-    .cart-btn {
-      background: var(--brand-grad);
-      color: #fff;
-      border: none;
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .cart-pill {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .cart-pill:hover {
+      background: var(--teal-dark);
     }
 
     .badge {
-      background: #ef4444;
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
+      background: #ffffff;
+      color: var(--navy-dark);
+      font-size: 0.72rem;
       font-weight: 800;
-      min-width: 18px;
-      height: 18px;
+      min-width: 20px;
+      height: 20px;
       border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding-inline: 4px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
     }
 
-    /* HERO */
+    /* Hero + Light Tester */
     .hero {
-      padding-block: clamp(28px, 5vw, 56px);
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 20%, #123e8a 0%, var(--navy) 45%, var(--navy-dark) 100%);
+      color: #ffffff;
+      padding: 56px 0 64px;
+      overflow: hidden;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      gap: 36px;
       align-items: center;
     }
 
-    .kicker {
-      display: inline-block;
-      padding: 4px 12px;
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(13, 148, 136, 0.14);
-      color: var(--teal);
-      font-size: 0.78rem;
+      background: rgba(13, 148, 136, 0.25);
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      color: #99f6e4;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .hero-title {
-      font-size: clamp(1.7rem, 3.8vw, 2.7rem);
-      font-weight: 900;
-      line-height: 1.3;
-      margin-bottom: 10px;
-    }
-
-    .hero-sub {
-      color: var(--muted);
-      font-size: 0.94rem;
       margin-bottom: 18px;
     }
 
-    .btn-row {
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      color: #cbd5e1;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--brand-grad);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
+    .btn-primary,
     .btn-outline {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 15px;
+      gap: 8px;
+      padding: 12px 22px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.84rem;
       cursor: pointer;
-      text-decoration: none;
-    }
-
-    .btn-wa {
-      background: #16a34a;
-      color: #fff;
       border: none;
+      transition: transform 0.15s, background 0.2s;
     }
 
-    .hero-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .btn-primary {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .tester-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 24px;
       text-align: center;
-      gap: 10px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
-    .hero-card img {
-      width: 100%;
-      max-width: 240px;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      border-radius: 14px;
-      background: #fff;
-      padding: 8px;
-    }
-
-    /* SOCKET DEMO */
-    .socket-section {
-      background: #0b1530;
-      color: #f8fafc;
-      padding-block: clamp(36px, 5vw, 64px);
-    }
-
-    .socket-grid {
+    .tester-stage {
+      position: relative;
+      height: 210px;
+      border-radius: 18px;
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 28px;
+      place-items: center;
+      background: #0b1220;
+      margin-bottom: 18px;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    .tester-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 244, 255, 0.85) 0%, rgba(226, 244, 255, 0.22) 45%, transparent 72%);
+      opacity: 0.9;
+      transition: all 0.35s ease;
+      pointer-events: none;
+    }
+
+    .tester-bulb-svg {
+      position: relative;
+      z-index: 2;
+      width: 112px;
+      height: 152px;
+      transition: filter 0.35s ease;
+    }
+
+    .kelvin-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kelvin-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .kelvin-btn.active {
+      background: #ffffff;
+      color: var(--navy-dark);
+      border-color: #ffffff;
+    }
+
+    .brightness-wrap {
+      display: flex;
       align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .brightness-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal);
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    /* Scroll-Driven Bulb Animation */
+    .anim-track {
+      position: relative;
+      height: 185vh;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+    }
+
+    .anim-sticky {
+      position: sticky;
+      top: 68px;
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .anim-card {
+      width: 100%;
+      max-width: 960px;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 28px 65px rgba(6, 25, 70, 0.2);
     }
 
     .socket-stage {
       position: relative;
-      height: 310px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, #e7e5dd 0%, #cfcdc4 100%);
+      height: 360px;
+      border-radius: 20px;
+      background: #071330;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding-bottom: 20px;
+      align-items: flex-end;
+      justify-content: center;
       overflow: hidden;
     }
 
     .socket-glow {
       position: absolute;
-      top: 44%;
-      left: 50%;
-      width: 240px;
-      height: 240px;
-      transform: translate(-50%, -50%);
+      width: 260px;
+      height: 260px;
+      bottom: 65px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--bulb-glow) 0%, var(--bulb-glow-mid) 40%, transparent 72%);
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.9) 0%, rgba(13, 148, 136, 0.28) 48%, transparent 72%);
       opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.2s ease;
       pointer-events: none;
     }
 
-    .socket-bulb {
-      position: relative;
+    .scroll-bulb-mover {
+      position: absolute;
+      bottom: 92px;
+      width: 110px;
       z-index: 2;
-      width: 150px;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      background: #fff;
-      padding: 6px;
-      border-radius: 16px;
-      margin-bottom: -10px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transform: translateY(-145px) rotate(-18deg);
+      transform-origin: center bottom;
+      will-change: transform;
     }
 
-    .socket-base {
+    .socket-base-svg {
       position: relative;
       z-index: 3;
-      width: 110px;
-      height: 38px;
-      background: #e2e8f0;
-      color: #0f172a;
-      border: 2px solid #94a3b8;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 800;
+      width: 140px;
+      height: 110px;
+      margin-bottom: 12px;
     }
 
-    .socket-status {
-      position: absolute;
-      top: 14px;
-      inset-inline-end: 14px;
-      background: #0f172a;
-      color: #fca5a5;
-      padding: 4px 10px;
+    .progress-bar {
+      width: 100%;
+      height: 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
+      background: rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+      margin: 18px 0 12px;
     }
 
-    .socket-status.is-on {
-      background: #16a34a;
-      color: #fff;
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), #fde047);
+      transition: width 0.08s linear;
     }
 
-    .chips {
+    .status-chip {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #99f6e4;
+    }
+
+    /* Controls & Catalog */
+    .catalog-controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--teal);
+      background: #ffffff;
+    }
+
+    .tier-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: #e2e8f0;
+    }
+
+    .tier-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tier-btn.active {
+      background: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    .category-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .chip {
+    .pill-btn {
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      background: #ffffff;
+      color: var(--muted);
       padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .chip.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    .socket-chip {
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .socket-chip.active {
+    .pill-btn.active {
       background: var(--teal);
-      border-color: #5eead4;
+      border-color: var(--teal);
+      color: #ffffff;
     }
 
-    /* SECTIONS & CATALOG */
-    .section {
-      padding-block: clamp(32px, 5vw, 56px);
-    }
-
-    .section-title {
-      font-size: clamp(1.3rem, 2.6vw, 1.9rem);
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .search-input {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 260px;
-    }
-
-    .grid {
+    .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
     }
 
-    .card {
+    .product-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+      border-radius: var(--radius);
+      padding: 18px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .card-img {
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-thumb {
+      height: 130px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f1f5f9, #e2e8f0);
+      display: grid;
+      place-items: center;
       position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #fff;
-      padding: 10px;
-      cursor: pointer;
     }
 
-    .card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .pill-watt {
+    .watt-badge {
       position: absolute;
-      top: 8px;
-      inset-inline-start: 8px;
-      background: var(--navy);
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
+      top: 10px;
+      right: 10px;
+      background: var(--navy-dark);
+      color: #ffffff;
+      font-size: 0.72rem;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
     }
 
-    .card-body {
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
+    html[dir="rtl"] .watt-badge {
+      right: auto;
+      left: 10px;
     }
 
-    .card-title {
-      font-size: 0.96rem;
+    .product-title {
+      font-size: 1rem;
       font-weight: 700;
-      cursor: pointer;
+      color: var(--navy-dark);
     }
 
-    .card-meta {
-      font-size: 0.75rem;
+    .product-meta {
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    .card-price {
-      font-family: 'Inter', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--teal);
+    .base-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .base-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .base-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
       margin-top: auto;
     }
 
+    .price-main {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .price-old {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
     .card-actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    /* EDITORIAL POSTERS */
-    .editorial-list {
       display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .editorial-row {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 24px;
+      gap: 8px;
       align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
     }
 
-    .editorial-row.reverse .ed-media {
-      order: 2;
-    }
-
-    .ed-media img {
-      width: 100%;
-      max-height: 290px;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .ed-text h3 {
-      font-size: 1.35rem;
-      font-weight: 900;
-      margin-bottom: 8px;
-      color: var(--navy);
-    }
-
-    html[data-theme="dark"] .ed-text h3 {
-      color: #38bdf8;
-    }
-
-    .ed-text p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      color: var(--muted);
-      direction: ltr;
-      text-align: left;
-      margin-bottom: 12px;
-    }
-
-    /* SAFE MODALS */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      pointer-events: none;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      pointer-events: auto;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      color: var(--text);
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 20px;
-      padding: 20px;
-      position: relative;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 12px;
-      inset-inline-end: 12px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 1.1rem;
+    .add-btn {
+      flex: 1;
+      border: none;
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 18px;
-      align-items: start;
+    .add-btn:hover {
+      background: var(--teal);
     }
 
-    .detail-img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 14px;
-      padding: 10px;
-    }
-
-    .sub-box {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-
-    .cart-row {
-      display: grid;
-      grid-template-columns: 52px 1fr auto;
-      gap: 10px;
+    .qty-stepper {
+      display: inline-flex;
       align-items: center;
-      padding: 10px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .qty-stepper button {
+      border: none;
+      background: #f1f5f9;
+      color: var(--navy-dark);
+      width: 38px;
+      height: 38px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-stepper span {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* Size Chart & Installation Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .guide-card h3 {
+      color: var(--navy-dark);
       margin-bottom: 8px;
+      font-size: 1.1rem;
     }
 
-    .cart-row img {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 8px;
-      padding: 3px;
+    .guide-table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
     }
 
-    .footer {
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    th,
+    td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    html[dir="rtl"] th,
+    html[dir="rtl"] td {
+      text-align: right;
+    }
+
+    th {
+      background: var(--navy-dark);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .install-list {
+      margin-top: 10px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    html[dir="rtl"] .install-list {
+      padding-left: 0;
+      padding-right: 20px;
+    }
+
+    /* Footer */
+    .site-footer {
       background: var(--navy-dark);
       color: #cbd5e1;
-      padding-block: 28px;
-      margin-top: 20px;
+      padding: 36px 0;
+      margin-top: 40px;
     }
 
-    .footer-inner {
+    .footer-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-grid h4 {
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(6, 25, 70, 0.98);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 6px;
+      justify-content: space-around;
+    }
+
+    .mob-link {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .mob-link.active,
+    .mob-link:hover {
+      color: #5eead4;
+    }
+
+    /* Overlays & Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 25, 70, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .welcome-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.96);
+      z-index: 100;
+      width: min(92vw, 440px);
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .welcome-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .lang-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .lang-option {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy-dark);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.18s;
+    }
+
+    .lang-option:hover {
+      border-color: var(--teal);
+      background: #f0fdfa;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: min(100vw, 410px);
+      background: var(--surface);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.26s ease;
+      box-shadow: -12px 0 40px rgba(6, 25, 70, 0.2);
+    }
+
+    html[dir="rtl"] .cart-drawer {
+      right: auto;
+      left: 0;
+      transform: translateX(-100%);
+      box-shadow: 12px 0 40px rgba(6, 25, 70, 0.2);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      padding: 18px 20px;
+      background: var(--navy-dark);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item h5 {
+      font-size: 0.9rem;
+      color: var(--navy-dark);
+    }
+
+    .cart-item small {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .cart-foot {
+      border-top: 1px solid var(--border);
+      padding: 16px 20px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-foot input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.88rem;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--navy-dark);
+    }
+
+    .wa-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wa-btn:hover {
+      background: #15803d;
     }
 
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 84px;
       left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 9px 18px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 700;
-      z-index: 200;
-      display: none;
+      opacity: 0;
       pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
     }
 
     .toast.show {
-      display: block;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 820px) {
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 12px;
+    }
+
+    @media (max-width: 860px) {
       .hero-grid,
-      .socket-grid,
-      .editorial-row,
-      .detail-grid {
+      .anim-card,
+      .guide-grid {
         grid-template-columns: 1fr;
       }
 
-      .editorial-row.reverse .ed-media {
-        order: 0;
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-bottom-bar {
+        display: flex;
+      }
+
+      .anim-track {
+        height: 165vh;
+      }
+
+      .socket-stage {
+        height: 290px;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    <span data-i18n="topBar">100% Original CLC LED Lighting — 1–2 Year Warranty</span> •
-    <strong id="modeBadge">Retail Mode</strong>
-  </div>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">CLC</span>
+        <span class="brand-text">
+          <span>CLC Lighting</span>
+          <small data-i18n="brandSub">Cables &amp; Lighting Company</small>
+        </span>
+      </a>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <div class="brand" id="logoTap" title="Tap 5 times for Wholesale Mode">
-        <div class="brand-mark">CLC</div>
-        <div>
-          <div class="brand-title">CLC</div>
-          <span class="brand-sub" data-i18n="brandSub">کیبلز اینڈ لائٹنگ کمپنی</span>
-        </div>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
-        <button type="button" class="icon-btn" onclick="openModal('langModal')">🌐 <span id="langLabel">اردو</span></button>
-        <button type="button" class="icon-btn cart-btn" onclick="openCart()">🛒 <span class="badge" id="cartCount">0</span></button>
+      <nav class="desktop-nav">
+        <a href="#products" data-i18n="navProducts">Products</a>
+        <a href="#animation" data-i18n="navDemo">Socket Demo</a>
+        <a href="#guide" data-i18n="navGuide">Size Guide</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" onclick="openWelcome()" aria-label="Switch language">
+          🌐 <span id="langChipLabel">EN</span>
+        </button>
+        <button class="icon-btn cart-pill" type="button" onclick="openCart()">
+          🛒 <span data-i18n="cartBtn">Order</span>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <section class="hero">
+  <!-- Hero & Interactive Light Tester -->
+  <section class="hero" id="top">
     <div class="container hero-grid">
       <div>
-        <span class="kicker">AC 85–265V Wide-Voltage</span>
-        <h1 class="hero-title" data-i18n="heroTitle">پاکستانی گھروں اور دکانوں کے لیے تیز اور پائیدار روشنی</h1>
-        <p class="hero-sub" data-i18n="heroSub">
-          Engineered with supercalifragilisticexpialidocious optoelectronics, thermoregulatory aluminum heatsinks, and high-lumen photometric efficiency across all 11 CLC models.
-        </p>
-        <div class="btn-row">
-          <a href="#catalog" class="btn-primary" data-i18n="btnCatalog">پروڈکٹس دیکھیں (11)</a>
-          <a href="#showcase" class="btn-outline" data-i18n="btnDemo">ساکٹ ڈیمو</a>
+        <div class="hero-tag" data-i18n="heroBadge">Khudian Khas, Kasur • Wholesale &amp; Retail</div>
+        <h1 data-i18n="heroTitle">Bright, Reliable LED Lighting &amp; Cables Built for Pakistan</h1>
+        <p data-i18n="heroDesc">Browse B22 &amp; E27 LED bulbs, AC/DC emergency lights, T-bulbs, and heavy-duty cables. Switch between Retail and Dealer rates and send your order directly on WhatsApp.</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn-primary" data-i18n="heroCta">Browse Products</a>
+          <a href="#guide" class="btn-outline" data-i18n="heroGuideBtn">B22 vs E27 Guide</a>
         </div>
       </div>
-      <div class="hero-card">
-        <img src="clc-bulb-40w.jpg" alt="CLC 40W LED Bulb" />
-        <strong id="heroTempLabel" style="color:var(--teal);font-size:0.85rem;">6500K • Cool Daylight</strong>
+
+      <div class="tester-card">
+        <h3 style="margin-bottom: 12px; font-size: 1rem;" data-i18n="testerTitle">Interactive Light Tester</h3>
+        <div class="tester-stage" id="testerStage">
+          <div class="tester-glow" id="testerGlow"></div>
+          <svg class="tester-bulb-svg" id="testerBulbSvg" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 58C24 31.5 40 12 60 12C80 12 96 31.5 96 58C96 76 86 88 80 100H40C34 88 24 76 24 58Z" fill="#f8fafc" id="testerGlass" />
+            <rect x="40" y="99" width="40" height="20" rx="4" fill="#cbd5e1" />
+            <rect x="44" y="119" width="32" height="22" rx="5" fill="#94a3b8" />
+            <line x1="44" y1="126" x2="76" y2="126" stroke="#475569" stroke-width="2" />
+            <line x1="44" y1="133" x2="76" y2="133" stroke="#475569" stroke-width="2" />
+            <path d="M48 141H72L66 150H54L48 141Z" fill="#475569" />
+          </svg>
+        </div>
+        <div class="kelvin-row">
+          <button type="button" class="kelvin-btn active" data-k="6500" onclick="setLightMode('6500')">6500K</button>
+          <button type="button" class="kelvin-btn" data-k="4000" onclick="setLightMode('4000')">4000K</button>
+          <button type="button" class="kelvin-btn" data-k="3000" onclick="setLightMode('3000')">3000K</button>
+          <button type="button" class="kelvin-btn" data-k="off" onclick="setLightMode('off')">OFF</button>
+        </div>
+        <div class="brightness-wrap">
+          <span data-i18n="brightnessLabel">Brightness</span>
+          <input type="range" id="brightnessRange" min="15" max="100" value="90" oninput="updateTesterGlow()" />
+          <span id="brightnessVal">90%</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="socket-section" id="showcase">
-    <div class="container socket-grid">
-      <div class="socket-stage" id="socketStage">
-        <div class="socket-status" id="socketStatus">OFF</div>
-        <div class="socket-glow" id="socketGlow"></div>
-        <img src="clc-bulb-40w.jpg" alt="CLC Bulb" class="socket-bulb" id="socketBulb" />
-        <div class="socket-base">E27 / B22</div>
-      </div>
-      <div>
-        <h2 class="section-title" style="color:#fff;" data-i18n="demoTitle">ساکٹ فٹ اور کلر ٹیسٹ</h2>
-        <p class="section-sub" style="color:#cbd5e1;" data-i18n="demoSub">نیچے دیے گئے بٹن سے واٹ منتخب کریں اور سلائیڈر سے روشنی کا رنگ تبدیل کریں۔</p>
-        <div class="chips" style="margin-bottom:14px;" id="modelChips">
-          <button type="button" class="socket-chip" onclick="selectDemoBulb('clc-bulb-13w.jpg', this)">13W</button>
-          <button type="button" class="socket-chip" onclick="selectDemoBulb('clc-bulb-18w.jpg', this)">18W</button>
-          <button type="button" class="socket-chip" onclick="selectDemoBulb('clc-bulb-30w.jpg', this)">30W</button>
-          <button type="button" class="socket-chip active" onclick="selectDemoBulb('clc-bulb-40w.jpg', this)">40W</button>
-          <button type="button" class="socket-chip" onclick="selectDemoBulb('clc-bulb-50w.jpg', this)">50W</button>
+  <!-- Scroll-Driven Bulb-into-Socket Animation -->
+  <section class="anim-track" id="animation">
+    <div class="anim-sticky">
+      <div class="container">
+        <div class="anim-card">
+          <div class="socket-stage">
+            <div class="socket-glow" id="socketGlow"></div>
+
+            <div class="scroll-bulb-mover" id="scrollBulbMover">
+              <svg viewBox="0 0 120 160" width="110" height="146" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 58C22 30 39 10 60 10C81 10 98 30 98 58C98 76 87 89 80 102H40C33 89 22 76 22 58Z" fill="#f1f5f9" id="animGlass" />
+                <rect x="40" y="101" width="40" height="20" rx="4" fill="#cbd5e1" />
+                <rect x="45" y="121" width="30" height="24" rx="4" fill="#94a3b8" />
+                <line x1="45" y1="128" x2="75" y2="128" stroke="#475569" stroke-width="2" />
+                <line x1="45" y1="136" x2="75" y2="136" stroke="#475569" stroke-width="2" />
+                <path d="M50 145H70L65 153H55L50 145Z" fill="#334155" />
+              </svg>
+            </div>
+
+            <svg class="socket-base-svg" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="38" y="12" width="64" height="54" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="3" />
+              <rect x="48" y="6" width="44" height="14" rx="5" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+              <rect x="26" y="66" width="88" height="30" rx="8" fill="#0f172a" stroke="#475569" stroke-width="3" />
+              <circle cx="70" cy="81" r="6" fill="#0d9488" />
+            </svg>
+          </div>
+
+          <div>
+            <h2 style="font-size: clamp(1.45rem, 2.6vw, 2rem); margin-bottom: 10px;" data-i18n="animTitle">Precision Fit, Instant Glow</h2>
+            <p style="color: #cbd5e1;" data-i18n="animDesc">Scroll down to lock the CLC LED bulb into its socket. Engineered heat dissipation and stable drivers deliver flicker-free output even during voltage swings.</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="animProgressFill"></div>
+            </div>
+            <span class="status-chip" id="animStatusText">Scroll to install bulb (0%)</span>
+          </div>
         </div>
-        <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:6px;">
-          Color Temperature: <span id="kelvinText" style="color:#5eead4;">6500K Cool Daylight</span>
-        </label>
-        <input type="range" id="kelvinSlider" min="3000" max="6500" step="500" value="6500" style="width:100%;accent-color:#2dd4bf;" oninput="updateKelvin(this.value)" />
       </div>
     </div>
   </section>
 
-  <section class="section" id="catalog">
+  <!-- Product Catalog -->
+  <section class="section" id="products">
     <div class="container">
-      <h2 class="section-title" data-i18n="catTitle">پروڈکٹ کیٹلاگ (11 ماڈلز)</h2>
-      <p class="section-sub" data-i18n="catSub">کسی بھی پروڈکٹ پر کلک کریں تو اس کی مکمل انسٹالیشن گائیڈ اور کمرے کی ریکمنڈیشن کھلے گی۔</p>
-      <div class="toolbar">
-        <div class="chips" id="catChips">
-          <button type="button" class="chip active" onclick="setCat('all', this)">All (11)</button>
-          <button type="button" class="chip" onclick="setCat('bulb', this)">Bulbs</button>
-          <button type="button" class="chip" onclick="setCat('smd', this)">SMD</button>
-          <button type="button" class="chip" onclick="setCat('panel', this)">Ice Panels</button>
-          <button type="button" class="chip" onclick="setCat('batten', this)">Battens</button>
-        </div>
-        <input type="text" class="search-input" id="searchInput" placeholder="Search watt or name..." oninput="renderProducts()" />
+      <div class="section-header">
+        <h2 data-i18n="catalogTitle">Product Catalog &amp; Live Pricing</h2>
+        <p data-i18n="catalogDesc">Search by wattage or product name, select B22 or E27 base, and toggle between Retail and Dealer wholesale tiers.</p>
       </div>
-      <div class="grid" id="productGrid"></div>
+
+      <div class="catalog-controls">
+        <div class="controls-top">
+          <div class="search-box">
+            <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search by name or watts (e.g. 12W, T-Bulb, Flood)..." oninput="renderProducts()" />
+          </div>
+          <div class="tier-switch" role="group" aria-label="Pricing tier">
+            <button type="button" class="tier-btn active" id="tierRetailBtn" onclick="setTier('retail')" data-i18n="tierRetail">Retail</button>
+            <button type="button" class="tier-btn" id="tierDealerBtn" onclick="setTier('dealer')" data-i18n="tierDealer">Dealer Wholesale</button>
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryPills"></div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;">
-    <div class="container editorial-list">
-      <div class="editorial-row">
-        <div class="ed-media">
-          <img src="clc-bulb-50w.jpg" alt="CLC 50W T-Bulb" loading="lazy" />
+  <!-- Size Chart & Installation Guide -->
+  <section class="section" id="guide" style="background: #f1f5f9;">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="guideTitle">Size Chart &amp; Installation Guide</h2>
+        <p data-i18n="guideDesc">Choose the right base cap (B22 Pin vs. E27 Screw) and recommended wattage for every room.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>B22 (Pin / Bayonet Base)</h3>
+          <p style="color: var(--muted); font-size: 0.92rem;" data-i18n="b22Desc">Standard Pakistani push-and-twist dual-pin cap. Fits most existing ceiling holders and home wall brackets.</p>
         </div>
-        <div class="ed-text">
-          <h3>50W High-Bay Electro-Luminescent Monolith</h3>
-          <p>Engineered with a supercalifragilisticexpialidocious poly-crystalline SMD array, the CLC 50W T-Bulb delivers omnidirectional photon dispersion with minimal thermal entropy across volatile AC 85–265V voltage swings.</p>
-          <button type="button" class="btn-primary" onclick="openDetail('clc-bulb-50w')">Installation Guide</button>
+        <div class="guide-card">
+          <h3>E27 (Screw / Edison Base)</h3>
+          <p style="color: var(--muted); font-size: 0.92rem;" data-i18n="e27Desc">27mm threaded screw-in cap. Widely used in modern lamps, pendant fixtures, chandeliers, and outdoor fittings.</p>
         </div>
       </div>
 
-      <div class="editorial-row reverse">
-        <div class="ed-media">
-          <img src="clc-ice-18w.jpg" alt="CLC 18W Ice Panel" loading="lazy" />
-        </div>
-        <div class="ed-text">
-          <h3>18W Frameless Edge-Lit Optical Diffuser</h3>
-          <p>Ultra-minimalist micro-prismatic lightguide engineering with a seamless bezel-less aperture, engineered for contemporary gypsum soffits, cove lighting, and matte-finish architectural ceilings.</p>
-          <button type="button" class="btn-primary" onclick="openDetail('clc-ice-18w')">Installation Guide</button>
-        </div>
+      <div class="guide-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thWatt">Wattage</th>
+              <th data-i18n="thLumens">Approx. Lumens</th>
+              <th data-i18n="thRoom">Recommended Space</th>
+              <th data-i18n="thBase">Available Bases</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>7W – 9W</td>
+              <td>650 – 850 lm</td>
+              <td>Washroom, Store, Balcony</td>
+              <td>B22 / E27</td>
+            </tr>
+            <tr>
+              <td>12W – 18W</td>
+              <td>1150 – 1750 lm</td>
+              <td>Bedroom, Kitchen, Study</td>
+              <td>B22 / E27</td>
+            </tr>
+            <tr>
+              <td>20W – 30W</td>
+              <td>2000 – 2900 lm</td>
+              <td>Lounge, Drawing Room, Office</td>
+              <td>B22 / E27</td>
+            </tr>
+            <tr>
+              <td>40W – 50W</td>
+              <td>3800 – 4800 lm</td>
+              <td>Shop Front, Hall, Courtyard</td>
+              <td>B22 / E27</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="editorial-row">
-        <div class="ed-media">
-          <img src="clc-batten-60w.jpg" alt="CLC 60W Batten" loading="lazy" />
-        </div>
-        <div class="ed-text">
-          <h3>60W Linear Commercial Illumination Beam</h3>
-          <p>High-density polycarbonate extrusion built to eradicate shadowed spatial voids across wide retail showrooms, corridors, and commercial workshops with unwavering chromatic fidelity.</p>
-          <button type="button" class="btn-primary" onclick="openDetail('clc-batten-60w')">Installation Guide</button>
-        </div>
+      <div class="guide-card" style="margin-top: 20px;">
+        <h3 data-i18n="safetyTitle">Quick Safety &amp; Installation Checklist</h3>
+        <ul class="install-list">
+          <li data-i18n="safe1">Turn off the main wall switch before inserting or removing any bulb.</li>
+          <li data-i18n="safe2">Hold the plastic heat-sink body instead of squeezing the front diffuser dome.</li>
+          <li data-i18n="safe3">Avoid enclosed non-ventilated fixtures for 30W+ bulbs and T-bulbs to preserve lifespan.</li>
+          <li data-i18n="safe4">For outdoor areas, use weather-sealed floodlights or covered holders only.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="container footer-inner">
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
       <div>
-        <strong style="font-size:1.15rem;color:#5eead4;">CLC — Cables &amp; Lighting Company</strong>
-        <p style="font-size:0.84rem;margin-top:4px;">Khudian Khas, Kasur, Punjab, Pakistan</p>
+        <h4>CLC - Cables &amp; Lighting Company</h4>
+        <p>Khudian Khas, Kasur, Punjab, Pakistan</p>
       </div>
-      <a class="btn-primary btn-wa" href="https://wa.me/923334655210" target="_blank" rel="noopener">WhatsApp: +92 333-4655210</a>
+      <div>
+        <h4 data-i18n="footerContact">Order &amp; Dealer Desk</h4>
+        <p><a href="https://wa.me/923334655210" target="_blank" rel="noopener noreferrer">WhatsApp: +92 333 4655210</a></p>
+      </div>
     </div>
   </footer>
 
-  <!-- LANGUAGE MODAL -->
-  <div class="modal-backdrop" id="langModal" onclick="backdropClose(event, 'langModal')">
-    <div class="modal-box" style="max-width:400px;text-align:center;">
-      <button type="button" class="close-btn" onclick="closeAllModals()">×</button>
-      <h3 style="margin-bottom:12px;">Language / زبان / 语言</h3>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="btn-primary" onclick="setLang('ur')">اردو (Urdu)</button>
-        <button type="button" class="btn-outline" onclick="setLang('en')">English</button>
-        <button type="button" class="btn-outline" onclick="setLang('zh')">中文 (Chinese)</button>
-      </div>
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-bar" aria-label="Mobile navigation">
+    <a href="#top" class="mob-link">
+      <span>🏠</span>
+      <span data-i18n="mobHome">Home</span>
+    </a>
+    <a href="#products" class="mob-link">
+      <span>💡</span>
+      <span data-i18n="navProducts">Products</span>
+    </a>
+    <a href="#guide" class="mob-link">
+      <span>📏</span>
+      <span data-i18n="navGuide">Guide</span>
+    </a>
+    <button type="button" class="mob-link" onclick="openCart()">
+      <span>🛒 (<span id="mobCartBadge">0</span>)</span>
+      <span data-i18n="cartBtn">Order</span>
+    </button>
+  </nav>
+
+  <!-- Shared Backdrop -->
+  <div class="overlay" id="overlay" onclick="handleBackdropClick()"></div>
+
+  <!-- Welcome Popup & Language Switcher -->
+  <div class="welcome-modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div style="font-size: 2rem; margin-bottom: 6px;">💡</div>
+    <h2 id="welcomeTitle" style="color: var(--navy-dark); font-size: 1.35rem;">Welcome to CLC</h2>
+    <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">Select your preferred language / زبان منتخب کریں / 选择语言</p>
+    <div class="lang-grid">
+      <button type="button" class="lang-option" onclick="selectLanguage('en')">
+        <span>English (LTR)</span>
+        <span>EN</span>
+      </button>
+      <button type="button" class="lang-option" onclick="selectLanguage('ur')">
+        <span>اردو (RTL)</span>
+        <span>UR</span>
+      </button>
+      <button type="button" class="lang-option" onclick="selectLanguage('zh')">
+        <span>中文 (LTR)</span>
+        <span>ZH</span>
+      </button>
     </div>
   </div>
 
-  <!-- PRODUCT DETAIL & GUIDE MODAL -->
-  <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')">
-    <div class="modal-box">
-      <button type="button" class="close-btn" onclick="closeAllModals()">×</button>
-      <div id="detailContent"></div>
+  <!-- Live Order Estimate Sheet / Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-head">
+      <h3 id="cartTitle" data-i18n="cartTitle">Order Estimate Sheet</h3>
+      <button type="button" class="cart-close" onclick="closeCart()" aria-label="Close">×</button>
     </div>
-  </div>
-
-  <!-- CART MODAL -->
-  <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event, 'cartModal')">
-    <div class="modal-box" style="max-width:460px;">
-      <button type="button" class="close-btn" onclick="closeAllModals()">×</button>
-      <h3 style="margin-bottom:12px;" data-i18n="cartTitle">آپ کا آرڈر</h3>
-      <div id="cartItems"></div>
-      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin:14px 0;">
-        <span>Total</span>
-        <span id="cartTotal">PKR 0</span>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot">
+      <div class="tier-switch" style="width: 100%;">
+        <button type="button" class="tier-btn active" style="flex:1;" id="cartRetailBtn" onclick="setTier('retail')" data-i18n="tierRetail">Retail</button>
+        <button type="button" class="tier-btn" style="flex:1;" id="cartDealerBtn" onclick="setTier('dealer')" data-i18n="tierDealer">Dealer Wholesale</button>
       </div>
-      <button type="button" class="btn-primary btn-wa" style="width:100%;" onclick="sendWhatsApp()">📲 Order on WhatsApp</button>
+      <input type="text" id="custName" data-i18n-placeholder="namePlaceholder" placeholder="Your Name / Shop Name" />
+      <input type="text" id="custCity" data-i18n-placeholder="cityPlaceholder" placeholder="City / Area (e.g. Khudian Khas)" />
+      <div class="total-line">
+        <span data-i18n="totalLabel">Estimated Total</span>
+        <span id="cartTotalText">Rs. 0</span>
+      </div>
+      <button type="button" class="wa-btn" onclick="checkoutWhatsApp()" data-i18n="waCheckout">Send Order on WhatsApp</button>
     </div>
-  </div>
+  </aside>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    var PRODUCTS = [
-      { id: 'clc-bulb-13w', name: 'CLC 13W LED Bulb', cat: 'bulb', watt: '13W', lm: '1300 lm', cut: 'B22 / E27', retail: 250, wholesale: 165, img: 'clc-bulb-13w.jpg', guide: 'Switch off breaker, align B22 pins or E27 threads, twist gently until seated.' },
-      { id: 'clc-bulb-18w', name: 'CLC 18W LED Bulb', cat: 'bulb', watt: '18W', lm: '1800 lm', cut: 'B22 / E27', retail: 320, wholesale: 220, img: 'clc-bulb-18w.jpg', guide: 'Ideal for standard bedrooms and kitchens. Ensure holder contacts are tight.' },
-      { id: 'clc-bulb-30w', name: 'CLC 30W T-Bulb', cat: 'bulb', watt: '30W', lm: '3000 lm', cut: 'B22 / E27', retail: 580, wholesale: 420, img: 'clc-bulb-30w.jpg', guide: 'Keep open airflow around the heatsink. Best mounted at 8–10 ft height.' },
-      { id: 'clc-bulb-40w', name: 'CLC 40W T-Bulb', cat: 'bulb', watt: '40W', lm: '4000 lm', cut: 'B22 / E27', retail: 760, wholesale: 560, img: 'clc-bulb-40w.jpg', guide: 'Heavy-duty shop & lounge bulb. Mount vertically downwards for even spread.' },
-      { id: 'clc-bulb-50w', name: 'CLC 50W T-Bulb', cat: 'bulb', watt: '50W', lm: '5000 lm', cut: 'B22 / E27', retail: 980, wholesale: 720, img: 'clc-bulb-50w.jpg', guide: 'Commercial-grade output. Use sturdy ceramic E27/B22 holders.' },
-      { id: 'clc-smd-lp-7w', name: 'CLC 7W SMD Downlight L-P', cat: 'smd', watt: '7W', lm: '650 lm', cut: '2.5–3" Cutout', retail: 290, wholesale: 195, img: 'clc-smd-lp-7w.jpg', guide: 'Cut a 2.5–3 inch circle, wire AC driver, fold spring clips up and release.' },
-      { id: 'clc-smd-pro-7w', name: 'CLC 7W SMD Downlight Pro', cat: 'smd', watt: '7W', lm: '750 lm', cut: '2.5–3" Cutout', retail: 350, wholesale: 240, img: 'clc-smd-pro-7w.jpg', guide: 'Premium matte-trim downlight. Connect wires with insulated connectors first.' },
-      { id: 'clc-ice-12w', name: 'CLC 12W Frameless Ice Panel', cat: 'panel', watt: '12W', lm: '1200 lm', cut: '4.5–5" Cutout', retail: 520, wholesale: 360, img: 'clc-ice-12w.jpg', guide: 'Measure 4.5–5 inch ceiling cutout. Keep AC driver outside the panel body.' },
-      { id: 'clc-ice-18w', name: 'CLC 18W Frameless Ice Panel', cat: 'panel', watt: '18W', lm: '1800 lm', cut: '6" Cutout', retail: 690, wholesale: 490, img: 'clc-ice-18w.jpg', guide: 'Requires 6-inch ceiling aperture. Balance both spring arms evenly.' },
-      { id: 'clc-batten-40w', name: 'CLC 40W Batten Tube Light', cat: 'batten', watt: '40W', lm: '4000 lm', cut: '4 ft Surface', retail: 850, wholesale: 620, img: 'clc-batten-40w.jpg', guide: 'Mount metal clips 3 ft apart with wall plugs, wire AC, snap batten firmly.' },
-      { id: 'clc-batten-60w', name: 'CLC 60W Batten Tube Light', cat: 'batten', watt: '60W', lm: '6000 lm', cut: '4 ft Surface', retail: 1080, wholesale: 790, img: 'clc-batten-60w.jpg', guide: 'High-lumen 4ft linear bar. Ideal for wide halls; mount at 9–12 ft.' }
-    ];
+    const WHATSAPP_NUMBER = "923334655210";
 
-    var I18N = {
-      ur: {
-        topBar: '100% اوریجنل CLC LED لائٹنگ — 1 سے 2 سال وارنٹی',
-        brandSub: 'کیبلز اینڈ لائٹنگ کمپنی',
-        heroTitle: 'پاکستانی گھروں اور دکانوں کے لیے تیز اور پائیدار روشنی',
-        heroSub: 'Engineered with supercalifragilisticexpialidocious optoelectronics, thermoregulatory aluminum heatsinks, and high-lumen efficiency across all 11 CLC models.',
-        btnCatalog: 'پروڈکٹس دیکھیں (11)',
-        btnDemo: 'ساکٹ ڈیمو',
-        demoTitle: 'ساکٹ فٹ اور کلر ٹیسٹ',
-        demoSub: 'نیچے دیے گئے بٹن سے واٹ منتخب کریں اور سلائیڈر سے روشنی کا رنگ تبدیل کریں۔',
-        catTitle: 'پروڈکٹ کیٹلاگ (11 ماڈلز)',
-        catSub: 'کسی بھی پروڈکٹ پر کلک کریں تو اس کی مکمل انسٹالیشن گائیڈ اور کمرے کی ریکمنڈیشن کھلے گی۔',
-        cartTitle: 'آپ کا آرڈر'
-      },
+    const TRANSLATIONS = {
       en: {
-        topBar: '100% Original CLC LED Lighting — 1–2 Year Warranty',
-        brandSub: 'Cables & Lighting Company',
-        heroTitle: 'Bright, Durable Lighting Built for Pakistani Homes & Shops',
-        heroSub: 'Engineered with supercalifragilisticexpialidocious optoelectronics, thermoregulatory aluminum heatsinks, and high-lumen efficiency across all 11 CLC models.',
-        btnCatalog: 'View Products (11)',
-        btnDemo: 'Socket Demo',
-        demoTitle: 'Socket Fit & Color Test',
-        demoSub: 'Choose a wattage below and slide to test Warm to Cool Daylight color tones.',
-        catTitle: 'Product Catalog (11 Models)',
-        catSub: 'Click any product to open its full installation guide and room finish recommender.',
-        cartTitle: 'Your Order'
+        chip: "EN",
+        brandSub: "Cables & Lighting Company",
+        navProducts: "Products",
+        navDemo: "Socket Demo",
+        navGuide: "Size Guide",
+        navContact: "Contact",
+        mobHome: "Home",
+        cartBtn: "Order",
+        heroBadge: "Khudian Khas, Kasur • Wholesale & Retail",
+        heroTitle: "Bright, Reliable LED Lighting & Cables Built for Pakistan",
+        heroDesc: "Browse B22 & E27 LED bulbs, AC/DC emergency lights, T-bulbs, and heavy-duty cables. Switch between Retail and Dealer rates and send your order directly on WhatsApp.",
+        heroCta: "Browse Products",
+        heroGuideBtn: "B22 vs E27 Guide",
+        testerTitle: "Interactive Light Tester",
+        brightnessLabel: "Brightness",
+        animTitle: "Precision Fit, Instant Glow",
+        animDesc: "Scroll down to lock the CLC LED bulb into its socket. Engineered heat dissipation and stable drivers deliver flicker-free output even during voltage swings.",
+        catalogTitle: "Product Catalog & Live Pricing",
+        catalogDesc: "Search by wattage or product name, select B22 or E27 base, and toggle between Retail and Dealer wholesale tiers.",
+        searchPlaceholder: "Search by name or watts (e.g. 12W, T-Bulb, Flood)...",
+        tierRetail: "Retail",
+        tierDealer: "Dealer Wholesale",
+        addBtn: "Add to Order",
+        guideTitle: "Size Chart & Installation Guide",
+        guideDesc: "Choose the right base cap (B22 Pin vs. E27 Screw) and recommended wattage for every room.",
+        b22Desc: "Standard Pakistani push-and-twist dual-pin cap. Fits most existing ceiling holders and home wall brackets.",
+        e27Desc: "27mm threaded screw-in cap. Widely used in modern lamps, pendant fixtures, chandeliers, and outdoor fittings.",
+        thWatt: "Wattage",
+        thLumens: "Approx. Lumens",
+        thRoom: "Recommended Space",
+        thBase: "Available Bases",
+        safetyTitle: "Quick Safety & Installation Checklist",
+        safe1: "Turn off the main wall switch before inserting or removing any bulb.",
+        safe2: "Hold the plastic heat-sink body instead of squeezing the front diffuser dome.",
+        safe3: "Avoid enclosed non-ventilated fixtures for 30W+ bulbs and T-bulbs to preserve lifespan.",
+        safe4: "For outdoor areas, use weather-sealed floodlights or covered holders only.",
+        footerContact: "Order & Dealer Desk",
+        cartTitle: "Order Estimate Sheet",
+        namePlaceholder: "Your Name / Shop Name",
+        cityPlaceholder: "City / Area (e.g. Khudian Khas)",
+        totalLabel: "Estimated Total",
+        waCheckout: "Send Order on WhatsApp",
+        emptyCart: "Your order sheet is empty. Add items from the catalog.",
+        noMatches: "No matching products found.",
+        addedToast: "Added to order estimate",
+        statusIdle: "Scroll to install bulb",
+        statusTurning: "Locking into socket",
+        statusOn: "Locked & Powered On!",
+        cats: {
+          all: "All",
+          bulb: "LED Bulbs",
+          acdc: "AC/DC Emergency",
+          tbulb: "T-Bulbs",
+          flood: "Flood & Spot",
+          cable: "Cables & Holders"
+        }
+      },
+      ur: {
+        chip: "اردو",
+        brandSub: "کیبلز اینڈ لائٹنگ کمپنی",
+        navProducts: "پروڈکٹس",
+        navDemo: "ساکٹ ڈیمو",
+        navGuide: "سائز گائیڈ",
+        navContact: "رابطہ",
+        mobHome: "ہوم",
+        cartBtn: "آرڈر",
+        heroBadge: "کھڈیاں خاص، قصور • ہول سیل اور ریٹیل",
+        heroTitle: "پاکستان کے لیے تیز، مضبوط ایل ای ڈی لائٹس اور کیبلز",
+        heroDesc: "B22 اور E27 ایل ای ڈی بلب، AC/DC ایمرجنسی لائٹس، ٹی بلب اور کیبلز دیکھیں۔ ریٹیل یا ڈیلر ریٹ منتخب کریں اور براہ راست واٹس ایپ پر آرڈر بھیجیں۔",
+        heroCta: "پروڈکٹس دیکھیں",
+        heroGuideBtn: "B22 بمقابلہ E27 گائیڈ",
+        testerTitle: "لائٹ ٹیسٹر",
+        brightnessLabel: "روشنی",
+        animTitle: "پرفیکٹ فٹنگ، فوری روشنی",
+        animDesc: "نیچے اسکرول کریں تاکہ سی ایل سی ایل ای ڈی بلب ساکٹ میں فٹ ہو جائے۔ بہترین ہیٹ کنٹرول اور مستحکم ڈرائیور کے ساتھ وولٹیج کے اتار چڑھاؤ میں بھی صاف روشنی۔",
+        catalogTitle: "پروڈکٹ کیٹلاگ اور لائیو ریٹس",
+        catalogDesc: "واٹ یا نام سے سرچ کریں، B22 یا E27 بیس منتخب کریں اور ریٹیل یا ڈیلر ریٹ تبدیل کریں۔",
+        searchPlaceholder: "نام یا واٹ لکھ کر تلاش کریں (مثلاً 12W، ٹی بلب)...",
+        tierRetail: "ریٹیل",
+        tierDealer: "ڈیلر ہول سیل",
+        addBtn: "آرڈر میں شامل کریں",
+        guideTitle: "سائز چارٹ اور لگانے کی گائیڈ",
+        guideDesc: "اپنے کمرے کے مطابق درست بیس (B22 پن یا E27 چوڑی) اور واٹ منتخب کریں۔",
+        b22Desc: "پاکستان میں عام استعمال ہونے والا دو پن والا ہولڈر۔ گھروں کے زیادہ تر ہولڈرز میں فٹ آتا ہے۔",
+        e27Desc: "27 ملی میٹر چوڑی والا بلب۔ جدید لیمپس، فانوس اور آؤٹ ڈور فٹنگز میں استعمال ہوتا ہے۔",
+        thWatt: "واٹ",
+        thLumens: "تقریباً لومنز",
+        thRoom: "بہترین جگہ",
+        thBase: "دستیاب بیس",
+        safetyTitle: "حفاظتی اور انسٹالیشن چیک لسٹ",
+        safe1: "بلب لگانے یا اتارنے سے پہلے مین سوئچ بند کریں۔",
+        safe2: "بلب کو آگے سے دبانے کے بجائے پلاسٹک باڈی سے پکڑیں۔",
+        safe3: "30W یا ٹی بلب کو مکمل بند فٹنگ میں نہ لگائیں تاکہ گرمی خارج ہوتی رہے۔",
+        safe4: "باہر کے حصوں میں واٹر پروف فلڈ لائٹ یا ڈھکا ہوا ہولڈر استعمال کریں۔",
+        footerContact: "آرڈر اور ڈیلر ڈیسک",
+        cartTitle: "آرڈر ایسٹیمیٹ شیٹ",
+        namePlaceholder: "آپ کا نام / دکان کا نام",
+        cityPlaceholder: "شہر یا علاقہ (مثلاً کھڈیاں خاص)",
+        totalLabel: "کل تخمینہ",
+        waCheckout: "واٹس ایپ پر آرڈر بھیجیں",
+        emptyCart: "آرڈر شیٹ خالی ہے۔ کیٹلاگ سے آئٹم شامل کریں۔",
+        noMatches: "کوئی پروڈکٹ نہیں ملی۔",
+        addedToast: "آرڈر شیٹ میں شامل ہو گیا",
+        statusIdle: "بلب فٹ کرنے کے لیے اسکرول کریں",
+        statusTurning: "ساکٹ میں فٹ ہو رہا ہے",
+        statusOn: "فٹ اور روشن ہو گیا!",
+        cats: {
+          all: "سب",
+          bulb: "ایل ای ڈی بلب",
+          acdc: "AC/DC ایمرجنسی",
+          tbulb: "ٹی بلب",
+          flood: "فلڈ لائٹ",
+          cable: "کیبل اور ہولڈر"
+        }
       },
       zh: {
-        topBar: '100% 正品 CLC LED 照明 — 1至2年质保',
-        brandSub: '电缆与照明公司',
-        heroTitle: '专为巴基斯坦家庭与商铺打造的高亮耐用LED照明',
-        heroSub: '采用高性能散热铝材与宽电压驱动技术，涵盖全部11款CLC照明型号。',
-        btnCatalog: '浏览产品 (11)',
-        btnDemo: '灯座演示',
-        demoTitle: '灯座与色温测试',
-        demoSub: '选择瓦数并拖动滑块测试暖光到冷白光效果。',
-        catTitle: '产品目录 (11款)',
-        catSub: '点击任意产品查看专属安装指南与空间推荐。',
-        cartTitle: '您的订单'
+        chip: "中文",
+        brandSub: "电缆与照明公司",
+        navProducts: "产品",
+        navDemo: "灯座演示",
+        navGuide: "尺寸指南",
+        navContact: "联系",
+        mobHome: "首页",
+        cartBtn: "订单",
+        heroBadge: "卡苏尔 Khudian Khas • 批发与零售",
+        heroTitle: "专为巴基斯坦打造的明亮耐用 LED 照明与电缆",
+        heroDesc: "浏览 B22/E27 LED 灯泡、AC/DC 应急灯、T 型灯及电缆。一键切换零售价与经销商批发价，并通过 WhatsApp 直接下单。",
+        heroCta: "浏览产品",
+        heroGuideBtn: "B22 与 E27 指南",
+        testerTitle: "互动色温测试仪",
+        brightnessLabel: "亮度",
+        animTitle: "精准卡口，瞬时点亮",
+        animDesc: "向下滚动观看 CLC LED 灯泡旋入灯座。优良散热与稳定驱动，电压波动也能无频闪照明。",
+        catalogTitle: "产品目录与实时报价",
+        catalogDesc: "按瓦数或名称搜索，选择 B22 或 E27 接口，并切换零售价与批发价。",
+        searchPlaceholder: "搜索名称或瓦数（如 12W、T-Bulb）...",
+        tierRetail: "零售价",
+        tierDealer: "经销商批发价",
+        addBtn: "加入订单",
+        guideTitle: "尺寸表与安装指南",
+        guideDesc: "为不同空间选择合适的灯头接口（B22 卡口 / E27 螺口）及推荐瓦数。",
+        b22Desc: "巴基斯坦标准双针卡口，适配大多数家庭现有灯座。",
+        e27Desc: "27mm 标准螺口，广泛用于现代台灯、吊灯及户外灯具。",
+        thWatt: "瓦数",
+        thLumens: "约流明",
+        thRoom: "适用空间",
+        thBase: "可选接口",
+        safetyTitle: "安全与安装清单",
+        safe1: "安装或拆卸灯泡前请务必关闭电源开关。",
+        safe2: "请握住塑料散热灯体，避免挤压前部透光罩。",
+        safe3: "30W 以上灯泡及 T 型灯请勿装入完全密封灯具内。",
+        safe4: "户外环境请使用防水投光灯或带遮雨罩灯座。",
+        footerContact: "订单与批发专线",
+        cartTitle: "订单估算单",
+        namePlaceholder: "您的姓名 / 店铺名称",
+        cityPlaceholder: "城市 / 区域",
+        totalLabel: "预估总额",
+        waCheckout: "通过 WhatsApp 发送订单",
+        emptyCart: "订单为空，请从产品目录添加商品。",
+        noMatches: "未找到匹配的产品。",
+        addedToast: "已加入订单估算单",
+        statusIdle: "滚动安装灯泡",
+        statusTurning: "正在旋入灯座",
+        statusOn: "安装完成并已点亮！",
+        cats: {
+          all: "全部",
+          bulb: "LED 灯泡",
+          acdc: "AC/DC 应急灯",
+          tbulb: "T 型灯",
+          flood: "投光灯",
+          cable: "电缆与灯座"
+        }
       }
     };
 
-    var currentLang = 'ur';
-    var currentCat = 'all';
-    var wholesaleMode = false;
-    var cart = [];
-    var tapCount = 0;
-    var tapTimer = null;
-
-    function showToast(msg) {
-      var t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(function() {
-        t.classList.remove('show');
-      }, 2000);
-    }
-
-    function toggleTheme() {
-      var html = document.documentElement;
-      var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
-    }
-
-    document.getElementById('logoTap').addEventListener('click', function() {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(function() {
-        tapCount = 0;
-      }, 1500);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        wholesaleMode = !wholesaleMode;
-        document.getElementById('modeBadge').textContent = wholesaleMode ? 'Wholesale Mode ON' : 'Retail Mode';
-        showToast(wholesaleMode ? 'Wholesale Rates Unlocked!' : 'Retail Mode Active');
-        renderProducts();
+    const PRODUCTS = [
+      {
+        id: "clc-7w",
+        cat: "bulb",
+        name: { en: "CLC Eco LED Bulb 7W", ur: "سی ایل سی ایکو بلب 7W", zh: "CLC 节能 LED 灯泡 7W" },
+        watts: "7W",
+        lumens: "650 lm",
+        warranty: "1 Year",
+        bases: ["B22", "E27"],
+        retail: 220,
+        dealer: 170
+      },
+      {
+        id: "clc-12w",
+        cat: "bulb",
+        name: { en: "CLC Super Bright LED 12W", ur: "سی ایل سی سپر برائٹ بلب 12W", zh: "CLC 高亮 LED 灯泡 12W" },
+        watts: "12W",
+        lumens: "1150 lm",
+        warranty: "1 Year",
+        bases: ["B22", "E27"],
+        retail: 320,
+        dealer: 245
+      },
+      {
+        id: "clc-18w",
+        cat: "bulb",
+        name: { en: "CLC Pro LED Bulb 18W", ur: "سی ایل سی پرو بلب 18W", zh: "CLC 专业 LED 灯泡 18W" },
+        watts: "18W",
+        lumens: "1750 lm",
+        warranty: "1 Year",
+        bases: ["B22", "E27"],
+        retail: 450,
+        dealer: 350
+      },
+      {
+        id: "clc-24w",
+        cat: "bulb",
+        name: { en: "CLC Power LED Bulb 24W", ur: "سی ایل سی پاور بلب 24W", zh: "CLC 大功率 LED 灯泡 24W" },
+        watts: "24W",
+        lumens: "2350 lm",
+        warranty: "1 Year",
+        bases: ["B22", "E27"],
+        retail: 620,
+        dealer: 490
+      },
+      {
+        id: "clc-acdc-12w",
+        cat: "acdc",
+        name: { en: "CLC AC/DC Emergency 12W", ur: "AC/DC ایمرجنسی بلب 12W", zh: "CLC AC/DC 应急球泡 12W" },
+        watts: "12W",
+        lumens: "1050 lm",
+        warranty: "6 Months",
+        bases: ["B22", "E27"],
+        retail: 690,
+        dealer: 540
+      },
+      {
+        id: "clc-acdc-18w",
+        cat: "acdc",
+        name: { en: "CLC AC/DC Rechargeable 18W", ur: "AC/DC ریچارج ایبل بلب 18W", zh: "CLC AC/DC 充电应急灯 18W" },
+        watts: "18W",
+        lumens: "1500 lm",
+        warranty: "6 Months",
+        bases: ["B22", "E27"],
+        retail: 950,
+        dealer: 760
+      },
+      {
+        id: "clc-t-30w",
+        cat: "tbulb",
+        name: { en: "CLC T-Bulb 30W Wide Beam", ur: "سی ایل سی ٹی بلب 30W", zh: "CLC T 型宽光灯 30W" },
+        watts: "30W",
+        lumens: "2900 lm",
+        warranty: "1 Year",
+        bases: ["B22", "E27"],
+        retail: 820,
+        dealer: 650
+      },
+      {
+        id: "clc-t-40w",
+        cat: "tbulb",
+        name: { en: "CLC T-Bulb 40W Shop Master", ur: "سی ایل سی ٹی بلب 40W شاپ ماسٹر", zh: "CLC T 型商铺灯 40W" },
+        watts: "40W",
+        lumens: "3850 lm",
+        warranty: "1 Year",
+        bases: ["B22", "E27"],
+        retail: 1120,
+        dealer: 890
+      },
+      {
+        id: "clc-flood-50w",
+        cat: "flood",
+        name: { en: "CLC IP65 Floodlight 50W", ur: "سی ایل سی فلڈ لائٹ 50W", zh: "CLC IP65 投光灯 50W" },
+        watts: "50W",
+        lumens: "4700 lm",
+        warranty: "1 Year",
+        bases: ["Wired"],
+        retail: 1850,
+        dealer: 1480
+      },
+      {
+        id: "clc-flood-100w",
+        cat: "flood",
+        name: { en: "CLC IP65 Floodlight 100W", ur: "سی ایل سی فلڈ لائٹ 100W", zh: "CLC IP65 投光灯 100W" },
+        watts: "100W",
+        lumens: "9400 lm",
+        warranty: "1 Year",
+        bases: ["Wired"],
+        retail: 3250,
+        dealer: 2650
+      },
+      {
+        id: "clc-holder",
+        cat: "cable",
+        name: { en: "Heavy-Duty Brass Holder", ur: "ہیوی ڈیوٹی براس ہولڈر", zh: "加厚铜芯灯座" },
+        watts: "6A",
+        lumens: "Heat Resistant",
+        warranty: "Quality Checked",
+        bases: ["B22", "E27"],
+        retail: 140,
+        dealer: 95
+      },
+      {
+        id: "clc-cable-329",
+        cat: "cable",
+        name: { en: "CLC Copper Cable 3/29 (90m)", ur: "کاپر کیبل 3/29 کوئل (90 میٹر)", zh: "CLC 铜芯电线 3/29 (90米)" },
+        watts: "3/29",
+        lumens: "Pure Copper",
+        warranty: "Factory Seal",
+        bases: ["Coil"],
+        retail: 4850,
+        dealer: 4350
       }
+    ];
+
+    let currentLang = "en";
+    let currentTier = "retail";
+    let activeCat = "all";
+    let currentKelvin = "6500";
+    const selectedBases = {};
+    const cart = {};
+
+    PRODUCTS.forEach((p) => {
+      selectedBases[p.id] = p.bases[0];
     });
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
-      document.getElementById('langLabel').textContent = lang === 'ur' ? 'اردو' : lang === 'zh' ? '中文' : 'EN';
-      var dict = I18N[lang];
-      var nodes = document.querySelectorAll('[data-i18n]');
-      for (var i = 0; i < nodes.length; i++) {
-        var key = nodes[i].getAttribute('data-i18n');
-        if (dict[key]) {
-          nodes[i].textContent = dict[key];
-        }
-      }
-      closeAllModals();
+    function t(key) {
+      return TRANSLATIONS[currentLang][key] || TRANSLATIONS.en[key] || key;
     }
 
-    function setCat(cat, btn) {
-      currentCat = cat;
-      var all = document.querySelectorAll('#catChips .chip');
-      for (var i = 0; i < all.length; i++) {
-        all[i].classList.remove('active');
+    function getProductSvg(cat) {
+      if (cat === "tbulb") {
+        return `<svg width="72" height="72" viewBox="0 0 80 80" fill="none"><rect x="18" y="16" width="44" height="34" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><rect x="30" y="50" width="20" height="14" rx="3" fill="#cbd5e1"/><rect x="33" y="64" width="14" height="8" rx="3" fill="#64748b"/></svg>`;
       }
-      if (btn) {
-        btn.classList.add('active');
+      if (cat === "flood") {
+        return `<svg width="72" height="72" viewBox="0 0 80 80" fill="none"><rect x="12" y="18" width="56" height="38" rx="6" fill="#0f172a"/><rect x="18" y="24" width="44" height="26" rx="3" fill="#e0f2fe"/><path d="M22 56L18 68H62L58 56" stroke="#475569" stroke-width="4" stroke-linecap="round"/></svg>`;
       }
+      if (cat === "cable") {
+        return `<svg width="72" height="72" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="24" stroke="#0d9488" stroke-width="6"/><circle cx="40" cy="40" r="15" stroke="#0a2463" stroke-width="4"/><circle cx="40" cy="40" r="7" fill="#cbd5e1"/></svg>`;
+      }
+      const badgeColor = cat === "acdc" ? "#fde68a" : "#ffffff";
+      return `<svg width="72" height="72" viewBox="0 0 80 80" fill="none"><path d="M22 30C22 18 30 10 40 10C50 10 58 18 58 30C58 39 52 45 49 51H31C28 45 22 39 22 30Z" fill="${badgeColor}" stroke="#94a3b8" stroke-width="2"/><rect x="31" y="51" width="18" height="10" rx="2" fill="#cbd5e1"/><rect x="33" y="61" width="14" height="10" rx="3" fill="#64748b"/></svg>`;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : "en";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ur" ? "rtl" : "ltr";
+      document.getElementById("langChipLabel").textContent = t("chip");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (TRANSLATIONS[currentLang][key]) {
+          el.textContent = TRANSLATIONS[currentLang][key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (TRANSLATIONS[currentLang][key]) {
+          el.placeholder = TRANSLATIONS[currentLang][key];
+        }
+      });
+
+      renderCategories();
       renderProducts();
+      renderCart();
+      updateScrollAnimation();
     }
 
-    function renderProducts() {
-      var grid = document.getElementById('productGrid');
-      var q = document.getElementById('searchInput').value.trim().toLowerCase();
-      var html = '';
-      for (var i = 0; i < PRODUCTS.length; i++) {
-        var p = PRODUCTS[i];
-        if (currentCat !== 'all' && p.cat !== currentCat) continue;
-        if (q && p.name.toLowerCase().indexOf(q) === -1 && p.watt.toLowerCase().indexOf(q) === -1) continue;
-        var price = wholesaleMode ? p.wholesale : p.retail;
-        html += '<article class="card">';
-        html += '  <div class="card-img" onclick="openDetail(\'' + p.id + '\')">';
-        html += '    <span class="pill-watt">' + p.watt + '</span>';
-        html += '    <img src="' + p.img + '" alt="' + p.name + '" loading="lazy" />';
-        html += '  </div>';
-        html += '  <div class="card-body">';
-        html += '    <div class="card-title" onclick="openDetail(\'' + p.id + '\')">' + p.name + '</div>';
-        html += '    <div class="card-meta">' + p.lm + ' • ' + p.cut + '</div>';
-        html += '    <div class="card-price">PKR ' + price + '</div>';
-        html += '    <div class="card-actions">';
-        html += '      <button type="button" class="btn-primary" style="padding:7px 10px;" onclick="addToCart(\'' + p.id + '\')">+ Add</button>';
-        html += '      <button type="button" class="btn-outline" style="padding:7px 10px;" onclick="openDetail(\'' + p.id + '\')">Guide</button>';
-        html += '    </div>';
-        html += '  </div>';
-        html += '</article>';
+    function selectLanguage(lang) {
+      try {
+        localStorage.setItem("clc_lang", lang);
+      } catch (e) {}
+      applyLanguage(lang);
+      closeWelcome();
+    }
+
+    function syncOverlayState() {
+      const welcomeOpen = document.getElementById("welcomeModal").classList.contains("open");
+      const cartOpen = document.getElementById("cartDrawer").classList.contains("open");
+      document.getElementById("overlay").classList.toggle("open", welcomeOpen || cartOpen);
+    }
+
+    function openWelcome() {
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("welcomeModal").classList.add("open");
+      syncOverlayState();
+      if (!history.state || history.state.overlay !== "welcome") {
+        history.pushState({ overlay: "welcome" }, "");
       }
-      grid.innerHTML = html;
     }
 
-    function openDetail(id) {
-      var p = null;
-      for (var i = 0; i < PRODUCTS.length; i++) {
-        if (PRODUCTS[i].id === id) {
-          p = PRODUCTS[i];
-          break;
-        }
+    function closeWelcome(fromPop) {
+      const modal = document.getElementById("welcomeModal");
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      syncOverlayState();
+      if (!fromPop && history.state && history.state.overlay === "welcome") {
+        history.back();
       }
-      if (!p) return;
-      var price = wholesaleMode ? p.wholesale : p.retail;
-      var html = '';
-      html += '<div class="detail-grid">';
-      html += '  <img src="' + p.img + '" alt="' + p.name + '" class="detail-img" />';
-      html += '  <div>';
-      html += '    <h2 style="font-size:1.25rem;margin-bottom:4px;">' + p.name + '</h2>';
-      html += '    <div style="font-size:0.84rem;color:var(--muted);">' + p.lm + ' • ' + p.cut + ' • AC 85–265V</div>';
-      html += '    <div style="font-family:Inter,sans-serif;font-size:1.35rem;font-weight:900;color:var(--teal);margin:10px 0;">PKR ' + price + '</div>';
-      html += '    <button type="button" class="btn-primary" style="width:100%;" onclick="addToCart(\'' + p.id + '\'); openCart();">+ Add to Order</button>';
-      html += '    <div class="sub-box">';
-      html += '      <strong>Installation Guide:</strong>';
-      html += '      <p style="font-size:0.85rem;color:var(--muted);margin-top:4px;">' + p.guide + '</p>';
-      html += '    </div>';
-      html += '    <div class="sub-box">';
-      html += '      <strong>Room Finish Recommender:</strong>';
-      html += '      <div class="chips" style="margin-top:8px;">';
-      html += '        <button type="button" class="chip" onclick="showRec(\'foam\')">Foam</button>';
-      html += '        <button type="button" class="chip" onclick="showRec(\'cove\')">Cove</button>';
-      html += '        <button type="button" class="chip" onclick="showRec(\'matte\')">Matte</button>';
-      html += '      </div>';
-      html += '      <div id="recBox" style="font-size:0.82rem;margin-top:8px;color:var(--teal);font-weight:600;">Select a ceiling/room finish above.</div>';
-      html += '    </div>';
-      html += '  </div>';
-      html += '</div>';
-      document.getElementById('detailContent').innerHTML = html;
-      openModal('detailModal');
-    }
-
-    function showRec(type) {
-      var box = document.getElementById('recBox');
-      if (type === 'foam') box.textContent = 'Foam Ceiling: Use low-heat 7W SMD or 12W Ice Panel with airflow clearance.';
-      if (type === 'cove') box.textContent = 'Cove Lighting: Pair 3000K Warm White panels for soft, glare-free glow.';
-      if (type === 'matte') box.textContent = 'Matte Room: Use 18W–50W 6500K Cool Daylight models for bright output.';
-    }
-
-    function addToCart(id) {
-      var found = false;
-      for (var i = 0; i < cart.length; i++) {
-        if (cart[i].id === id) {
-          cart[i].qty++;
-          found = true;
-          break;
-        }
-      }
-      if (!found) {
-        cart.push({ id: id, qty: 1 });
-      }
-      updateCartUI();
-      showToast('Added to cart!');
-    }
-
-    function removeFromCart(id) {
-      var next = [];
-      for (var i = 0; i < cart.length; i++) {
-        if (cart[i].id !== id) {
-          next.push(cart[i]);
-        }
-      }
-      cart = next;
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      var totalQty = 0;
-      var totalPrice = 0;
-      var html = '';
-      for (var i = 0; i < cart.length; i++) {
-        var item = cart[i];
-        totalQty += item.qty;
-        var p = null;
-        for (var j = 0; j < PRODUCTS.length; j++) {
-          if (PRODUCTS[j].id === item.id) {
-            p = PRODUCTS[j];
-            break;
-          }
-        }
-        if (!p) continue;
-        var unit = wholesaleMode ? p.wholesale : p.retail;
-        totalPrice += unit * item.qty;
-        html += '<div class="cart-row">';
-        html += '  <img src="' + p.img + '" alt="' + p.name + '" />';
-        html += '  <div>';
-        html += '    <div style="font-size:0.84rem;font-weight:700;">' + p.name + '</div>';
-        html += '    <div style="font-size:0.78rem;color:var(--muted);">PKR ' + unit + ' × ' + item.qty + '</div>';
-        html += '  </div>';
-        html += '  <button type="button" class="icon-btn" onclick="removeFromCart(\'' + p.id + '\')">×</button>';
-        html += '</div>';
-      }
-      document.getElementById('cartCount').textContent = totalQty;
-      document.getElementById('cartItems').innerHTML = html || '<p style="color:var(--muted);text-align:center;">Cart is empty.</p>';
-      document.getElementById('cartTotal').textContent = 'PKR ' + totalPrice.toLocaleString();
-    }
-
-    function openModal(id) {
-      closeAllModals();
-      document.getElementById(id).classList.add('open');
     }
 
     function openCart() {
-      updateCartUI();
-      openModal('cartModal');
-    }
-
-    function closeAllModals() {
-      var all = document.querySelectorAll('.modal-backdrop');
-      for (var i = 0; i < all.length; i++) {
-        all[i].classList.remove('open');
+      document.getElementById("welcomeModal").classList.remove("open");
+      document.getElementById("cartDrawer").classList.add("open");
+      renderCart();
+      syncOverlayState();
+      if (!history.state || history.state.overlay !== "cart") {
+        history.pushState({ overlay: "cart" }, "");
       }
     }
 
-    function backdropClose(e, id) {
-      if (e.target && e.target.id === id) {
-        closeAllModals();
+    function closeCart(fromPop) {
+      const drawer = document.getElementById("cartDrawer");
+      if (!drawer.classList.contains("open")) return;
+      drawer.classList.remove("open");
+      syncOverlayState();
+      if (!fromPop && history.state && history.state.overlay === "cart") {
+        history.back();
       }
     }
 
-    function sendWhatsApp() {
-      if (!cart.length) {
-        showToast('Cart is empty!');
+    function handleBackdropClick() {
+      if (document.getElementById("cartDrawer").classList.contains("open")) {
+        closeCart();
+      } else if (document.getElementById("welcomeModal").classList.contains("open")) {
+        closeWelcome();
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      closeCart(true);
+      closeWelcome(true);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        handleBackdropClick();
+      }
+    });
+
+    function setTier(tier) {
+      currentTier = tier === "dealer" ? "dealer" : "retail";
+      document.getElementById("tierRetailBtn").classList.toggle("active", currentTier === "retail");
+      document.getElementById("tierDealerBtn").classList.toggle("active", currentTier === "dealer");
+      document.getElementById("cartRetailBtn").classList.toggle("active", currentTier === "retail");
+      document.getElementById("cartDealerBtn").classList.toggle("active", currentTier === "dealer");
+      renderProducts();
+      renderCart();
+    }
+
+    function setCategory(cat) {
+      activeCat = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderCategories() {
+      const cats = TRANSLATIONS[currentLang].cats;
+      const html = Object.keys(cats)
+        .map((key) => {
+          const activeClass = activeCat === key ? "active" : "";
+          return `<button type="button" class="pill-btn ${activeClass}" onclick="setCategory('${key}')">${cats[key]}</button>`;
+        })
+        .join("");
+      document.getElementById("categoryPills").innerHTML = html;
+    }
+
+    function selectBase(productId, base) {
+      selectedBases[productId] = base;
+      renderProducts();
+    }
+
+    function getCartKey(productId, base) {
+      return `${productId}__${base}`;
+    }
+
+    function updateQty(productId, base, delta) {
+      const key = getCartKey(productId, base);
+      const next = (cart[key] || 0) + delta;
+      if (next <= 0) {
+        delete cart[key];
+      } else {
+        cart[key] = next;
+        if (delta > 0 && next === 1) {
+          showToast(t("addedToast"));
+        }
+      }
+      updateBadges();
+      renderProducts();
+      renderCart();
+    }
+
+    function updateBadges() {
+      const count = Object.values(cart).reduce((sum, q) => sum + q, 0);
+      document.getElementById("cartBadge").textContent = count;
+      document.getElementById("mobCartBadge").textContent = count;
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCat === "all" || p.cat === activeCat;
+        const haystack = `${p.name.en} ${p.name.ur} ${p.name.zh} ${p.watts} ${p.bases.join(" ")}`.toLowerCase();
+        const matchSearch = !q || haystack.includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById("productsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${t("noMatches")}</div>`;
         return;
       }
-      var lines = [];
-      var total = 0;
-      for (var i = 0; i < cart.length; i++) {
-        var item = cart[i];
-        var p = null;
-        for (var j = 0; j < PRODUCTS.length; j++) {
-          if (PRODUCTS[j].id === item.id) {
-            p = PRODUCTS[j];
-            break;
-          }
+
+      grid.innerHTML = filtered
+        .map((p) => {
+          const base = selectedBases[p.id];
+          const qty = cart[getCartKey(p.id, base)] || 0;
+          const activePrice = currentTier === "dealer" ? p.dealer : p.retail;
+          const oldPriceHtml =
+            currentTier === "dealer" ? `<span class="price-old">Rs. ${p.retail}</span>` : "";
+
+          const baseBtns = p.bases
+            .map((b) => {
+              const cls = b === base ? "active" : "";
+              return `<button type="button" class="base-btn ${cls}" onclick="selectBase('${p.id}', '${b}')">${b}</button>`;
+            })
+            .join("");
+
+          const actionHtml =
+            qty > 0
+              ? `<div class="qty-stepper">
+                  <button type="button" onclick="updateQty('${p.id}', '${base}', -1)">−</button>
+                  <span>${qty}</span>
+                  <button type="button" onclick="updateQty('${p.id}', '${base}', 1)">+</button>
+                </div>`
+              : `<button type="button" class="add-btn" onclick="updateQty('${p.id}', '${base}', 1)">${t("addBtn")}</button>`;
+
+          return `
+            <article class="product-card">
+              <div class="product-thumb">
+                <span class="watt-badge">${p.watts}</span>
+                ${getProductSvg(p.cat)}
+              </div>
+              <div class="product-title">${p.name[currentLang]}</div>
+              <div class="product-meta">${p.lumens} • ${p.warranty}</div>
+              <div class="base-row">${baseBtns}</div>
+              <div class="price-row">
+                <span class="price-main">Rs. ${activePrice}</span>
+                ${oldPriceHtml}
+              </div>
+              <div class="card-actions">${actionHtml}</div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderCart() {
+      const body = document.getElementById("cartBody");
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        body.innerHTML = `<div class="empty-state">${t("emptyCart")}</div>`;
+        document.getElementById("cartTotalText").textContent = "Rs. 0";
+        return;
+      }
+
+      let total = 0;
+      body.innerHTML = entries
+        .map(([key, qty]) => {
+          const [id, base] = key.split("__");
+          const p = PRODUCTS.find((item) => item.id === id);
+          if (!p) return "";
+          const rate = currentTier === "dealer" ? p.dealer : p.retail;
+          const line = rate * qty;
+          total += line;
+          return `
+            <div class="cart-item">
+              <div>
+                <h5>${p.name[currentLang]}</h5>
+                <small>${base} • Rs. ${rate} × ${qty} = Rs. ${line}</small>
+              </div>
+              <div class="qty-stepper" style="width: 108px;">
+                <button type="button" onclick="updateQty('${id}', '${base}', -1)">−</button>
+                <span>${qty}</span>
+                <button type="button" onclick="updateQty('${id}', '${base}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("cartTotalText").textContent = `Rs. ${total.toLocaleString()}`;
+    }
+
+    function checkoutWhatsApp() {
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        showToast(t("emptyCart"));
+        return;
+      }
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const city = document.getElementById("custCity").value.trim() || "Khudian Khas, Kasur";
+      const tierLabel = currentTier === "dealer" ? "Dealer Wholesale" : "Retail";
+
+      let total = 0;
+      const lines = [
+        "*CLC - Cables & Lighting Company Order*",
+        `Name/Shop: ${name}`,
+        `City/Area: ${city}`,
+        `Pricing Tier: ${tierLabel}`,
+        "",
+        "*Items:*"
+      ];
+
+      entries.forEach(([key, qty]) => {
+        const [id, base] = key.split("__");
+        const p = PRODUCTS.find((item) => item.id === id);
+        if (!p) return;
+        const rate = currentTier === "dealer" ? p.dealer : p.retail;
+        const lineTotal = rate * qty;
+        total += lineTotal;
+        lines.push(`- ${p.name.en} (${base}) x${qty} = Rs. ${lineTotal}`);
+      });
+
+      lines.push("", `*Estimated Total: Rs. ${total.toLocaleString()}*`);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    /* Hero Light Tester */
+    function setLightMode(k) {
+      currentKelvin = k;
+      document.querySelectorAll(".kelvin-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-k") === k);
+      });
+      updateTesterGlow();
+    }
+
+    function updateTesterGlow() {
+      const pct = Number(document.getElementById("brightnessRange").value);
+      document.getElementById("brightnessVal").textContent = `${pct}%`;
+
+      const glow = document.getElementById("testerGlow");
+      const glass = document.getElementById("testerGlass");
+      const stage = document.getElementById("testerStage");
+      const bulb = document.getElementById("testerBulbSvg");
+
+      if (currentKelvin === "off") {
+        glow.style.opacity = "0";
+        glass.setAttribute("fill", "#475569");
+        stage.style.background = "#090f1d";
+        bulb.style.filter = "none";
+        return;
+      }
+
+      const ratio = pct / 100;
+      const themes = {
+        "6500": {
+          glass: "#f0f9ff",
+          bg: "#0f1e3a",
+          grad: "radial-gradient(circle, rgba(224,242,254,0.92) 0%, rgba(125,211,252,0.28) 45%, transparent 72%)",
+          drop: "drop-shadow(0 0 26px rgba(186,230,253,0.85))"
+        },
+        "4000": {
+          glass: "#fffbeb",
+          bg: "#1d1d2b",
+          grad: "radial-gradient(circle, rgba(254,249,195,0.9) 0%, rgba(253,230,138,0.28) 45%, transparent 72%)",
+          drop: "drop-shadow(0 0 26px rgba(254,240,138,0.8))"
+        },
+        "3000": {
+          glass: "#fef3c7",
+          bg: "#26180f",
+          grad: "radial-gradient(circle, rgba(253,186,116,0.92) 0%, rgba(245,158,11,0.32) 45%, transparent 72%)",
+          drop: "drop-shadow(0 0 28px rgba(251,191,36,0.85))"
         }
-        if (!p) continue;
-        var unit = wholesaleMode ? p.wholesale : p.retail;
-        total += unit * item.qty;
-        lines.push('• ' + p.name + ' x ' + item.qty + ' = PKR ' + (unit * item.qty));
-      }
-      var msg = 'Assalam-o-Alaikum! CLC Order (' + (wholesaleMode ? 'Wholesale' : 'Retail') + '):\n' + lines.join('\n') + '\nTotal: PKR ' + total;
-      window.open('https://wa.me/923334655210?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      };
+
+      const cfg = themes[currentKelvin];
+      glass.setAttribute("fill", cfg.glass);
+      stage.style.background = cfg.bg;
+      glow.style.background = cfg.grad;
+      glow.style.opacity = String(0.25 + ratio * 0.75);
+      glow.style.transform = `scale(${0.65 + ratio * 0.55})`;
+      bulb.style.filter = cfg.drop;
     }
 
-    function selectDemoBulb(src, btn) {
-      document.getElementById('socketBulb').src = src;
-      var all = document.querySelectorAll('#modelChips .socket-chip');
-      for (var i = 0; i < all.length; i++) {
-        all[i].classList.remove('active');
+    /* Scroll-Driven Bulb-into-Socket Animation */
+    let ticking = false;
+    function updateScrollAnimation() {
+      const track = document.getElementById("animation");
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+
+      const mover = document.getElementById("scrollBulbMover");
+      const glow = document.getElementById("socketGlow");
+      const glass = document.getElementById("animGlass");
+      const fill = document.getElementById("animProgressFill");
+      const status = document.getElementById("animStatusText");
+
+      const y = -145 + progress * 145;
+      const rot = -18 + progress * 18;
+      mover.style.transform = `translateY(${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+      fill.style.width = `${Math.round(progress * 100)}%`;
+
+      if (progress >= 0.86) {
+        const lit = (progress - 0.86) / 0.14;
+        glow.style.opacity = String(0.45 + lit * 0.55);
+        glow.style.transform = `scale(${0.85 + lit * 0.3})`;
+        glass.setAttribute("fill", "#fef9c3");
+        status.textContent = t("statusOn");
+      } else if (progress > 0.12) {
+        glow.style.opacity = "0";
+        glass.setAttribute("fill", "#f1f5f9");
+        status.textContent = `${t("statusTurning")} (${Math.round(progress * 100)}%)`;
+      } else {
+        glow.style.opacity = "0";
+        glass.setAttribute("fill", "#f1f5f9");
+        status.textContent = `${t("statusIdle")} (${Math.round(progress * 100)}%)`;
       }
-      if (btn) {
-        btn.classList.add('active');
-      }
+      ticking = false;
     }
 
-    function updateKelvin(val) {
-      var num = Number(val);
-      var label = num <= 3500 ? num + 'K Warm White' : num <= 5000 ? num + 'K Neutral White' : num + 'K Cool Daylight';
-      document.getElementById('kelvinText').textContent = label;
-      document.getElementById('heroTempLabel').textContent = label;
-      var warm = num <= 4000;
-      document.documentElement.style.setProperty('--bulb-glow', warm ? 'rgba(254,240,138,0.96)' : 'rgba(224,242,254,0.96)');
-      document.documentElement.style.setProperty('--bulb-glow-mid', warm ? 'rgba(251,191,36,0.45)' : 'rgba(56,189,248,0.45)');
-    }
-
-    window.addEventListener('scroll', function() {
-      var stage = document.getElementById('socketStage');
-      var rect = stage.getBoundingClientRect();
-      var vh = window.innerHeight;
-      var p = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.85)));
-      document.getElementById('socketBulb').style.transform = 'translateY(' + ((1 - p) * -70) + 'px) rotate(' + ((1 - p) * -24) + 'deg)';
-      document.getElementById('socketGlow').style.opacity = p > 0.55 ? ((p - 0.55) / 0.4).toFixed(2) : '0';
-      var on = p > 0.65;
-      var st = document.getElementById('socketStatus');
-      st.textContent = on ? 'ON' : 'OFF';
-      st.classList.toggle('is-on', on);
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollAnimation);
+        ticking = true;
+      }
     }, { passive: true });
 
-    renderProducts();
-    updateCartUI();
+    /* Init */
+    (function init() {
+      let savedLang = null;
+      try {
+        savedLang = localStorage.getItem("clc_lang");
+      } catch (e) {}
+
+      applyLanguage(savedLang || "en");
+      updateTesterGlow();
+      updateBadges();
+
+      if (!savedLang) {
+        openWelcome();
+      }
+    })();
   </script>
 </body>
 </html>
